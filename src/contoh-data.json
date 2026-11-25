@@ -1,0 +1,875 @@
+{
+  "judul": "Kenapa Indomaret dan Alfamart Selalu Bersebelahan?",
+  "fps": 30,
+  "totalDetik": 68.74,
+  "suara": null,
+  "musik": null,
+  "volumeMusik": 0.1,
+  "subtitle": true,
+  "adegan": [
+    {
+      "tipe": "judul",
+      "kecil": "Fakta Bisnis",
+      "emoji": "🏪",
+      "teks": "Kenapa *Indomaret* dan *Alfamart* selalu bersebelahan?",
+      "narasi": "Pernah sadar nggak, kenapa di mana ada Indomaret, hampir pasti ada Alfamart di sebelahnya?",
+      "mulai": 0,
+      "durasi": 6.185
+    },
+    {
+      "tipe": "tanya",
+      "emoji": "🤔",
+      "teks": "Kebetulan? Atau... *strategi*?",
+      "narasi": "Apakah ini cuma kebetulan? Atau sebenarnya ada strategi bisnis yang licik di baliknya?",
+      "mulai": 6.185,
+      "durasi": 5.8
+    },
+    {
+      "tipe": "angka",
+      "emoji": "📍",
+      "angka": "20.000+",
+      "label": "gerai Indomaret di seluruh Indonesia",
+      "narasi": "Bayangkan, Indomaret punya lebih dari dua puluh ribu gerai. Alfamart juga hampir sama banyaknya.",
+      "mulai": 11.985,
+      "durasi": 6.185
+    },
+    {
+      "tipe": "banding",
+      "judul": "Dua raksasa minimarket",
+      "kiri": {
+        "nama": "Indomaret",
+        "emoji": "🛒",
+        "warna": "biru",
+        "poin": [
+          "Buka sejak 1988",
+          "20 ribuan gerai"
+        ]
+      },
+      "kanan": {
+        "nama": "Alfamart",
+        "emoji": "🧺",
+        "warna": "merah",
+        "poin": [
+          "Buka sejak 1999",
+          "19 ribuan gerai"
+        ]
+      },
+      "narasi": "Dua raksasa ini bersaing ketat. Tapi anehnya, mereka malah sering buka toko berdempetan.",
+      "mulai": 18.169,
+      "durasi": 5.8
+    },
+    {
+      "tipe": "emoji",
+      "judul": "Ingat penjual es krim di pantai",
+      "item": [
+        {
+          "emoji": "🏖️",
+          "label": "Pantai"
+        },
+        {
+          "emoji": "🍦",
+          "label": "Penjual A"
+        },
+        {
+          "emoji": "🍦",
+          "label": "Penjual B"
+        }
+      ],
+      "narasi": "Coba bayangkan dua penjual es krim di pantai. Ujung-ujungnya, dua-duanya pasti pindah ke tengah, tempat pembeli paling banyak.",
+      "mulai": 23.969,
+      "durasi": 7.723
+    },
+    {
+      "tipe": "kutipan",
+      "teks": "Pesaing cenderung *berkumpul* di titik yang paling ramai.",
+      "sumber": "Hukum Hotelling, 1929",
+      "narasi": "Dalam ilmu ekonomi, ini disebut Hukum Hotelling. Pesaing cenderung berkumpul di titik yang paling ramai.",
+      "mulai": 31.692,
+      "durasi": 6.569
+    },
+    {
+      "tipe": "poin",
+      "judul": "3 alasan mereka berdempetan",
+      "poin": [
+        "Ikut *keramaian* pembeli",
+        "Lokasi sudah *terbukti* laku",
+        "Pembeli suka *bandingkan* promo"
+      ],
+      "narasi": "Jadi ada tiga alasan. Pertama, ikut keramaian. Kedua, lokasi yang dipilih pesaing sudah terbukti laku, jadi seperti survei gratis. Ketiga, pembeli suka membandingkan promo, jadi tempat itu makin ramai.",
+      "mulai": 38.262,
+      "durasi": 11.954
+    },
+    {
+      "tipe": "grafik",
+      "judul": "Ilustrasi: pembeli per hari",
+      "data": [
+        {
+          "label": "Jalan sepi",
+          "nilai": 150,
+          "warna": "biru"
+        },
+        {
+          "label": "Jalan ramai",
+          "nilai": 900,
+          "warna": "merah"
+        }
+      ],
+      "narasi": "Toko di jalan ramai bisa didatangi pembeli berkali-kali lipat dibanding jalan sepi. Itu yang mereka kejar.",
+      "mulai": 50.215,
+      "durasi": 6.954
+    },
+    {
+      "tipe": "judul",
+      "emoji": "🤑",
+      "teks": "Yang untung? *Kamu!*",
+      "narasi": "Dan yang paling untung? Ya kamu! Karena mereka saling adu promo, harga jadi lebih murah.",
+      "mulai": 57.169,
+      "durasi": 6.569
+    },
+    {
+      "tipe": "penutup",
+      "teks": "Kalau bermanfaat, *subscribe* ya!",
+      "tanya": "Kamu tim Indomaret atau Alfamart?",
+      "detik": 5,
+      "mulai": 63.738,
+      "durasi": 5
+    }
+  ],
+  "kata": [
+    {
+      "teks": "Pernah",
+      "mulai": 0.25,
+      "selesai": 0.6560439560439559
+    },
+    {
+      "teks": "sadar",
+      "mulai": 0.6560439560439559,
+      "selesai": 1.0620879120879119
+    },
+    {
+      "teks": "nggak,",
+      "mulai": 1.0620879120879119,
+      "selesai": 1.468131868131868
+    },
+    {
+      "teks": "kenapa",
+      "mulai": 1.468131868131868,
+      "selesai": 1.874175824175824
+    },
+    {
+      "teks": "di",
+      "mulai": 1.874175824175824,
+      "selesai": 2.28021978021978
+    },
+    {
+      "teks": "mana",
+      "mulai": 2.28021978021978,
+      "selesai": 2.686263736263736
+    },
+    {
+      "teks": "ada",
+      "mulai": 2.686263736263736,
+      "selesai": 3.092307692307692
+    },
+    {
+      "teks": "Indomaret,",
+      "mulai": 3.092307692307692,
+      "selesai": 3.498351648351648
+    },
+    {
+      "teks": "hampir",
+      "mulai": 3.498351648351648,
+      "selesai": 3.904395604395604
+    },
+    {
+      "teks": "pasti",
+      "mulai": 3.904395604395604,
+      "selesai": 4.31043956043956
+    },
+    {
+      "teks": "ada",
+      "mulai": 4.31043956043956,
+      "selesai": 4.716483516483516
+    },
+    {
+      "teks": "Alfamart",
+      "mulai": 4.716483516483516,
+      "selesai": 5.122527472527472
+    },
+    {
+      "teks": "di",
+      "mulai": 5.122527472527472,
+      "selesai": 5.528571428571428
+    },
+    {
+      "teks": "sebelahnya?",
+      "mulai": 5.528571428571428,
+      "selesai": 5.934615384615384
+    },
+    {
+      "teks": "Apakah",
+      "mulai": 6.434615384615384,
+      "selesai": 6.842307692307692
+    },
+    {
+      "teks": "ini",
+      "mulai": 6.842307692307692,
+      "selesai": 7.249999999999999
+    },
+    {
+      "teks": "cuma",
+      "mulai": 7.249999999999999,
+      "selesai": 7.657692307692307
+    },
+    {
+      "teks": "kebetulan?",
+      "mulai": 7.657692307692307,
+      "selesai": 8.065384615384614
+    },
+    {
+      "teks": "Atau",
+      "mulai": 8.065384615384614,
+      "selesai": 8.473076923076922
+    },
+    {
+      "teks": "sebenarnya",
+      "mulai": 8.473076923076922,
+      "selesai": 8.88076923076923
+    },
+    {
+      "teks": "ada",
+      "mulai": 8.88076923076923,
+      "selesai": 9.288461538461538
+    },
+    {
+      "teks": "strategi",
+      "mulai": 9.288461538461538,
+      "selesai": 9.696153846153845
+    },
+    {
+      "teks": "bisnis",
+      "mulai": 9.696153846153845,
+      "selesai": 10.103846153846153
+    },
+    {
+      "teks": "yang",
+      "mulai": 10.103846153846153,
+      "selesai": 10.51153846153846
+    },
+    {
+      "teks": "licik",
+      "mulai": 10.51153846153846,
+      "selesai": 10.919230769230769
+    },
+    {
+      "teks": "di",
+      "mulai": 10.919230769230769,
+      "selesai": 11.326923076923077
+    },
+    {
+      "teks": "baliknya?",
+      "mulai": 11.326923076923077,
+      "selesai": 11.734615384615385
+    },
+    {
+      "teks": "Bayangkan,",
+      "mulai": 12.234615384615385,
+      "selesai": 12.64065934065934
+    },
+    {
+      "teks": "Indomaret",
+      "mulai": 12.64065934065934,
+      "selesai": 13.046703296703297
+    },
+    {
+      "teks": "punya",
+      "mulai": 13.046703296703297,
+      "selesai": 13.452747252747253
+    },
+    {
+      "teks": "lebih",
+      "mulai": 13.452747252747253,
+      "selesai": 13.858791208791208
+    },
+    {
+      "teks": "dari",
+      "mulai": 13.858791208791208,
+      "selesai": 14.264835164835166
+    },
+    {
+      "teks": "dua",
+      "mulai": 14.264835164835166,
+      "selesai": 14.670879120879121
+    },
+    {
+      "teks": "puluh",
+      "mulai": 14.670879120879121,
+      "selesai": 15.076923076923077
+    },
+    {
+      "teks": "ribu",
+      "mulai": 15.076923076923077,
+      "selesai": 15.482967032967032
+    },
+    {
+      "teks": "gerai.",
+      "mulai": 15.482967032967032,
+      "selesai": 15.889010989010988
+    },
+    {
+      "teks": "Alfamart",
+      "mulai": 15.889010989010988,
+      "selesai": 16.295054945054943
+    },
+    {
+      "teks": "juga",
+      "mulai": 16.295054945054943,
+      "selesai": 16.701098901098902
+    },
+    {
+      "teks": "hampir",
+      "mulai": 16.701098901098902,
+      "selesai": 17.107142857142858
+    },
+    {
+      "teks": "sama",
+      "mulai": 17.107142857142858,
+      "selesai": 17.513186813186813
+    },
+    {
+      "teks": "banyaknya.",
+      "mulai": 17.513186813186813,
+      "selesai": 17.91923076923077
+    },
+    {
+      "teks": "Dua",
+      "mulai": 18.41923076923077,
+      "selesai": 18.826923076923077
+    },
+    {
+      "teks": "raksasa",
+      "mulai": 18.826923076923077,
+      "selesai": 19.234615384615385
+    },
+    {
+      "teks": "ini",
+      "mulai": 19.234615384615385,
+      "selesai": 19.642307692307693
+    },
+    {
+      "teks": "bersaing",
+      "mulai": 19.642307692307693,
+      "selesai": 20.05
+    },
+    {
+      "teks": "ketat.",
+      "mulai": 20.05,
+      "selesai": 20.457692307692305
+    },
+    {
+      "teks": "Tapi",
+      "mulai": 20.457692307692305,
+      "selesai": 20.865384615384613
+    },
+    {
+      "teks": "anehnya,",
+      "mulai": 20.865384615384613,
+      "selesai": 21.27307692307692
+    },
+    {
+      "teks": "mereka",
+      "mulai": 21.27307692307692,
+      "selesai": 21.68076923076923
+    },
+    {
+      "teks": "malah",
+      "mulai": 21.68076923076923,
+      "selesai": 22.088461538461537
+    },
+    {
+      "teks": "sering",
+      "mulai": 22.088461538461537,
+      "selesai": 22.496153846153845
+    },
+    {
+      "teks": "buka",
+      "mulai": 22.496153846153845,
+      "selesai": 22.903846153846153
+    },
+    {
+      "teks": "toko",
+      "mulai": 22.903846153846153,
+      "selesai": 23.31153846153846
+    },
+    {
+      "teks": "berdempetan.",
+      "mulai": 23.31153846153846,
+      "selesai": 23.71923076923077
+    },
+    {
+      "teks": "Coba",
+      "mulai": 24.21923076923077,
+      "selesai": 24.620512820512822
+    },
+    {
+      "teks": "bayangkan",
+      "mulai": 24.620512820512822,
+      "selesai": 25.02179487179487
+    },
+    {
+      "teks": "dua",
+      "mulai": 25.02179487179487,
+      "selesai": 25.423076923076923
+    },
+    {
+      "teks": "penjual",
+      "mulai": 25.423076923076923,
+      "selesai": 25.824358974358976
+    },
+    {
+      "teks": "es",
+      "mulai": 25.824358974358976,
+      "selesai": 26.225641025641025
+    },
+    {
+      "teks": "krim",
+      "mulai": 26.225641025641025,
+      "selesai": 26.626923076923077
+    },
+    {
+      "teks": "di",
+      "mulai": 26.626923076923077,
+      "selesai": 27.02820512820513
+    },
+    {
+      "teks": "pantai.",
+      "mulai": 27.02820512820513,
+      "selesai": 27.42948717948718
+    },
+    {
+      "teks": "Ujung-ujungnya,",
+      "mulai": 27.42948717948718,
+      "selesai": 27.83076923076923
+    },
+    {
+      "teks": "dua-duanya",
+      "mulai": 27.83076923076923,
+      "selesai": 28.23205128205128
+    },
+    {
+      "teks": "pasti",
+      "mulai": 28.23205128205128,
+      "selesai": 28.633333333333333
+    },
+    {
+      "teks": "pindah",
+      "mulai": 28.633333333333333,
+      "selesai": 29.034615384615385
+    },
+    {
+      "teks": "ke",
+      "mulai": 29.034615384615385,
+      "selesai": 29.435897435897434
+    },
+    {
+      "teks": "tengah,",
+      "mulai": 29.435897435897434,
+      "selesai": 29.837179487179487
+    },
+    {
+      "teks": "tempat",
+      "mulai": 29.837179487179487,
+      "selesai": 30.238461538461536
+    },
+    {
+      "teks": "pembeli",
+      "mulai": 30.238461538461536,
+      "selesai": 30.63974358974359
+    },
+    {
+      "teks": "paling",
+      "mulai": 30.63974358974359,
+      "selesai": 31.04102564102564
+    },
+    {
+      "teks": "banyak.",
+      "mulai": 31.04102564102564,
+      "selesai": 31.442307692307693
+    },
+    {
+      "teks": "Dalam",
+      "mulai": 31.942307692307693,
+      "selesai": 32.346923076923076
+    },
+    {
+      "teks": "ilmu",
+      "mulai": 32.346923076923076,
+      "selesai": 32.75153846153846
+    },
+    {
+      "teks": "ekonomi,",
+      "mulai": 32.75153846153846,
+      "selesai": 33.15615384615385
+    },
+    {
+      "teks": "ini",
+      "mulai": 33.15615384615385,
+      "selesai": 33.56076923076923
+    },
+    {
+      "teks": "disebut",
+      "mulai": 33.56076923076923,
+      "selesai": 33.965384615384615
+    },
+    {
+      "teks": "Hukum",
+      "mulai": 33.965384615384615,
+      "selesai": 34.370000000000005
+    },
+    {
+      "teks": "Hotelling.",
+      "mulai": 34.370000000000005,
+      "selesai": 34.77461538461539
+    },
+    {
+      "teks": "Pesaing",
+      "mulai": 34.77461538461539,
+      "selesai": 35.17923076923077
+    },
+    {
+      "teks": "cenderung",
+      "mulai": 35.17923076923077,
+      "selesai": 35.58384615384615
+    },
+    {
+      "teks": "berkumpul",
+      "mulai": 35.58384615384615,
+      "selesai": 35.988461538461536
+    },
+    {
+      "teks": "di",
+      "mulai": 35.988461538461536,
+      "selesai": 36.393076923076926
+    },
+    {
+      "teks": "titik",
+      "mulai": 36.393076923076926,
+      "selesai": 36.79769230769231
+    },
+    {
+      "teks": "yang",
+      "mulai": 36.79769230769231,
+      "selesai": 37.20230769230769
+    },
+    {
+      "teks": "paling",
+      "mulai": 37.20230769230769,
+      "selesai": 37.60692307692308
+    },
+    {
+      "teks": "ramai.",
+      "mulai": 37.60692307692308,
+      "selesai": 38.011538461538464
+    },
+    {
+      "teks": "Jadi",
+      "mulai": 38.511538461538464,
+      "selesai": 38.90649867374005
+    },
+    {
+      "teks": "ada",
+      "mulai": 38.90649867374005,
+      "selesai": 39.30145888594165
+    },
+    {
+      "teks": "tiga",
+      "mulai": 39.30145888594165,
+      "selesai": 39.69641909814324
+    },
+    {
+      "teks": "alasan.",
+      "mulai": 39.69641909814324,
+      "selesai": 40.09137931034483
+    },
+    {
+      "teks": "Pertama,",
+      "mulai": 40.09137931034483,
+      "selesai": 40.48633952254642
+    },
+    {
+      "teks": "ikut",
+      "mulai": 40.48633952254642,
+      "selesai": 40.88129973474801
+    },
+    {
+      "teks": "keramaian.",
+      "mulai": 40.88129973474801,
+      "selesai": 41.27625994694961
+    },
+    {
+      "teks": "Kedua,",
+      "mulai": 41.27625994694961,
+      "selesai": 41.6712201591512
+    },
+    {
+      "teks": "lokasi",
+      "mulai": 41.6712201591512,
+      "selesai": 42.066180371352786
+    },
+    {
+      "teks": "yang",
+      "mulai": 42.066180371352786,
+      "selesai": 42.46114058355438
+    },
+    {
+      "teks": "dipilih",
+      "mulai": 42.46114058355438,
+      "selesai": 42.85610079575597
+    },
+    {
+      "teks": "pesaing",
+      "mulai": 42.85610079575597,
+      "selesai": 43.25106100795756
+    },
+    {
+      "teks": "sudah",
+      "mulai": 43.25106100795756,
+      "selesai": 43.646021220159156
+    },
+    {
+      "teks": "terbukti",
+      "mulai": 43.646021220159156,
+      "selesai": 44.040981432360745
+    },
+    {
+      "teks": "laku,",
+      "mulai": 44.040981432360745,
+      "selesai": 44.435941644562334
+    },
+    {
+      "teks": "jadi",
+      "mulai": 44.435941644562334,
+      "selesai": 44.83090185676393
+    },
+    {
+      "teks": "seperti",
+      "mulai": 44.83090185676393,
+      "selesai": 45.22586206896552
+    },
+    {
+      "teks": "survei",
+      "mulai": 45.22586206896552,
+      "selesai": 45.62082228116711
+    },
+    {
+      "teks": "gratis.",
+      "mulai": 45.62082228116711,
+      "selesai": 46.015782493368704
+    },
+    {
+      "teks": "Ketiga,",
+      "mulai": 46.015782493368704,
+      "selesai": 46.41074270557029
+    },
+    {
+      "teks": "pembeli",
+      "mulai": 46.41074270557029,
+      "selesai": 46.80570291777188
+    },
+    {
+      "teks": "suka",
+      "mulai": 46.80570291777188,
+      "selesai": 47.20066312997348
+    },
+    {
+      "teks": "membandingkan",
+      "mulai": 47.20066312997348,
+      "selesai": 47.59562334217507
+    },
+    {
+      "teks": "promo,",
+      "mulai": 47.59562334217507,
+      "selesai": 47.990583554376656
+    },
+    {
+      "teks": "jadi",
+      "mulai": 47.990583554376656,
+      "selesai": 48.38554376657825
+    },
+    {
+      "teks": "tempat",
+      "mulai": 48.38554376657825,
+      "selesai": 48.78050397877984
+    },
+    {
+      "teks": "itu",
+      "mulai": 48.78050397877984,
+      "selesai": 49.17546419098144
+    },
+    {
+      "teks": "makin",
+      "mulai": 49.17546419098144,
+      "selesai": 49.570424403183026
+    },
+    {
+      "teks": "ramai.",
+      "mulai": 49.570424403183026,
+      "selesai": 49.96538461538462
+    },
+    {
+      "teks": "Toko",
+      "mulai": 50.46538461538462,
+      "selesai": 50.868750000000006
+    },
+    {
+      "teks": "di",
+      "mulai": 50.868750000000006,
+      "selesai": 51.27211538461539
+    },
+    {
+      "teks": "jalan",
+      "mulai": 51.27211538461539,
+      "selesai": 51.675480769230774
+    },
+    {
+      "teks": "ramai",
+      "mulai": 51.675480769230774,
+      "selesai": 52.07884615384616
+    },
+    {
+      "teks": "bisa",
+      "mulai": 52.07884615384616,
+      "selesai": 52.48221153846154
+    },
+    {
+      "teks": "didatangi",
+      "mulai": 52.48221153846154,
+      "selesai": 52.885576923076925
+    },
+    {
+      "teks": "pembeli",
+      "mulai": 52.885576923076925,
+      "selesai": 53.28894230769232
+    },
+    {
+      "teks": "berkali-kali",
+      "mulai": 53.28894230769232,
+      "selesai": 53.6923076923077
+    },
+    {
+      "teks": "lipat",
+      "mulai": 53.6923076923077,
+      "selesai": 54.095673076923084
+    },
+    {
+      "teks": "dibanding",
+      "mulai": 54.095673076923084,
+      "selesai": 54.49903846153847
+    },
+    {
+      "teks": "jalan",
+      "mulai": 54.49903846153847,
+      "selesai": 54.90240384615385
+    },
+    {
+      "teks": "sepi.",
+      "mulai": 54.90240384615385,
+      "selesai": 55.305769230769236
+    },
+    {
+      "teks": "Itu",
+      "mulai": 55.305769230769236,
+      "selesai": 55.70913461538462
+    },
+    {
+      "teks": "yang",
+      "mulai": 55.70913461538462,
+      "selesai": 56.112500000000004
+    },
+    {
+      "teks": "mereka",
+      "mulai": 56.112500000000004,
+      "selesai": 56.51586538461539
+    },
+    {
+      "teks": "kejar.",
+      "mulai": 56.51586538461539,
+      "selesai": 56.91923076923077
+    },
+    {
+      "teks": "Dan",
+      "mulai": 57.41923076923077,
+      "selesai": 57.823846153846155
+    },
+    {
+      "teks": "yang",
+      "mulai": 57.823846153846155,
+      "selesai": 58.228461538461545
+    },
+    {
+      "teks": "paling",
+      "mulai": 58.228461538461545,
+      "selesai": 58.63307692307693
+    },
+    {
+      "teks": "untung?",
+      "mulai": 58.63307692307693,
+      "selesai": 59.03769230769231
+    },
+    {
+      "teks": "Ya",
+      "mulai": 59.03769230769231,
+      "selesai": 59.44230769230769
+    },
+    {
+      "teks": "kamu!",
+      "mulai": 59.44230769230769,
+      "selesai": 59.846923076923076
+    },
+    {
+      "teks": "Karena",
+      "mulai": 59.846923076923076,
+      "selesai": 60.251538461538466
+    },
+    {
+      "teks": "mereka",
+      "mulai": 60.251538461538466,
+      "selesai": 60.65615384615385
+    },
+    {
+      "teks": "saling",
+      "mulai": 60.65615384615385,
+      "selesai": 61.06076923076923
+    },
+    {
+      "teks": "adu",
+      "mulai": 61.06076923076923,
+      "selesai": 61.46538461538462
+    },
+    {
+      "teks": "promo,",
+      "mulai": 61.46538461538462,
+      "selesai": 61.870000000000005
+    },
+    {
+      "teks": "harga",
+      "mulai": 61.870000000000005,
+      "selesai": 62.27461538461539
+    },
+    {
+      "teks": "jadi",
+      "mulai": 62.27461538461539,
+      "selesai": 62.67923076923077
+    },
+    {
+      "teks": "lebih",
+      "mulai": 62.67923076923077,
+      "selesai": 63.08384615384615
+    },
+    {
+      "teks": "murah.",
+      "mulai": 63.08384615384615,
+      "selesai": 63.48846153846154
+    }
+  ]
+}
