@@ -194,3 +194,4 @@ export const Gaya3DVoxel = buatGaya('voxel', OverlayVoxel);
 export const Gaya3DMiniatur = buatGaya('tiltshift', OverlayMiniatur);
 export const Gaya3DNeon = buatGaya('neon', OverlayNeon);
 export const Gaya3DIso = buatGaya('iso', OverlayIso, {orto: true});
+export const Gaya3DStickman = buatGaya('stickman', OverlayVoxel);

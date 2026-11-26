@@ -9,7 +9,7 @@ import {siapkanEfek} from './siapkan.mjs';
 const AKAR = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 siapkanEfek();
 
-const semua = ['Premium1-Voxel', 'Premium2-Miniatur', 'Premium3-Neon', 'Premium4-Isometrik'];
+const semua = ['Premium1-Voxel', 'Premium2-Miniatur', 'Premium3-Neon', 'Premium4-Isometrik', 'Premium5-Stickman'];
 const pilih = process.argv[2] ? semua.filter((g) => g.toLowerCase().includes(process.argv[2].toLowerCase())) : semua;
 fs.mkdirSync(path.join(AKAR, 'out', 'premium'), {recursive: true});
 for (const g of pilih) {

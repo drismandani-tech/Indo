@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type {Dunia} from './Mesin';
 
-export type Varian = 'voxel' | 'tiltshift' | 'neon' | 'iso';
+export type Varian = 'voxel' | 'tiltshift' | 'neon' | 'iso' | 'stickman';
 
 export const FPS3D = 24;
 export const DURASI3D = 12 * FPS3D;
@@ -35,6 +35,7 @@ type Pal = {
 };
 
 const PALET: Record<Varian, Pal> = {
+  stickman: {langit: '#BFE2FF', kabut: '#D8ECFF', jalan: ['#4B5563', '#3F4753'], trotoar: ['#D1D5DB', '#BFC5CC'], rumah: ['#F5E6C8', '#CDE7F0', '#F7D6D0', '#E3F1D4', '#F3E3F5'], daun: '#3FA34D', kulit: '#E9B98C', baju: ['#F2C230', '#2F80ED', '#EB5757', '#27AE60', '#9B51E0', '#F2994A'], balok: ['#E53935', '#1E88E5', '#43A047', '#FDD835', '#FB8C00']},
   voxel: {langit: '#BFE2FF', kabut: '#D8ECFF', jalan: ['#4B5563', '#3F4753'], trotoar: ['#D1D5DB', '#BFC5CC'], rumah: ['#F5E6C8', '#CDE7F0', '#F7D6D0', '#E3F1D4', '#F3E3F5'], daun: '#3FA34D', kulit: '#E9B98C', baju: ['#F2C230', '#2F80ED', '#EB5757', '#27AE60', '#9B51E0', '#F2994A'], balok: ['#E53935', '#1E88E5', '#43A047', '#FDD835', '#FB8C00']},
   tiltshift: {langit: '#CFEFFF', kabut: '#E3F5FF', jalan: ['#56606E', '#4A5361'], trotoar: ['#E5E7EB', '#D1D5DB'], rumah: ['#FFD6A5', '#BDE0FE', '#FFADAD', '#CAFFBF', '#FDFFB6', '#E4C1F9'], daun: '#4CBB5E', kulit: '#E9B98C', baju: ['#FF595E', '#FFCA3A', '#1982C4', '#8AC926', '#6A4C93'], balok: ['#FF595E', '#1982C4', '#8AC926', '#FFCA3A', '#FF924C']},
   neon: {langit: '#0B1030', kabut: '#151A45', jalan: ['#1E2233', '#191C2B'], trotoar: ['#3A3F55', '#33384C'], rumah: ['#3B3355', '#2E3A55', '#4A3550', '#2F4550', '#3D3D5C'], daun: '#1F6B4A', kulit: '#C99A72', baju: ['#F2C230', '#2F80ED', '#EB5757', '#27AE60', '#9B51E0'], balok: ['#FF2E63', '#08D9D6', '#FFD460', '#7A5CFF', '#FF8C42']},
@@ -194,6 +195,80 @@ const buatOrang = (s: THREE.Scene, baju: string, kulit: string, rambut: string, 
   balok(g, 0.13, 0.2, 0.05, -0.2, 2.42, 0.45, '#1B1B1B', false);
   balok(g, 0.13, 0.2, 0.05, 0.2, 2.42, 0.45, '#1B1B1B', false);
   balok(g, 0.3, 0.07, 0.05, 0, 2.2, 0.45, '#8B3A3A', false);
+  return {g, kakiK, kakiN, tanganK, tanganN};
+};
+
+// ---------- stickman 3D (badan garis tebal, kepala bulat, syal warna) ----------
+const geoTulang = new THREE.CapsuleGeometry(0.11, 1, 6, 14);
+const geoKepala = new THREE.SphereGeometry(0.44, 32, 24);
+const geoMata = new THREE.SphereGeometry(0.075, 16, 12);
+const bahanTinta = new THREE.MeshStandardMaterial({color: '#17171D', roughness: 0.38, metalness: 0.05});
+const bahanMata = new THREE.MeshStandardMaterial({color: '#FFFFFF', roughness: 0.25});
+const tulang = (p: THREE.Object3D, x1: number, y1: number, x2: number, y2: number, tebal = 1) => {
+  const a = V(x1, y1, 0);
+  const b = V(x2, y2, 0);
+  const m = new THREE.Mesh(geoTulang, bahanTinta);
+  const pj = a.distanceTo(b);
+  m.scale.set(tebal, pj, tebal);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize());
+  m.castShadow = true;
+  m.receiveShadow = true;
+  p.add(m);
+  return m;
+};
+const buatStickman = (s: THREE.Scene, syal: string, skala = 1): Orang => {
+  const g = new THREE.Group();
+  g.scale.setScalar(skala);
+  s.add(g);
+  const sendi = (x: number, y: number) => {
+    const p = new THREE.Group();
+    p.position.set(x, y, 0);
+    g.add(p);
+    return p;
+  };
+  const kakiK = sendi(-0.13, 1.05);
+  const kakiN = sendi(0.13, 1.05);
+  tulang(kakiK, 0, 0, -0.04, -0.98);
+  tulang(kakiN, 0, 0, 0.04, -0.98);
+  // telapak kaki kecil
+  for (const k of [kakiK, kakiN]) {
+    const t = new THREE.Mesh(geoMata, bahanTinta);
+    t.scale.set(1.6, 0.9, 2.6);
+    t.position.set(0, -1.04, 0.1);
+    t.castShadow = true;
+    k.add(t);
+  }
+  tulang(g, 0, 1.05, 0, 1.98, 1.15);
+  const tanganK = sendi(-0.06, 1.88);
+  const tanganN = sendi(0.06, 1.88);
+  tulang(tanganK, 0, 0, -0.16, -0.92, 0.9);
+  tulang(tanganN, 0, 0, 0.16, -0.92, 0.9);
+  const kepala = new THREE.Mesh(geoKepala, bahanTinta);
+  kepala.position.set(0, 2.5, 0);
+  kepala.castShadow = true;
+  g.add(kepala);
+  for (const x of [-0.15, 0.15]) {
+    const m = new THREE.Mesh(geoMata, bahanMata);
+    m.scale.set(0.9, 1.4, 0.5);
+    m.position.set(x, 2.56, 0.41);
+    g.add(m);
+  }
+  const senyum = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.025, 8, 20, Math.PI), bahanMata);
+  senyum.rotation.z = Math.PI;
+  senyum.position.set(0, 2.42, 0.42);
+  g.add(senyum);
+  // syal berwarna supaya tiap orang beda
+  const sy = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.08, 10, 24), bahan(syal, {r: 0.5}));
+  sy.rotation.x = Math.PI / 2;
+  sy.position.set(0, 2.0, 0);
+  sy.castShadow = true;
+  g.add(sy);
+  const ujung = new THREE.Mesh(geoBulat, bahan(syal, {r: 0.5}));
+  ujung.scale.set(0.14, 0.42, 0.08);
+  ujung.position.set(0.1, 1.8, 0.17);
+  ujung.rotation.z = 0.15;
+  g.add(ujung);
   return {g, kakiK, kakiN, tanganK, tanganN};
 };
 
@@ -395,11 +470,11 @@ export const bangunKota = (varian: Varian) => (d: Dunia): DataKota => {
   // orang-orang
   const orang: DataKota['orang'] = [];
   for (let i = 0; i < 18; i++) {
-    const o = buatOrang(scene, P.baju[i % P.baju.length], P.kulit, ['#2B1D14', '#1A1A1A', '#5A3A22'][i % 3], ['#1F3A93', '#333333', '#5C4033'][i % 3], 0.85);
+    const o = varian === 'stickman' ? buatStickman(scene, P.baju[i % P.baju.length], 0.9) : buatOrang(scene, P.baju[i % P.baju.length], P.kulit, ['#2B1D14', '#1A1A1A', '#5A3A22'][i % 3], ['#1F3A93', '#333333', '#5C4033'][i % 3], 0.85);
     const arah = i % 3 === 0 ? -1 : 1;
     orang.push({o, x0: -30 + r() * 26 + (arah < 0 ? 40 : 0), z: -5.2 + (i % 2) * 1.1 + (i % 4 === 3 ? 10.8 : 0), kec: 0.06 + r() * 0.03, fase: r() * 6, arah});
   }
-  const pahlawan = buatOrang(scene, '#F2C230', P.kulit, '#1A1A1A', '#1F3A93', 1.15);
+  const pahlawan = varian === 'stickman' ? buatStickman(scene, '#FFC21A', 1.25) : buatOrang(scene, '#F2C230', P.kulit, '#1A1A1A', '#1F3A93', 1.15);
 
   // mobil
   const mobil: DataKota['mobil'] = [];
@@ -422,6 +497,7 @@ export const bangunKota = (varian: Varian) => (d: Dunia): DataKota => {
   if (d.post) {
     const u = d.post.vig.uniforms;
     const atur: Record<Varian, {bloom: number; amb: number; vig: number; warm: number; kontras: number; sat: number}> = {
+      stickman: {bloom: 0.12, amb: 1.2, vig: 0.3, warm: 0.15, kontras: 0.22, sat: 1.12},
       voxel: {bloom: 0.12, amb: 1.2, vig: 0.3, warm: 0.15, kontras: 0.2, sat: 1.12},
       tiltshift: {bloom: 0.1, amb: 1.25, vig: 0.42, warm: 0.25, kontras: 0.28, sat: 1.35},
       neon: {bloom: 0.38, amb: 0.35, vig: 0.5, warm: -0.2, kontras: 0.3, sat: 1.2},
@@ -491,6 +567,8 @@ export const perbaruiKota = (d: Dunia, f: number, raw: unknown) => {
 
   // pahlawan
   const h = k.pahlawan;
+  // stickman: lengan dari leher, jadi angkat membentuk huruf V supaya tidak ketutup kepala
+  const angkat = v === 'stickman' ? 0.78 : 1;
   if (f < B.s3) {
     const x = lerp(-16, -3.5, seg(f, B.s2 - 10, B.s3));
     h.g.position.set(x, 0, -4.3);
@@ -501,15 +579,15 @@ export const perbaruiKota = (d: Dunia, f: number, raw: unknown) => {
     h.g.rotation.y = lerp(Math.PI / 2, 0, seg(f, B.s3, B.s3 + 10));
     jalanKaki(h, 0, 0);
     // kaget melihat hujan balok
-    h.tanganK.rotation.z = -2.6 * seg(f, B.s3 + 8, B.s3 + 16);
-    h.tanganN.rotation.z = 2.6 * seg(f, B.s3 + 8, B.s3 + 16);
+    h.tanganK.rotation.z = -2.6 * angkat * seg(f, B.s3 + 8, B.s3 + 16);
+    h.tanganN.rotation.z = 2.6 * angkat * seg(f, B.s3 + 8, B.s3 + 16);
   } else {
     // berdiri di puncak tumpukan, bersorak
     h.g.position.set(0, Math.max(tinggi, k.tumpukan.puncak.y * 0.9), 1.2);
     h.g.rotation.y = Math.sin(f / 10) * 0.2;
     const sorak = Math.sin(f * 0.5) * 0.25;
-    h.tanganK.rotation.z = -2.8 + sorak;
-    h.tanganN.rotation.z = 2.8 - sorak;
+    h.tanganK.rotation.z = (-2.8 + sorak) * angkat;
+    h.tanganN.rotation.z = (2.8 - sorak) * angkat;
     h.kakiK.rotation.x = h.kakiN.rotation.x = 0;
     h.g.position.y += Math.abs(Math.sin(f * 0.5)) * 0.4;
   }

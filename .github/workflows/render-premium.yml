@@ -17,9 +17,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Tiap gaya dirender di mesin sendiri secara paralel, supaya cepat selesai.
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        gaya: [Premium1-Voxel, Premium2-Miniatur, Premium3-Neon, Premium4-Isometrik, Premium5-Stickman]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,12 +36,27 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: npm ci
-      - run: node scripts/render-premium.mjs
+      - run: node scripts/render-premium.mjs ${{ matrix.gaya }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.gaya }}
+          path: out/premium/*.mp4
+
+  release:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: hasil
+          merge-multiple: true
       - name: Buat Release (download MP4 langsung dari HP)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "contoh-premium-${{ github.run_number }}" out/premium/*.mp4 \
+          gh release create "contoh-premium-${{ github.run_number }}" hasil/*.mp4 \
+            --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
-            --title "✨ Contoh 4 Gaya Premium 3D" \
-            --notes "Empat contoh gaya 3D (voxel siang, kota miniatur, malam neon, isometrik) untuk topik Indomaret & Alfamart, format Shorts 12 detik. Tekan file .mp4 untuk download."
+            --title "✨ Contoh Gaya Premium 3D" \
+            --notes "Contoh gaya 3D (voxel siang, kota miniatur, malam neon, isometrik, stickman) untuk topik Indomaret & Alfamart, format Shorts 12 detik. Tekan file .mp4 untuk download."
