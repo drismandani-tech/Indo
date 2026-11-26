@@ -6,13 +6,20 @@ import {Gaya2Kolase} from './Gaya2Kolase';
 import {Gaya3Whiteboard} from './Gaya3Whiteboard';
 import {Gaya4Meme} from './Gaya4Meme';
 import {Gaya5Infografis} from './Gaya5Infografis';
+import {Gaya3DIso, Gaya3DMiniatur, Gaya3DNeon, Gaya3DVoxel} from '../sinema/Gaya3D';
+import {DURASI3D, FPS3D} from '../sinema/kota';
 
 const gaya: [string, React.FC][] = [['Gaya1-Maskot', Gaya1Maskot], ['Gaya2-Kolase', Gaya2Kolase], ['Gaya3-Whiteboard', Gaya3Whiteboard], ['Gaya4-Meme', Gaya4Meme], ['Gaya5-Infografis', Gaya5Infografis]];
+
+const gaya3d: [string, React.FC][] = [['Premium1-Voxel', Gaya3DVoxel], ['Premium2-Miniatur', Gaya3DMiniatur], ['Premium3-Neon', Gaya3DNeon], ['Premium4-Isometrik', Gaya3DIso]];
 
 export const DaftarGaya: React.FC = () => (
   <Folder name="Contoh-Gaya">
     {gaya.map(([id, K]) => (
       <Composition key={id} id={id} component={K} width={1080} height={1920} fps={FPS} durationInFrames={DURASI} />
+    ))}
+    {gaya3d.map(([id, K]) => (
+      <Composition key={id} id={id} component={K} width={1080} height={1920} fps={FPS3D} durationInFrames={DURASI3D} />
     ))}
   </Folder>
 );

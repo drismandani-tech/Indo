@@ -5,7 +5,8 @@ name: Render Contoh Gaya
 on:
   push:
     paths:
-      - 'src/gaya/**'
+      - 'src/gaya/Gaya*.tsx'
+      - 'src/gaya/bersama.tsx'
   workflow_dispatch:
 
 permissions:

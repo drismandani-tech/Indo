@@ -1,0 +1,42 @@
+# Render 4 contoh gaya premium 3D (voxel, miniatur, neon, isometrik).
+# Jalan otomatis kalau file di src/sinema/ berubah, atau manual dari tab Actions.
+name: Render Contoh Gaya Premium 3D
+
+on:
+  push:
+    paths:
+      - 'src/sinema/**'
+      - 'scripts/render-premium.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-premium-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: npm ci
+      - run: node scripts/render-premium.mjs
+      - name: Buat Release (download MP4 langsung dari HP)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "contoh-premium-${{ github.run_number }}" out/premium/*.mp4 \
+            --target "${{ github.sha }}" \
+            --title "✨ Contoh 4 Gaya Premium 3D" \
+            --notes "Empat contoh gaya 3D (voxel siang, kota miniatur, malam neon, isometrik) untuk topik Indomaret & Alfamart, format Shorts 12 detik. Tekan file .mp4 untuk download."
