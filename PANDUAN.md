@@ -115,7 +115,16 @@ Lalu daftar adegan. Setiap adegan dimulai dengan `- tipe:`.
 | `emoji` | Ilustrasi pakai emoji + label | `item` |
 | `grafik` | Grafik batang naik | `data` |
 | `kutipan` | Kutipan / istilah / definisi | `teks` (opsional: `sumber`) |
-| `penutup` | Ajakan like, subscribe, komentar | (opsional: `teks`, `tanya`, `detik`) |
+| `sorot` | Satu ikon besar dikelilingi label (maks 4) | `ikon` (opsional: `teks`, `label`) |
+| `penutup` | Ajakan like, subscribe, komentar + tangan yang menekan tombol | (opsional: `teks`, `tanya`, `detik`) |
+
+### Ikon 3D otomatis ✨
+
+Semua emoji yang kamu tulis di naskah (di `emoji:`, `ikon:`, `dekor:`) **otomatis diganti ikon 3D**
+yang lebih cantik (Fluent Emoji 3D dari Microsoft, gratis dan boleh dipakai untuk YouTube).
+Jadi cukup ketik emoji dari keyboard HP seperti biasa: 🏪 🛒 💰 📈 🚚 🏦 📱 🍜 dan lainnya.
+
+Kalau ada emoji yang tidak punya versi 3D, tetap tampil sebagai emoji biasa.
 
 ### Contoh setiap tipe
 
@@ -181,6 +190,7 @@ adegan:
     data:
       - label: Jan
         nilai: 40
+        emoji: 🙂        # opsional: ikon di atas batang
       - label: Jun
         nilai: 25
       - label: Des
@@ -190,7 +200,17 @@ adegan:
   - tipe: kutipan
     teks: Harga naik kalau *barang sedikit* tapi yang mau beli banyak.
     sumber: Hukum Permintaan & Penawaran
+    emoji: 🎓            # opsional: ikon kecil di pojok
     narasi: Ini namanya hukum permintaan dan penawaran.
+
+  - tipe: sorot
+    ikon: 🌶️
+    teks: Kenapa cabai *cepat busuk*?
+    label:            # maksimal 4 label
+      - Kena hujan
+      - Gudang lembap
+      - Jalan jauh
+    narasi: Cabai cepat busuk karena kena hujan, disimpan di gudang lembap, dan perjalanannya jauh.
 
   - tipe: penutup
     teks: Kalau bermanfaat, *subscribe* ya!
@@ -201,6 +221,8 @@ adegan:
 ### Pengaturan tambahan (opsional, taruh di bagian atas)
 
 ```yaml
+dekor: [🛒, 💰, 🏪, 🛍️]  # ikon 3D kecil melayang di pinggir layar (maks 6), pilih yang sesuai topik
+efek_suara: true        # efek suara whoosh/pop/ding otomatis (false = matikan)
 subtitle: true          # false = tanpa subtitle
 volume_musik: 0.1       # 0.0 – 1.0 (pelan sampai keras)
 whisper_model: small    # small (default, lebih akurat) | base (lebih cepat)

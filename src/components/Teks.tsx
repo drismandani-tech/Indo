@@ -1,6 +1,7 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {warna} from '../theme';
+import {Ikon, Kilau, Sinar} from './Efek';
 
 // Pecah teks menjadi kata. Kata di antara *bintang* diberi stabilo kuning.
 export const pecahKata = (teks: string) => {
@@ -126,27 +127,28 @@ export const Muncul: React.FC<{
   );
 };
 
-// Emoji yang memantul pelan terus-menerus agar layar tidak "diam".
-export const EmojiGoyang: React.FC<{emoji: string; ukuran: number; tunda?: number}> = ({
-  emoji,
-  ukuran,
-  tunda = 0,
-}) => {
+// Ikon 3D yang memantul pelan terus-menerus agar layar tidak "diam".
+// sinar = sunburst berputar di belakangnya, kilau = bintang-bintang kecil.
+export const EmojiGoyang: React.FC<{
+  emoji: string;
+  ukuran: number;
+  tunda?: number;
+  sinar?: boolean;
+  kilau?: boolean;
+  warnaSinar?: string;
+}> = ({emoji, ukuran, tunda = 0, sinar = false, kilau = false, warnaSinar}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame: frame - tunda, fps, config: {damping: 8, mass: 0.8}});
-  const goyang = Math.sin((frame - tunda) / 9) * 6;
+  const goyang = Math.sin((frame - tunda) / 9) * 5;
   const naik = Math.sin((frame - tunda) / 14) * ukuran * 0.04;
   return (
-    <div
-      style={{
-        fontSize: ukuran,
-        lineHeight: 1,
-        transform: `translateY(${naik}px) rotate(${goyang}deg) scale(${s})`,
-        filter: 'drop-shadow(0 12px 0 rgba(29,27,58,0.12))',
-      }}
-    >
-      {emoji}
+    <div style={{position: 'relative', width: ukuran, height: ukuran, flexShrink: 0}}>
+      {sinar ? <Sinar ukuran={ukuran * 2.3} tunda={tunda} warnaSinar={warnaSinar} /> : null}
+      <div style={{transform: `translateY(${naik}px) rotate(${goyang}deg) scale(${s})`}}>
+        <Ikon emoji={emoji} ukuran={ukuran} />
+      </div>
+      {kilau ? <Kilau lebar={ukuran * 1.6} tinggi={ukuran * 1.4} tunda={tunda + 6} seed={emoji} /> : null}
     </div>
   );
 };

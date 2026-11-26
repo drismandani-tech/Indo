@@ -21,7 +21,7 @@ export type ItemBanding = {
 };
 
 export type ItemEmoji = {emoji: string; label?: string};
-export type ItemGrafik = {label: string; nilai: number; warna?: string};
+export type ItemGrafik = {label: string; nilai: number; warna?: string; emoji?: string};
 
 export type Adegan = AdeganDasar &
   (
@@ -32,8 +32,9 @@ export type Adegan = AdeganDasar &
     | {tipe: 'tanya'; teks: string; emoji?: string}
     | {tipe: 'emoji'; judul?: string; item: ItemEmoji[]}
     | {tipe: 'grafik'; judul?: string; satuan?: string; data: ItemGrafik[]}
-    | {tipe: 'kutipan'; teks: string; sumber?: string}
+    | {tipe: 'kutipan'; teks: string; sumber?: string; emoji?: string}
     | {tipe: 'penutup'; teks?: string; tanya?: string}
+    | {tipe: 'sorot'; ikon: string; teks?: string; label?: string[]}
   );
 
 export type DataVideo = {
@@ -46,4 +47,7 @@ export type DataVideo = {
   adegan: Adegan[];
   kata: Kata[]; // untuk subtitle kata-per-kata
   subtitle: boolean;
+  ikon: Record<string, string>; // emoji -> file ikon 3D di public/
+  dekor: string[]; // emoji yang melayang di latar
+  efek: {whoosh: string; pop: string; ding: string; klik: string} | null; // efek suara
 };

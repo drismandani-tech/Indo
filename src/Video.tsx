@@ -13,6 +13,8 @@ import {Emoji} from './scenes/Emoji';
 import {Grafik} from './scenes/Grafik';
 import {Kutipan} from './scenes/Kutipan';
 import {Penutup} from './scenes/Penutup';
+import {Sorot} from './scenes/Sorot';
+import {PenyediaData} from './konteks';
 
 const TampilAdegan: React.FC<{a: Adegan; nomor: number}> = ({a, nomor}) => {
   switch (a.tipe) {
@@ -31,9 +33,11 @@ const TampilAdegan: React.FC<{a: Adegan; nomor: number}> = ({a, nomor}) => {
     case 'grafik':
       return <Grafik nomor={nomor} judul={a.judul} satuan={a.satuan} data={a.data} />;
     case 'kutipan':
-      return <Kutipan nomor={nomor} teks={a.teks} sumber={a.sumber} />;
+      return <Kutipan nomor={nomor} teks={a.teks} sumber={a.sumber} emoji={a.emoji} />;
     case 'penutup':
       return <Penutup nomor={nomor} teks={a.teks} tanya={a.tanya} />;
+    case 'sorot':
+      return <Sorot nomor={nomor} ikon={a.ikon} teks={a.teks} label={a.label} />;
   }
 };
 
@@ -53,8 +57,9 @@ const GarisKemajuan: React.FC = () => {
 export const Video: React.FC<DataVideo> = (data) => {
   const {fps} = useVideoConfig();
   return (
+    <PenyediaData data={{ikon: data.ikon ?? {}, efek: data.efek ?? null}}>
     <AbsoluteFill style={{fontFamily: huruf}}>
-      <Latar />
+      <Latar dekor={data.dekor ?? []} />
       {data.adegan.map((a, i) => (
         <Sequence
           key={i}
@@ -70,5 +75,6 @@ export const Video: React.FC<DataVideo> = (data) => {
       {data.suara ? <Html5Audio src={staticFile(data.suara)} /> : null}
       {data.musik ? <Html5Audio src={staticFile(data.musik)} volume={data.volumeMusik} loop /> : null}
     </AbsoluteFill>
+    </PenyediaData>
   );
 };

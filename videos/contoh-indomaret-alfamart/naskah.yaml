@@ -12,6 +12,9 @@ format: keduanya
 # draft = 720p (cepat, untuk cek) | final = 1080p
 kualitas: final
 
+# Ikon 3D kecil yang melayang di pinggir layar sepanjang video (maks 6)
+dekor: [🛒, 💰, 🏪, 🛍️, 🧾, 🪙]
+
 # Taruh rekaman suaramu di folder ini dengan nama suara.m4a (atau suara.mp3).
 # Kalau belum ada, video tetap dibuat (tanpa suara) dengan durasi perkiraan.
 
@@ -65,7 +68,18 @@ adegan:
   - tipe: kutipan
     teks: Pesaing cenderung *berkumpul* di titik yang paling ramai.
     sumber: Hukum Hotelling, 1929
+    emoji: 🎓
     narasi: Dalam ilmu ekonomi, ini disebut Hukum Hotelling. Pesaing cenderung berkumpul di titik yang paling ramai.
+
+  - tipe: sorot
+    ikon: 🏪
+    teks: Lokasi *incaran* minimarket
+    label:
+      - Dekat perumahan
+      - Pinggir jalan raya
+      - Dekat sekolah
+      - Ada parkiran
+    narasi: Coba perhatikan. Minimarket selalu mengincar lokasi yang dekat perumahan, di pinggir jalan raya, dekat sekolah, dan ada parkirannya.
 
   - tipe: poin
     judul: 3 alasan mereka berdempetan
@@ -80,9 +94,11 @@ adegan:
     data:
       - label: Jalan sepi
         nilai: 150
+        emoji: 🐢
         warna: biru
       - label: Jalan ramai
         nilai: 900
+        emoji: 🔥
         warna: merah
     narasi: Toko di jalan ramai bisa didatangi pembeli berkali-kali lipat dibanding jalan sepi. Itu yang mereka kejar.
 

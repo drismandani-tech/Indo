@@ -17,7 +17,9 @@ Tulis naskah + rekam suara dari HP → GitHub merender videonya → download MP4
 
 ## Fitur
 
-- 9 jenis adegan siap pakai: judul, tanya, angka, banding, poin, emoji, grafik, kutipan, penutup
+- 10 jenis adegan siap pakai: judul, tanya, angka, banding, poin, emoji, grafik, kutipan, sorot, penutup
+- Ikon 3D otomatis (emoji di naskah → ikon 3D Fluent Emoji, lisensi MIT), sinar berputar, kilau, confetti
+- Efek suara whoosh/pop/ding buatan sendiri (bebas hak cipta)
 - Subtitle kata-per-kata otomatis (Whisper, bahasa Indonesia)
 - Adegan otomatis pas dengan suaramu
 - Suara HP dirapikan otomatis (kurangi noise, samakan volume)

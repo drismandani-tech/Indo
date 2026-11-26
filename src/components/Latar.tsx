@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Ikon} from './Efek';
 import {useTata, warna} from '../theme';
 
 // Latar krem dengan bentuk-bentuk yang melayang pelan + pola titik.
@@ -11,15 +12,31 @@ const bentuk = [
   {x: 0.5, y: 0.04, r: 0.06, c: warna.merah, kec: 1.1},
 ];
 
-export const Latar: React.FC = () => {
+// Posisi ikon dekor (relatif terhadap layar), diletakkan di pinggir agar tidak menutupi isi.
+const posisiDekor = [
+  {x: 0.06, y: 0.14},
+  {x: 0.94, y: 0.12},
+  {x: 0.05, y: 0.62},
+  {x: 0.95, y: 0.58},
+  {x: 0.2, y: 0.05},
+  {x: 0.8, y: 0.9},
+];
+
+export const Latar: React.FC<{dekor?: string[]}> = ({dekor = []}) => {
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
-  const {u} = useTata();
+  const {u, vertikal} = useTata();
   return (
-    <AbsoluteFill style={{background: warna.latar, overflow: 'hidden'}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: `radial-gradient(ellipse at 50% 40%, #FFFDF7 0%, ${warna.latar} 55%, #FFE9C2 100%)`}}>
+      {/* sinar lembut berputar sangat pelan di belakang semua */}
       <AbsoluteFill
         style={{
-          backgroundImage: `radial-gradient(${warna.tinta}14 ${3 * u}px, transparent ${3.5 * u}px)`,
+          background: `repeating-conic-gradient(from ${frame * 0.15}deg at 50% 42%, rgba(255,200,61,0.10) 0deg 9deg, transparent 9deg 18deg)`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage: `radial-gradient(${warna.tinta}12 ${3 * u}px, transparent ${3.5 * u}px)`,
           backgroundSize: `${44 * u}px ${44 * u}px`,
           backgroundPosition: `${(frame * 0.4) % (44 * u)}px ${(frame * 0.4) % (44 * u)}px`,
         }}
@@ -28,7 +45,6 @@ export const Latar: React.FC = () => {
         const r = b.r * Math.min(width, height);
         const dx = Math.sin((frame / 60) * b.kec + i) * 30 * u;
         const dy = Math.cos((frame / 70) * b.kec + i * 2) * 30 * u;
-        const putar = interpolate(frame, [0, 600], [0, 40 * b.kec]);
         return (
           <div
             key={i}
@@ -38,12 +54,30 @@ export const Latar: React.FC = () => {
               top: b.y * height - r + dy,
               width: r * 2,
               height: r * 2,
-              borderRadius: i % 2 === 0 ? '50%' : '28%',
-              background: b.c,
-              opacity: 0.22,
-              transform: `rotate(${putar}deg)`,
+              borderRadius: '50%',
+              background: `radial-gradient(circle, ${b.c}55 0%, ${b.c}22 45%, transparent 70%)`,
             }}
           />
+        );
+      })}
+      {dekor.slice(0, posisiDekor.length).map((e, i) => {
+        const p = posisiDekor[i];
+        const ukuran = (vertikal ? 120 : 105) * u;
+        const dy = Math.sin(frame / 40 + i * 1.7) * 18 * u;
+        const rot = Math.sin(frame / 55 + i) * 10 + (i % 2 ? 12 : -12);
+        return (
+          <div
+            key={`d${i}`}
+            style={{
+              position: 'absolute',
+              left: p.x * width - ukuran / 2,
+              top: p.y * height - ukuran / 2 + dy,
+              transform: `rotate(${rot}deg)`,
+              opacity: 0.55,
+            }}
+          >
+            <Ikon emoji={e} ukuran={ukuran} bayangan={false} />
+          </div>
         );
       })}
     </AbsoluteFill>

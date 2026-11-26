@@ -5,6 +5,7 @@ import {Panggung} from '../components/Panggung';
 import {Kartu} from '../components/Latar';
 import type {ItemBanding} from '../types';
 import {pilihWarna, useTata, warna} from '../theme';
+import {EfekSuara} from '../components/Efek';
 
 const Sisi: React.FC<{item: ItemBanding; cadangan: string; tunda: number; dari: 'kiri' | 'kanan' | 'atas' | 'bawah'}> = ({
   item,
@@ -17,7 +18,7 @@ const Sisi: React.FC<{item: ItemBanding; cadangan: string; tunda: number; dari: 
   return (
     <Muncul tunda={tunda} dari={dari} style={{flex: 1, display: 'flex'}}>
       <Kartu aksen={c} style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 * u, padding: vertikal ? 30 * u : 40 * u}}>
-        {item.emoji ? <EmojiGoyang emoji={item.emoji} ukuran={(vertikal ? 110 : 130) * u} tunda={tunda + 4} /> : null}
+        {item.emoji ? <EmojiGoyang emoji={item.emoji} ukuran={(vertikal ? 130 : 160) * u} tunda={tunda + 4} sinar warnaSinar={c} /> : null}
         <div
           style={{
             background: c,
@@ -91,6 +92,7 @@ export const Banding: React.FC<{nomor: number; judul?: string; kiri: ItemBanding
         >
           VS
         </div>
+        <EfekSuara jenis="pop" pada={16} />
       </div>
     </Panggung>
   );

@@ -23,6 +23,76 @@ const TIPE = {
   grafik: ['data'],
   kutipan: ['teks'],
   penutup: [],
+  sorot: ['ikon'],
+};
+
+// Ikon yang selalu dipakai template (tombol like, subscribe, dll.)
+const IKON_BAWAAN = ['👍', '🔔', '💬', '🤔', '❓', '✅', '👆'];
+
+// ---------- Ikon 3D ----------
+const FOLDER_IKON = path.join(AKAR, 'node_modules', '@lobehub', 'fluent-emoji-3d', 'assets');
+
+// Kumpulkan semua emoji dari naskah (di field emoji, ikon, dekor).
+const kumpulkanEmoji = (nilai, hasil = new Set()) => {
+  if (Array.isArray(nilai)) nilai.forEach((v) => kumpulkanEmoji(v, hasil));
+  else if (nilai && typeof nilai === 'object') {
+    for (const [k, v] of Object.entries(nilai)) {
+      if ((k === 'emoji' || k === 'ikon') && typeof v === 'string') hasil.add(v.trim());
+      else if (k === 'dekor' && Array.isArray(v)) v.forEach((e) => hasil.add(String(e).trim()));
+      else kumpulkanEmoji(v, hasil);
+    }
+  }
+  return hasil;
+};
+
+const cariFileIkon = (emoji) => {
+  const kode = [...emoji].map((c) => c.codePointAt(0).toString(16));
+  const tanpaFe0f = kode.filter((k) => k !== 'fe0f');
+  const calon = [kode.join('-'), tanpaFe0f.join('-'), [...tanpaFe0f.slice(0, 1), 'fe0f', ...tanpaFe0f.slice(1)].join('-')];
+  for (const c of calon) {
+    const f = path.join(FOLDER_IKON, `${c}.webp`);
+    if (fs.existsSync(f)) return f;
+  }
+  return null;
+};
+
+const siapkanIkon = (naskah, keluar, nama) => {
+  const folder = path.join(keluar, 'ikon');
+  fs.mkdirSync(folder, {recursive: true});
+  const peta = {};
+  const tidakAda = [];
+  for (const e of new Set([...kumpulkanEmoji(naskah), ...IKON_BAWAAN])) {
+    if (!e) continue;
+    const f = cariFileIkon(e);
+    if (!f) {
+      tidakAda.push(e);
+      continue;
+    }
+    fs.copyFileSync(f, path.join(folder, path.basename(f)));
+    peta[e] = `_build/${nama}/ikon/${path.basename(f)}`;
+  }
+  console.log(`🎨 Ikon 3D: ${Object.keys(peta).length} siap${tidakAda.length ? `, tanpa versi 3D (pakai emoji biasa): ${tidakAda.join(' ')}` : ''}`);
+  return peta;
+};
+
+// ---------- Efek suara (dibuat sendiri dengan ffmpeg, bebas hak cipta) ----------
+const RESEP_EFEK = {
+  whoosh: ['-f', 'lavfi', '-i', 'anoisesrc=d=0.45:c=pink:a=0.7', '-af', 'bandpass=f=1400:width_type=o:w=2.5,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=1.6'],
+  pop: ['-f', 'lavfi', '-i', "aevalsrc='0.8*sin(2*PI*(350+2600*t)*t)*exp(-28*t)':d=0.16"],
+  ding: ['-f', 'lavfi', '-i', "aevalsrc='0.45*(sin(2*PI*1318*t)+0.6*sin(2*PI*1976*t))*exp(-5*t)':d=0.9"],
+  klik: ['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*1800*t)*exp(-90*t)':d=0.06"],
+};
+
+const siapkanEfek = () => {
+  const folder = path.join(AKAR, 'public', '_build', 'efek');
+  fs.mkdirSync(folder, {recursive: true});
+  const hasil = {};
+  for (const [nama, args] of Object.entries(RESEP_EFEK)) {
+    const f = path.join(folder, `${nama}.wav`);
+    if (!fs.existsSync(f)) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args, '-ar', '48000', '-ac', '2', f]);
+    hasil[nama] = `_build/efek/${nama}.wav`;
+  }
+  return hasil;
 };
 
 const gagal = (pesan) => {
@@ -227,6 +297,9 @@ export const siapkan = async (nama, {whisper = true} = {}) => {
     musik,
     volumeMusik: Number(naskah.volume_musik ?? 0.1),
     subtitle: naskah.subtitle !== false,
+    ikon: siapkanIkon(naskah, keluar, nama),
+    dekor: Array.isArray(naskah.dekor) ? naskah.dekor.map(String) : [],
+    efek: naskah.efek_suara === false ? null : siapkanEfek(),
     adegan: adegan.map((a) => ({...a, mulai: Math.round(a.mulai * 1000) / 1000, durasi: Math.round(a.durasi * 1000) / 1000})),
     kata,
   };

@@ -3,8 +3,9 @@ import {Muncul, TeksPop} from '../components/Teks';
 import {Panggung} from '../components/Panggung';
 import {Kartu} from '../components/Latar';
 import {useTata, warna} from '../theme';
+import {EmojiGoyang} from '../components/Teks';
 
-export const Kutipan: React.FC<{nomor: number; teks: string; sumber?: string}> = ({nomor, teks, sumber}) => {
+export const Kutipan: React.FC<{nomor: number; teks: string; sumber?: string; emoji?: string}> = ({nomor, teks, sumber, emoji}) => {
   const {vertikal, u} = useTata();
   return (
     <Panggung nomor={nomor}>
@@ -20,6 +21,11 @@ export const Kutipan: React.FC<{nomor: number; teks: string; sumber?: string}> =
             </Muncul>
           ) : null}
         </Kartu>
+        {emoji ? (
+          <div style={{position: 'absolute', right: -70 * u, top: -110 * u}}>
+            <EmojiGoyang emoji={emoji} ukuran={170 * u} tunda={10} />
+          </div>
+        ) : null}
       </Muncul>
     </Panggung>
   );

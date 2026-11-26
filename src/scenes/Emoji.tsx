@@ -4,6 +4,9 @@ import {EmojiGoyang, Muncul, TeksPop} from '../components/Teks';
 import {Panggung} from '../components/Panggung';
 import type {ItemEmoji} from '../types';
 import {useTata, warna} from '../theme';
+import {EfekSuara} from '../components/Efek';
+
+const warnaPiring = [warna.kuning, warna.biru, warna.merah, warna.hijau];
 
 export const Emoji: React.FC<{nomor: number; judul?: string; item: ItemEmoji[]}> = ({nomor, judul, item}) => {
   const {durationInFrames} = useVideoConfig();
@@ -17,7 +20,20 @@ export const Emoji: React.FC<{nomor: number; judul?: string; item: ItemEmoji[]}>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: `${40 * u}px ${70 * u}px`}}>
         {item.map((it, i) => (
           <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 * u}}>
-            <EmojiGoyang emoji={it.emoji} ukuran={besar * u} tunda={awal + i * jarak} />
+            <Muncul tunda={awal + i * jarak} style={{position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: besar * 1.45 * u, height: besar * 1.45 * u}}>
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: '50%',
+                  background: `radial-gradient(circle at 35% 30%, #ffffffaa 0%, ${warnaPiring[i % warnaPiring.length]} 55%)`,
+                  border: `${5 * u}px solid ${warna.tinta}`,
+                  boxShadow: `${8 * u}px ${10 * u}px 0 ${warna.tinta}`,
+                }}
+              />
+              <EmojiGoyang emoji={it.emoji} ukuran={besar * u} tunda={awal + i * jarak} />
+            </Muncul>
+            <EfekSuara jenis="pop" pada={awal + i * jarak} volume={0.25} />
             {it.label ? (
               <Muncul tunda={awal + i * jarak + 6} dari="bawah">
                 <div
