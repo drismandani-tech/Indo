@@ -3,6 +3,7 @@ import {Composition, type CalculateMetadataFunction} from 'remotion';
 import {Video} from './Video';
 import type {DataVideo} from './types';
 import contoh from './contoh-data.json';
+import {DaftarGaya} from './gaya/Daftar';
 
 // Data contoh hanya untuk pratinjau di Remotion Studio.
 // Saat render, data asli dibuat oleh scripts/siapkan.mjs dari naskah.yaml.
@@ -37,5 +38,7 @@ export const Root: React.FC = () => (
       defaultProps={dataContoh}
       calculateMetadata={hitung}
     />
+    {/* Contoh 5 gaya video (untuk memilih gaya) */}
+    <DaftarGaya />
   </>
 );

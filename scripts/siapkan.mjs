@@ -81,9 +81,12 @@ const RESEP_EFEK = {
   pop: ['-f', 'lavfi', '-i', "aevalsrc='0.8*sin(2*PI*(350+2600*t)*t)*exp(-28*t)':d=0.16"],
   ding: ['-f', 'lavfi', '-i', "aevalsrc='0.45*(sin(2*PI*1318*t)+0.6*sin(2*PI*1976*t))*exp(-5*t)':d=0.9"],
   klik: ['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*1800*t)*exp(-90*t)':d=0.06"],
+  boom: ['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*(110-60*t)*t)*exp(-4*t)+0.3*(random(0)-0.5)*exp(-30*t)':d=0.8"],
+  sret: ['-f', 'lavfi', '-i', 'anoisesrc=d=0.25:c=white:a=0.5', '-af', 'highpass=f=2500,afade=t=in:d=0.03,afade=t=out:st=0.08:d=0.17'],
+  boing: ['-f', 'lavfi', '-i', "aevalsrc='0.6*sin(2*PI*(220+120*sin(2*PI*14*t))*t)*exp(-5*t)':d=0.5"],
 };
 
-const siapkanEfek = () => {
+export const siapkanEfek = () => {
   const folder = path.join(AKAR, 'public', '_build', 'efek');
   fs.mkdirSync(folder, {recursive: true});
   const hasil = {};
