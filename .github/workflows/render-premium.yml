@@ -1,0 +1,64 @@
+# Render 4 contoh gaya premium 3D (voxel, miniatur, neon, isometrik).
+# Jalan otomatis kalau file di src/sinema/ berubah, atau manual dari tab Actions.
+name: Render Contoh Gaya Premium 3D
+
+on:
+  push:
+    paths:
+      - 'src/sinema/**'
+      - 'src/batch3/**'
+      - 'scripts/render-premium.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-premium-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Tiap gaya dirender di mesin sendiri secara paralel, supaya cepat selesai.
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # Premium 1-5 ada di Release contoh-premium-3, batch 3 di contoh-baru; sekarang gaya imut.
+        gaya: [Baru5-Imut]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pasang ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: npm ci
+      - run: node scripts/render-premium.mjs ${{ matrix.gaya }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.gaya }}
+          path: out/premium/*.mp4
+
+  release:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: hasil
+          merge-multiple: true
+      - name: Buat Release (download MP4 langsung dari HP)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "contoh-imut-${{ github.run_number }}" hasil/*.mp4 \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "🐟 Contoh Gaya Ilustrasi Imut" \
+            --notes "Gaya ilustrasi imut 2D (dibedah dari video referensi) untuk topik Indomaret & Alfamart, format Shorts 20 detik. Tekan file .mp4 untuk download."

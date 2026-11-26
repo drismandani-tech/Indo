@@ -1,0 +1,22 @@
+name: Cek Template
+
+on:
+  pull_request:
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: npm ci
+      - run: npm run cek
+      - name: Cek semua naskah bisa dibaca
+        run: |
+          for d in videos/*/; do
+            node scripts/siapkan.mjs "$(basename "$d")" --tanpa-whisper
+          done

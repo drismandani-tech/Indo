@@ -1,0 +1,42 @@
+# Render 5 contoh gaya video (untuk memilih gaya channel).
+# Jalan otomatis kalau file di src/gaya/ berubah, atau manual dari tab Actions.
+name: Render Contoh Gaya
+
+on:
+  push:
+    paths:
+      - 'src/gaya/Gaya*.tsx'
+      - 'src/gaya/bersama.tsx'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-gaya-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Pasang font emoji & ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji ffmpeg > /dev/null
+      - run: npm ci
+      - run: node scripts/render-gaya.mjs
+      - name: Buat Release (download MP4 langsung dari HP)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "contoh-gaya-${{ github.run_number }}" out/gaya/*.mp4 \
+            --target "${{ github.sha }}" \
+            --title "🎨 Contoh 5 Gaya Video" \
+            --notes "Lima contoh gaya untuk topik yang sama (Indomaret & Alfamart), format Shorts ±17 detik. Tekan file .mp4 untuk download, lalu pilih gaya favoritmu."

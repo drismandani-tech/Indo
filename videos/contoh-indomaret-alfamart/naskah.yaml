@@ -1,0 +1,113 @@
+# ===========================================================
+#  CONTOH NASKAH VIDEO
+#  Salin folder ini untuk membuat video baru.
+#  Cara isi lengkap: lihat PANDUAN.md
+# ===========================================================
+
+judul: Kenapa Indomaret dan Alfamart Selalu Bersebelahan?
+
+# horizontal = video YouTube biasa | vertikal = Shorts | keduanya = dua-duanya
+format: keduanya
+
+# draft = 720p (cepat, untuk cek) | final = 1080p
+kualitas: final
+
+# Ikon 3D kecil yang melayang di pinggir layar sepanjang video (maks 6)
+dekor: [🛒, 💰, 🏪, 🛍️, 🧾, 🪙]
+
+# Taruh rekaman suaramu di folder ini dengan nama suara.m4a (atau suara.mp3).
+# Kalau belum ada, video tetap dibuat (tanpa suara) dengan durasi perkiraan.
+
+adegan:
+  - tipe: judul
+    kecil: Fakta Bisnis
+    emoji: 🏪
+    teks: Kenapa *Indomaret* dan *Alfamart* selalu bersebelahan?
+    narasi: Pernah sadar nggak, kenapa di mana ada Indomaret, hampir pasti ada Alfamart di sebelahnya?
+
+  - tipe: tanya
+    emoji: 🤔
+    teks: Kebetulan? Atau... *strategi*?
+    narasi: Apakah ini cuma kebetulan? Atau sebenarnya ada strategi bisnis yang licik di baliknya?
+
+  - tipe: angka
+    emoji: 📍
+    angka: 20.000+
+    label: gerai Indomaret di seluruh Indonesia
+    narasi: Bayangkan, Indomaret punya lebih dari dua puluh ribu gerai. Alfamart juga hampir sama banyaknya.
+
+  - tipe: banding
+    judul: Dua raksasa minimarket
+    kiri:
+      nama: Indomaret
+      emoji: 🛒
+      warna: biru
+      poin:
+        - Buka sejak 1988
+        - 20 ribuan gerai
+    kanan:
+      nama: Alfamart
+      emoji: 🧺
+      warna: merah
+      poin:
+        - Buka sejak 1999
+        - 19 ribuan gerai
+    narasi: Dua raksasa ini bersaing ketat. Tapi anehnya, mereka malah sering buka toko berdempetan.
+
+  - tipe: emoji
+    judul: Ingat penjual es krim di pantai
+    item:
+      - emoji: 🏖️
+        label: Pantai
+      - emoji: 🍦
+        label: Penjual A
+      - emoji: 🍦
+        label: Penjual B
+    narasi: Coba bayangkan dua penjual es krim di pantai. Ujung-ujungnya, dua-duanya pasti pindah ke tengah, tempat pembeli paling banyak.
+
+  - tipe: kutipan
+    teks: Pesaing cenderung *berkumpul* di titik yang paling ramai.
+    sumber: Hukum Hotelling, 1929
+    emoji: 🎓
+    narasi: Dalam ilmu ekonomi, ini disebut Hukum Hotelling. Pesaing cenderung berkumpul di titik yang paling ramai.
+
+  - tipe: sorot
+    ikon: 🏪
+    teks: Lokasi *incaran* minimarket
+    label:
+      - Dekat perumahan
+      - Pinggir jalan raya
+      - Dekat sekolah
+      - Ada parkiran
+    narasi: Coba perhatikan. Minimarket selalu mengincar lokasi yang dekat perumahan, di pinggir jalan raya, dekat sekolah, dan ada parkirannya.
+
+  - tipe: poin
+    judul: 3 alasan mereka berdempetan
+    poin:
+      - Ikut *keramaian* pembeli
+      - Lokasi sudah *terbukti* laku
+      - Pembeli suka *bandingkan* promo
+    narasi: Jadi ada tiga alasan. Pertama, ikut keramaian. Kedua, lokasi yang dipilih pesaing sudah terbukti laku, jadi seperti survei gratis. Ketiga, pembeli suka membandingkan promo, jadi tempat itu makin ramai.
+
+  - tipe: grafik
+    judul: "Ilustrasi: pembeli per hari"
+    data:
+      - label: Jalan sepi
+        nilai: 150
+        emoji: 🐢
+        warna: biru
+      - label: Jalan ramai
+        nilai: 900
+        emoji: 🔥
+        warna: merah
+    narasi: Toko di jalan ramai bisa didatangi pembeli berkali-kali lipat dibanding jalan sepi. Itu yang mereka kejar.
+
+  - tipe: judul
+    emoji: 🤑
+    teks: Yang untung? *Kamu!*
+    narasi: Dan yang paling untung? Ya kamu! Karena mereka saling adu promo, harga jadi lebih murah.
+
+  - tipe: penutup
+    teks: Kalau bermanfaat, *subscribe* ya!
+    tanya: Kamu tim Indomaret atau Alfamart?
+    detik: 5

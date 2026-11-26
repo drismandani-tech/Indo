@@ -1,0 +1,114 @@
+# Render video otomatis di GitHub.
+# Jalan sendiri setiap kali ada file baru/berubah di folder videos/
+# atau bisa dijalankan manual dari tab "Actions" → "Render Video" → "Run workflow".
+
+name: Render Video
+
+on:
+  push:
+    paths:
+      - 'videos/**'
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 'Nama folder video (yang ada di dalam folder videos/)'
+        required: true
+        default: 'contoh-indomaret-alfamart'
+      kualitas:
+        description: 'final = 1080p, draft = 720p (lebih cepat)'
+        type: choice
+        options: [final, draft]
+        default: final
+
+permissions:
+  contents: write # untuk membuat Release berisi file MP4
+
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.video || 'push' }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang font emoji & ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji ffmpeg > /dev/null
+
+      - name: Simpan Whisper agar tidak diunduh ulang
+        uses: actions/cache@v4
+        with:
+          path: .whisper
+          key: whisper-1.5.5-models-v1
+
+      - run: npm ci
+
+      - name: Cari video yang perlu dirender
+        id: daftar
+        env:
+          INPUT_VIDEO: ${{ inputs.video }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT_VIDEO" ]; then
+            daftar="$INPUT_VIDEO"
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+              BEFORE="HEAD~1"
+            fi
+            daftar=$(git diff --name-only "$BEFORE" HEAD -- videos/ | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          fi
+          hasil=""
+          for v in $daftar; do
+            if [ -f "videos/$v/naskah.yaml" ]; then hasil="$hasil $v"; fi
+          done
+          echo "Video yang akan dirender:$hasil"
+          echo "video=$hasil" >> "$GITHUB_OUTPUT"
+
+      - name: Render
+        if: steps.daftar.outputs.video != ''
+        env:
+          DAFTAR: ${{ steps.daftar.outputs.video }}
+          KUALITAS: ${{ inputs.kualitas }}
+        run: |
+          for v in $DAFTAR; do
+            if [ "$KUALITAS" = "draft" ]; then
+              node scripts/render.mjs "$v" --draft
+            else
+              node scripts/render.mjs "$v"
+            fi
+          done
+          ls -lh out/
+
+      - name: Simpan hasil (Artifact)
+        if: steps.daftar.outputs.video != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-hasil-render
+          path: out/*.mp4
+          retention-days: 14
+
+      - name: Buat Release (link download MP4 langsung, enak dibuka dari HP)
+        if: steps.daftar.outputs.video != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAFTAR: ${{ steps.daftar.outputs.video }}
+        run: |
+          for v in $DAFTAR; do
+            judul=$(V="$v" node -e "const y=require('js-yaml');const fs=require('fs');const v=process.env.V;console.log(y.load(fs.readFileSync('videos/'+v+'/naskah.yaml','utf8')).judul||v)")
+            tag="video-$v-${{ github.run_number }}"
+            gh release create "$tag" out/$v-*.mp4 \
+              --target "${{ github.sha }}" \
+              --title "🎬 $judul" \
+              --notes "Hasil render otomatis dari folder videos/$v (cabang ${{ github.ref_name }}). Tekan file .mp4 di bawah untuk download."
+          done

@@ -1,0 +1,44 @@
+import React from 'react';
+import {Composition, type CalculateMetadataFunction} from 'remotion';
+import {Video} from './Video';
+import type {DataVideo} from './types';
+import contoh from './contoh-data.json';
+import {DaftarGaya} from './gaya/Daftar';
+
+// Data contoh hanya untuk pratinjau di Remotion Studio.
+// Saat render, data asli dibuat oleh scripts/siapkan.mjs dari naskah.yaml.
+const dataContoh = contoh as DataVideo;
+
+const hitung: CalculateMetadataFunction<DataVideo> = ({props}) => ({
+  durationInFrames: Math.max(1, Math.ceil(props.totalDetik * props.fps)),
+  fps: props.fps,
+});
+
+export const Root: React.FC = () => (
+  <>
+    {/* Video YouTube biasa (horizontal 16:9) */}
+    <Composition
+      id="Horizontal"
+      component={Video}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={300}
+      defaultProps={dataContoh}
+      calculateMetadata={hitung}
+    />
+    {/* YouTube Shorts / TikTok / Reels (vertikal 9:16) */}
+    <Composition
+      id="Vertikal"
+      component={Video}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={300}
+      defaultProps={dataContoh}
+      calculateMetadata={hitung}
+    />
+    {/* Contoh 5 gaya video (untuk memilih gaya) */}
+    <DaftarGaya />
+  </>
+);
