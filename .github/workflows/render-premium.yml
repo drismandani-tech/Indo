@@ -25,8 +25,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Gaya premium 1-5 sudah ada di Release contoh-premium-3; sekarang render batch 3.
-        gaya: [Baru1-Papercraft, Baru2-Studio3D, Baru3-Dokumenter, Baru4-Vektor]
+        # Premium 1-5 ada di Release contoh-premium-3, batch 3 di contoh-baru; sekarang gaya imut.
+        gaya: [Baru5-Imut]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,8 +57,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "contoh-baru-${{ github.run_number }}" hasil/*.mp4 \
+          gh release create "contoh-imut-${{ github.run_number }}" hasil/*.mp4 \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
-            --title "🎬 Contoh 4 Gaya Baru" \
-            --notes "Empat gaya baru (Papercraft 3D, Studio 3D, Dokumenter peta, Vektor gradasi) untuk topik Indomaret & Alfamart, format Shorts 12 detik. Tekan file .mp4 untuk download."
+            --title "🐟 Contoh Gaya Ilustrasi Imut" \
+            --notes "Gaya ilustrasi imut 2D (dibedah dari video referensi) untuk topik Indomaret & Alfamart, format Shorts 20 detik. Tekan file .mp4 untuk download."
