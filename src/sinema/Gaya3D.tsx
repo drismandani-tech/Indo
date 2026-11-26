@@ -12,13 +12,13 @@ const JK = '"Plus Jakarta Sans", sans-serif';
 const SG = '"Space Grotesk", sans-serif';
 const klem = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 
-const Efek: React.FC<{j: string; at: number; v?: number}> = ({j, at, v = 0.35}) => (
+export const Efek: React.FC<{j: string; at: number; v?: number}> = ({j, at, v = 0.35}) => (
   <Sequence from={Math.round(at)} durationInFrames={48} layout="none">
     <Html5Audio src={staticFile(`_build/efek/${j}.wav`)} volume={v} />
   </Sequence>
 );
 
-const EfekBersama: React.FC = () => (
+export const EfekBersama: React.FC = () => (
   <>
     <Efek j="whoosh" at={B.s2} v={0.25} />
     <Efek j="whoosh" at={B.s3} v={0.25} />
@@ -32,7 +32,7 @@ const EfekBersama: React.FC = () => (
 );
 
 // teks dengan *kata sorot*
-const Sorot: React.FC<{teks: string; warna: string}> = ({teks, warna}) => (
+export const Sorot: React.FC<{teks: string; warna: string}> = ({teks, warna}) => (
   <>
     {teks.split(/(\*[^*]+\*)/).map((p, i) =>
       p.startsWith('*') ? (
@@ -46,14 +46,14 @@ const Sorot: React.FC<{teks: string; warna: string}> = ({teks, warna}) => (
   </>
 );
 
-const NASKAH = [
+export const NASKAH = [
   {dari: B.s1, sampai: B.s2, teks: 'Kenapa *Indomaret* & *Alfamart* selalu *sebelahan?*'},
   {dari: B.s2, sampai: B.s3, teks: 'Mereka sengaja buka di tempat paling *ramai*...'},
   {dari: B.s3, sampai: B.s4, teks: '...lalu *adu promo* habis-habisan!'},
   {dari: B.s4, sampai: B.akhir + 1, teks: 'Yang untung? *KAMU!* Belanja jadi *lebih murah*'},
 ];
 
-const useKalimat = () => {
+export const useKalimat = () => {
   const f = useCurrentFrame();
   return NASKAH.find((n) => f >= n.dari && f < n.sampai) ?? NASKAH[0];
 };
