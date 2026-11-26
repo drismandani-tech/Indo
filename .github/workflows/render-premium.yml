@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'src/sinema/**'
+      - 'src/batch3/**'
       - 'scripts/render-premium.mjs'
   workflow_dispatch:
 
@@ -24,7 +25,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gaya: [Premium1-Voxel, Premium2-Miniatur, Premium3-Neon, Premium4-Isometrik, Premium5-Stickman]
+        # Gaya premium 1-5 sudah ada di Release contoh-premium-3; sekarang render batch 3.
+        gaya: [Baru1-Papercraft, Baru2-Studio3D, Baru3-Dokumenter, Baru4-Vektor]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -55,8 +57,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "contoh-premium-${{ github.run_number }}" hasil/*.mp4 \
+          gh release create "contoh-baru-${{ github.run_number }}" hasil/*.mp4 \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
-            --title "✨ Contoh Gaya Premium 3D" \
-            --notes "Contoh gaya 3D (voxel siang, kota miniatur, malam neon, isometrik, stickman) untuk topik Indomaret & Alfamart, format Shorts 12 detik. Tekan file .mp4 untuk download."
+            --title "🎬 Contoh 4 Gaya Baru" \
+            --notes "Empat gaya baru (Papercraft 3D, Studio 3D, Dokumenter peta, Vektor gradasi) untuk topik Indomaret & Alfamart, format Shorts 12 detik. Tekan file .mp4 untuk download."
