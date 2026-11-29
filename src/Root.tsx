@@ -1,9 +1,13 @@
 import React from 'react';
-import {Composition, type CalculateMetadataFunction} from 'remotion';
+import {Composition, Still, type CalculateMetadataFunction} from 'remotion';
 import {Video} from './Video';
 import type {DataVideo} from './types';
 import contoh from './contoh-data.json';
 import {DaftarGaya} from './gaya/Daftar';
+import {Uji} from './bawang/Uji';
+import {BawangShort} from './bawang/BawangShort';
+import {ThumbnailBawang} from './bawang/Thumbnail';
+import {DURASI, FPS} from './bawang/waktu';
 
 // Data contoh hanya untuk pratinjau di Remotion Studio.
 // Saat render, data asli dibuat oleh scripts/siapkan.mjs dari naskah.yaml.
@@ -40,5 +44,9 @@ export const Root: React.FC = () => (
     />
     {/* Contoh 5 gaya video (untuk memilih gaya) */}
     <DaftarGaya />
+    <Composition id="BawangUji" component={Uji} width={1920} height={1080} fps={60} durationInFrames={60} />
+    {/* Shorts "Kenapa Bawang Bikin Nangis?" (45 detik x 60 fps = 2700 frame) */}
+    <Composition id="BawangShort" component={BawangShort} width={1080} height={1920} fps={FPS} durationInFrames={DURASI * FPS} defaultProps={{dpr: 1}} />
+    <Still id="BawangThumbnail" component={ThumbnailBawang} width={1080} height={1920} />
   </>
 );
