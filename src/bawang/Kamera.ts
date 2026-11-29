@@ -27,7 +27,7 @@ export const BAWANG_TALENAN: V3 = [-0.2, 0.78, -0.75];
 export const bidikan = (t: number): Bidikan => {
   // 1. Dari luar jendela, dolly masuk
   if (t < 3)
-    return gerak(t, 0, 3, {pos: [3.0, 3.4, 24], lihat: [0, 2.2, -1], fov: 40}, {pos: [0.55, 1.62, 2.75], lihat: [-0.15, 1.2, -1.5], fov: 36}, halusSekali);
+    return gerak(t, 0, 3, {pos: [3.0, 3.4, 24], lihat: [0, 2.2, -1], fov: 40}, {pos: [-0.38, 1.6, 3.3], lihat: [-0.05, 1.2, -1.5], fov: 34}, halusSekali);
   // 2. Medium shot Budi, zoom pelan ke wajah
   if (t < 6) return gerak(t, 3, 6, {pos: [0.35, 1.45, 1.25], lihat: [-0.22, 0.86, -1.5], fov: 38}, {pos: [0.05, 1.3, 0.45], lihat: [-0.28, 0.9, -1.5], fov: 34});
   // 3. Close-up menangis, kamera bergoyang

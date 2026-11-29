@@ -61,7 +61,7 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
       ekspresi: t < 4.3 ? 'biasa' : 'nangis',
       airMata: nangis,
       pegang: 'bawang',
-      lenganKanan: [lerp(-0.6, -1.55, halus(fase(t, 3, 3.8))), 0, -0.35],
+      lenganKanan: [lerp(-0.6, -1.45, halus(fase(t, 3, 3.8))), 0, lerp(-0.2, 0.42, halus(fase(t, 3, 3.8)))],
       lenganKiri: [-0.3, 0, 0.25],
     };
     bawangDiTalenan = false;

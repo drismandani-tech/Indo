@@ -20,7 +20,7 @@ export const gradasiToon = () => {
 
 export const GARIS = '#1b130e';
 // tebal garis tepi dalam piksel layar. Catatan: di drei 10.7 mode piksel justru aktif saat screenspace=false (terbalik).
-export const GARIS_PX = 4.6;
+export const GARIS_PX = 6.4;
 
 type BahanProps = {
   color?: string;

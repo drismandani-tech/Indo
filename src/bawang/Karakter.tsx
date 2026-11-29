@@ -24,8 +24,8 @@ const Lengan: React.FC<{
 }> = ({posisi, rot, panjang = 0.36, warna = '#141414', warnaTangan = '#141414', tebal = 0.02, lengan, children}) => (
   <group position={posisi} rotation={rot}>
     {lengan && <Bentuk geo={<cylinderGeometry args={[0.06, 0.055, lengan.panjang, 14]} />} color={lengan.warna} position={[0, -lengan.panjang / 2, 0]} />}
-    <Bentuk geo={<cylinderGeometry args={[tebal, tebal, panjang, 8]} />} color={warna} position={[0, -panjang / 2, 0]} garis={3.6} />
-    <Bentuk geo={<sphereGeometry args={[tebal * 1.9, 14, 10]} />} color={warnaTangan} position={[0, -panjang, 0]} garis={4} />
+    <Bentuk geo={<cylinderGeometry args={[tebal, tebal, panjang, 8]} />} color={warna} position={[0, -panjang / 2, 0]} garis={5.2} />
+    <Bentuk geo={<sphereGeometry args={[tebal * 1.9, 14, 10]} />} color={warnaTangan} position={[0, -panjang, 0]} garis={5.8} />
     <group position={[0, -panjang - 0.02, 0]}>{children}</group>
   </group>
 );
@@ -64,7 +64,7 @@ const AirMata: React.FC<{t: number; level: number; sisi: 1 | -1; asal: V3}> = ({
     }
     // pangkal aliran
     tetes.push(
-      <Bentuk key="pangkal" geo={<sphereGeometry args={[0.03, 12, 10]} />} color="#8ad8ff" position={asal} garis={3.6} />,
+      <Bentuk key="pangkal" geo={<sphereGeometry args={[0.03, 12, 10]} />} color="#8ad8ff" position={asal} garis={5.2} />,
     );
   }
   return <group>{tetes}</group>;
@@ -182,15 +182,15 @@ export const Budi: React.FC<{
         {/* kaki tipis hitam + sepatu */}
         {[-1, 1].map((s) => (
           <group key={s}>
-            <Bentuk geo={<cylinderGeometry args={[0.022, 0.022, 0.36, 8]} />} color="#141414" position={[s * 0.07, 0.19, 0]} garis={3.6} />
-            <Bentuk geo={<sphereGeometry args={[0.05, 14, 10]} />} color="#141414" position={[s * 0.075, 0.02, 0.03]} scale={[1, 0.55, 1.5]} garis={4} />
+            <Bentuk geo={<cylinderGeometry args={[0.022, 0.022, 0.36, 8]} />} color="#141414" position={[s * 0.07, 0.19, 0]} garis={5.2} />
+            <Bentuk geo={<sphereGeometry args={[0.05, 14, 10]} />} color="#141414" position={[s * 0.075, 0.02, 0.03]} scale={[1, 0.55, 1.5]} garis={5.8} />
           </group>
         ))}
         {/* celana pendek */}
         <Bentuk geo={<cylinderGeometry args={[0.15, 0.16, 0.1, 20]} />} color="#3a4a6b" position={[0, 0.38, 0]} />
         {/* sabuk + gesper */}
-        <Bentuk geo={<cylinderGeometry args={[0.158, 0.158, 0.035, 22]} />} color="#5b3a22" position={[0, 0.445, 0]} garis={3.8} />
-        <Bentuk geo={<boxGeometry args={[0.05, 0.035, 0.015]} />} color="#f1c24b" position={[0, 0.445, 0.158]} garis={3.6} />
+        <Bentuk geo={<cylinderGeometry args={[0.158, 0.158, 0.035, 22]} />} color="#5b3a22" position={[0, 0.445, 0]} garis={5.4} />
+        <Bentuk geo={<boxGeometry args={[0.05, 0.035, 0.015]} />} color="#f1c24b" position={[0, 0.445, 0.158]} garis={5.2} />
         {/* kaos biru */}
         <Bentuk geo={<cylinderGeometry args={[0.13, 0.165, 0.32, 22]} />} color="#2f7fe0" position={[0, 0.62, 0]} />
         {/* gambar dasi kupu-kupu di kaos */}
@@ -214,7 +214,7 @@ export const Budi: React.FC<{
           {pegang === 'spatula' ? benda : null}
         </Lengan>
         {/* leher */}
-        <Bentuk geo={<cylinderGeometry args={[0.035, 0.035, 0.08, 10]} />} color="#f4f1ea" position={[0, 0.8, 0]} garis={3.6} />
+        <Bentuk geo={<cylinderGeometry args={[0.035, 0.035, 0.08, 10]} />} color="#f4f1ea" position={[0, 0.8, 0]} garis={5.2} />
         {/* kepala */}
         <group position={[0, kepalaY, 0]} rotation={[lebay ? -0.32 : 0, 0, isakRot]}>
           <mesh castShadow receiveShadow scale={[A, B, C]}>
@@ -252,7 +252,7 @@ export const Budi: React.FC<{
 
 // garis tepi untuk kepala (pakai Outlines dengan sudut halus)
 import {Outlines} from '@react-three/drei';
-const OutlineKepala = () => <Outlines thickness={5.2} color="#1b130e" />;
+const OutlineKepala = () => <Outlines thickness={7.2} color="#1b130e" />;
 
 // ---------- Tanda tanya 3D (dibuat dari torus + tabung + bola) ----------
 export const TandaTanya: React.FC<{t: number; skala: number} & Omit<React.ComponentProps<'group'>, 'children'>> = ({t, skala, ...rest}) => (
@@ -317,13 +317,13 @@ export const Nenek: React.FC<{
       <group position={[0, bob, 0]}>
         {/* sandal */}
         {[-1, 1].map((s) => (
-          <Bentuk key={s} geo={<sphereGeometry args={[0.055, 14, 10]} />} color="#6b4a2f" position={[s * 0.08, 0.02, 0.05]} scale={[1, 0.4, 1.6]} garis={3.8} />
+          <Bentuk key={s} geo={<sphereGeometry args={[0.055, 14, 10]} />} color="#6b4a2f" position={[s * 0.08, 0.02, 0.05]} scale={[1, 0.4, 1.6]} garis={5.4} />
         ))}
         {/* sarung batik */}
         <mesh castShadow receiveShadow position={[0, 0.39, 0]}>
           <cylinderGeometry args={[0.24, 0.27, 0.74, 28]} />
           <Toon color="#ffffff" map={batik} />
-          <Outlines thickness={4.8} color="#1b130e" />
+          <Outlines thickness={6.8} color="#1b130e" />
         </mesh>
         {/* kebaya hijau muda */}
         <Bentuk geo={<cylinderGeometry args={[0.17, 0.25, 0.42, 26]} />} color="#a8dc9c" position={[0, 0.94, 0]} />
@@ -349,13 +349,13 @@ export const Nenek: React.FC<{
           <mesh castShadow receiveShadow position={[0, 0.01, -0.035]} scale={[A * 1.28, B * 1.22, C * 1.25]}>
             <sphereGeometry args={[1, 36, 26]} />
             <Toon color="#e0bb80" />
-            <Outlines thickness={5.2} color="#1b130e" />
+            <Outlines thickness={7.2} color="#1b130e" />
           </mesh>
           {/* wajah putih bulat */}
           <mesh castShadow receiveShadow position={[0, -0.01, 0.045]} scale={[A * 0.92, B * 0.88, C * 0.9]}>
             <sphereGeometry args={[1, 36, 26]} />
             <Toon color="#ffffff" emissive="#ffffff" emissiveIntensity={0.3} />
-            <Outlines thickness={4.4} color="#1b130e" />
+            <Outlines thickness={6.2} color="#1b130e" />
           </mesh>
           {/* mata tersenyum (lengkung ke atas) */}
           {[-1, 1].map((s) => {
