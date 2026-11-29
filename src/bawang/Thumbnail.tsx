@@ -28,7 +28,7 @@ export const ThumbnailBawang: React.FC = () => (
           bottom: 330,
           fontFamily: "'Montserrat', sans-serif",
           fontWeight: 900,
-          fontSize: 230,
+          fontSize: 185,
           letterSpacing: -6,
           color: '#FFD21F',
           WebkitTextStroke: '26px #111',
