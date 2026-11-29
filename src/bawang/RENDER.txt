@@ -1,2 +1,3 @@
 Ubah file ini lalu push untuk merender Shorts bawang di GitHub Actions.
-frames=0-17
+# kosong = semua frame 0-2699 (render penuh)
+render=2026-11-29 penuh
