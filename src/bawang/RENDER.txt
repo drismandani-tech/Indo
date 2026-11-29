@@ -1,0 +1,2 @@
+Ubah file ini lalu push untuk merender Shorts bawang di GitHub Actions.
+frames=0-17

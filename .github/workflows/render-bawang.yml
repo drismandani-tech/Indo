@@ -4,6 +4,10 @@
 name: Render Shorts Bawang
 
 on:
+  # Render otomatis setiap file pemicu ini diubah & di-push (workflow_dispatch hanya bisa dari branch utama)
+  push:
+    paths:
+      - 'src/bawang/RENDER.txt'
   workflow_dispatch:
     inputs:
       frames:
@@ -32,7 +36,9 @@ jobs:
       - name: Render potongan
         run: |
           A=0; B=2699
-          if [ -n "${{ github.event.inputs.frames }}" ]; then A=${{ github.event.inputs.frames }}; B=${A#*-}; A=${A%-*}; fi
+          F="${{ github.event.inputs.frames }}"
+          [ -z "$F" ] && [ -f src/bawang/RENDER.txt ] && F=$(grep -oE '^frames=[0-9]+-[0-9]+' src/bawang/RENDER.txt | cut -d= -f2)
+          if [ -n "$F" ]; then A=$F; B=${A#*-}; A=${A%-*}; fi
           N=$(( (B - A + 1 + 8) / 9 ))
           S=$(( A + ${{ matrix.bagian }} * N )); E=$(( S + N - 1 )); [ $E -gt $B ] && E=$B
           mkdir -p out/potong
@@ -67,12 +73,16 @@ jobs:
           ffmpeg -y -loglevel error -f concat -safe 0 -i out/daftar.txt -i out/bawang-audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/bawang-short.mp4
           node --experimental-strip-types scripts/bawang-srt.mjs
           node scripts/bawang.mjs thumbnail
-          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,r_frame_rate -of csv=p=0 out/bawang-short.mp4
+          N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 out/bawang-short.mp4)
+          echo "Jumlah frame: $N"
+          echo "FRAME=$N" >> $GITHUB_ENV
       - name: Release (download langsung dari HP)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "bawang-short-${{ github.run_number }}" out/bawang-short.mp4 out/bawang-short.srt out/bawang-thumbnail.png CREDITS.md \
+          JENIS=short; CATATAN="Video final 1080x1920, 60 fps. Tekan file untuk download."
+          if [ "$FRAME" != "2700" ]; then JENIS=uji; CATATAN="Render uji ($FRAME frame), bukan video final."; fi
+          gh release create "bawang-$JENIS-${{ github.run_number }}" out/bawang-short.mp4 out/bawang-short.srt out/bawang-thumbnail.png CREDITS.md \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
             --title "🧅 Shorts: Kenapa Bawang Bikin Nangis?" \
-            --notes "Video final 1080x1920, 60 fps. Tekan file untuk download."
+            --notes "$CATATAN" $([ "$JENIS" = uji ] && echo --prerelease)
