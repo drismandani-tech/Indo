@@ -81,7 +81,8 @@ export const Budi: React.FC<{
   lenganKanan?: V3;
   lenganKiri?: V3;
   tanya?: number; // 0..1 tanda tanya di atas kepala
-} & Omit<React.ComponentProps<'group'>, 'children'>> = ({t, ekspresi = 'biasa', airMata = 0, pegang = null, lenganKanan, lenganKiri, tanya = 0, ...rest}) => {
+  pegangKananBenda?: React.ReactNode;
+} & Omit<React.ComponentProps<'group'>, 'children'>> = ({t, ekspresi = 'biasa', airMata = 0, pegang = null, lenganKanan, lenganKiri, tanya = 0, pegangKananBenda, ...rest}) => {
   const A = 0.25, B = 0.29, C = 0.235; // ukuran kepala (elips)
   const kepalaY = 1.0;
   const bob = Math.sin(t * Math.PI * 2 * 0.9) * 0.008;
@@ -209,6 +210,7 @@ export const Budi: React.FC<{
         {/* lengan tipis hitam */}
         <Lengan posisi={[-0.15, 0.74, 0]} rot={lenganKanan ?? (lebay ? [-2.3 + Math.sin(t * 6) * 0.12, 0, -0.5] : [-0.15, 0, -0.25])}>
           {pegang === 'spatula' ? null : benda}
+          {pegangKananBenda}
         </Lengan>
         <Lengan posisi={[0.15, 0.74, 0]} rot={lenganKiri ?? (lebay ? [-2.3 + Math.cos(t * 6) * 0.12, 0, 0.5] : [-0.15, 0, 0.25])}>
           {pegang === 'spatula' ? benda : null}
@@ -335,7 +337,8 @@ export const Nenek: React.FC<{
           </mesh>
         ))}
         {/* kerudung: bagian bahu (jatuh menutupi bahu) */}
-        <Bentuk geo={<coneGeometry args={[0.27, 0.3, 28, 1, true]} />} color="#e0bb80" position={[0, 1.17, 0]} bahan={{side: THREE.DoubleSide}} />
+        {/* dibuat lebar di leher supaya kebaya tidak menembus kerudung */}
+        <Bentuk geo={<cylinderGeometry args={[0.13, 0.3, 0.27, 30, 1, false]} />} color="#e0bb80" position={[0, 1.205, 0]} />
         {/* lengan */}
         <Lengan posisi={[-0.2, 1.08, 0]} rot={lenganKanan ?? [-0.2, 0, -0.18]} panjang={0.42} warna="#f4efe4" warnaTangan="#f7f2e8" tebal={0.025} lengan={{warna: '#a8dc9c', panjang: 0.34}}>
           {pegangKanan}
@@ -352,7 +355,7 @@ export const Nenek: React.FC<{
             <Outlines thickness={7.2} color="#1b130e" />
           </mesh>
           {/* wajah putih bulat */}
-          <mesh castShadow receiveShadow position={[0, -0.01, 0.045]} scale={[A * 0.92, B * 0.88, C * 0.9]}>
+          <mesh castShadow receiveShadow position={[0, -0.01, 0.06]} scale={[A * 0.92, B * 0.88, C * 0.9]}>
             <sphereGeometry args={[1, 36, 26]} />
             <Toon color="#ffffff" emissive="#ffffff" emissiveIntensity={0.3} />
             <Outlines thickness={6.2} color="#1b130e" />
@@ -361,7 +364,7 @@ export const Nenek: React.FC<{
           {[-1, 1].map((s) => {
             const p = permukaan(s * 0.065, 0.01, A * 0.92, B * 0.88, C * 0.9);
             return (
-              <mesh key={s} position={[p[0], p[1], p[2] + 0.045]} rotation={[0, s * 0.3, 0]}>
+              <mesh key={s} position={[p[0], p[1], p[2] + 0.06]} rotation={[0, s * 0.3, 0]}>
                 <torusGeometry args={[0.024, 0.0065, 6, 14, Math.PI]} />
                 <Toon color="#111111" />
               </mesh>
@@ -371,7 +374,7 @@ export const Nenek: React.FC<{
           {(() => {
             const p = permukaan(0, -0.075, A * 0.92, B * 0.88, C * 0.9);
             return (
-              <mesh position={[p[0], p[1] + 0.012, p[2] + 0.045]} rotation={[0, 0, Math.PI]}>
+              <mesh position={[p[0], p[1] + 0.012, p[2] + 0.06]} rotation={[0, 0, Math.PI]}>
                 <torusGeometry args={[0.04, 0.0075, 6, 16, Math.PI]} />
                 <Toon color="#111111" />
               </mesh>
@@ -381,7 +384,7 @@ export const Nenek: React.FC<{
           {[-1, 1].map((s) => {
             const p = permukaan(s * 0.11, -0.04, A * 0.92, B * 0.88, C * 0.9, -0.003);
             return (
-              <mesh key={'p' + s} position={[p[0], p[1], p[2] + 0.045]} scale={[1, 0.6, 0.3]}>
+              <mesh key={'p' + s} position={[p[0], p[1], p[2] + 0.06]} scale={[1, 0.6, 0.3]}>
                 <sphereGeometry args={[0.028, 12, 8]} />
                 <Toon color="#ffb0b5" />
               </mesh>

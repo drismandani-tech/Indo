@@ -54,6 +54,6 @@ export const bidikan = (t: number): Bidikan => {
   if (t < 36) return gerak(t, 32, 36, {pos: [0.3, 0.78, 1.3], lihat: [-0.3, 1.0, -1.45], fov: 48}, {pos: [0.15, 0.82, 1.0], lihat: [-0.32, 1.02, -1.45], fov: 46});
   // 10. Kulkas tua di pojok + pisau tajam
   if (t < 41) return gerak(t, 36, 41, {pos: [-0.9, 1.75, 0.8], lihat: [-3.0, 1.25, -2.2], fov: 44}, {pos: [-1.35, 1.65, 0.35], lihat: [-2.8, 1.25, -1.85], fov: 42});
-  // 11. Wide shot hangat masak bersama
-  return gerak(t, 41, 45, {pos: [-0.6, 1.7, 1.45], lihat: [1.9, 0.85, -1.9], fov: 44}, {pos: [-1.2, 1.9, 1.6], lihat: [1.8, 0.9, -1.9], fov: 48});
+  // 11. Budi memotong bawang sambil tersenyum, Nenek bertepuk tangan, kamera mundur pelan
+  return gerak(t, 41, 45, {pos: [0.4, 1.95, 0.3], lihat: [-0.45, 0.8, -1.2], fov: 42}, {pos: [0.7, 2.1, 1.1], lihat: [-0.55, 0.86, -1.25], fov: 47}, (x) => 1 - (1 - x) ** 3);
 };

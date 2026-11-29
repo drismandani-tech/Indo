@@ -5,7 +5,7 @@ import {useThree} from '@react-three/fiber';
 import {DuniaKampung, KULKAS, MEJA} from './Dapur';
 import {DuniaBawang} from './DalamBawang';
 import {Budi, Nenek} from './Karakter';
-import {Model} from './toon';
+import {Bentuk, Model} from './toon';
 import {Langit, Matahari, PartikelGas, UapDingin, Kilau, acak, teksturBulat} from './Efek';
 import {Alarm, Saraf} from './Saraf';
 import {bidikan, BAWANG_TALENAN, KEPALA_BUDI} from './Kamera';
@@ -20,6 +20,27 @@ const Pisau: React.FC<{skala?: number; putar?: number}> = ({skala = 0.5, putar =
     <group position={[0, -0.2 * skala, 0]}>
       <Model src="food/cooking-knife" scale={skala} rotation={[0, 0, Math.PI / 2]} position={[0, -0.0, 0]} />
     </group>
+  </group>
+);
+
+// Dingklik untuk Budi + bawang yang sedang dipotong di talenan (adegan akhir)
+const MejaBudi: React.FC<{n: number}> = ({n}) => (
+  <group>
+    <Bentuk geo={<boxGeometry args={[0.42, 0.05, 0.3]} />} color="#9a6a3e" position={[-0.25, 0.245, -1.32]} />
+    {[-1, 1].map((s) => (
+      <Bentuk key={s} geo={<boxGeometry args={[0.05, 0.17, 0.26]} />} color="#8a5c34" position={[-0.25 + s * 0.16, 0.135, -1.32]} />
+    ))}
+    <Model src="food/onion-half" scale={1.0} position={[-0.2, 0.78, -0.94]} rotation={[0, 0.2, -Math.PI / 2]} />
+    {Array.from({length: n}).map((_, i) => (
+      <Bentuk
+        key={i}
+        geo={<torusGeometry args={[0.042 - (i % 3) * 0.005, 0.01, 6, 16]} />}
+        color="#f1e3ef"
+        position={[-0.5 + (i % 3) * 0.06, 0.79 + Math.floor(i / 3) * 0.014, -0.86 + (i % 2) * 0.07]}
+        rotation={[Math.PI / 2, 0, 0]}
+        garis={3}
+      />
+    ))}
   </group>
 );
 
@@ -58,6 +79,8 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
   let saraf = 0;
   let alarm = 0;
   let pintuKulkas = 0;
+  let potonganBudi = 0;
+  let pisauBudi: React.ReactNode = null;
   let uapMangkuk = 0;
   let kilauPisau = -1;
 
@@ -156,22 +179,34 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
     };
     budi = {t, position: [0.9, 0.07, -2.0], rotation: [0, -0.8, 0], ekspresi: 'melongo'};
   } else {
+    // Adegan akhir: Budi berdiri di dingklik dan memotong bawang sambil tersenyum (tanpa air mata),
+    // Nenek di sebelahnya bertepuk tangan bangga.
+    const ketuk = Math.max(0, Math.sin((t - 41) * Math.PI * 2 * 1.6));
+    const aKanan = -1.45 - ketuk * 0.4;
+    bawangDiTalenan = false;
+    potonganBudi = Math.min(6, Math.floor((t - 41) * 1.6 + 1));
     nenek = {
       t,
-      position: [2.55, 0.07, -1.6],
-      rotation: [0, -0.35, 0],
-      lenganKiri: [-1.0 + Math.sin(t * 3) * 0.12, 0, 0.25],
-      lenganKanan: [-0.6, 0, -0.2],
+      position: [-1.0, 0.07, -1.5],
+      rotation: [0, 0.6, 0],
+      kepalaRot: [0.08, 0.15, Math.sin(t * 1.3) * 0.04],
+      lenganKanan: [-0.95, 0, -0.42 + Math.abs(Math.sin(t * Math.PI * 2.2)) * 0.2],
+      lenganKiri: [-0.95, 0, 0.42 - Math.abs(Math.sin(t * Math.PI * 2.2)) * 0.2],
     };
     budi = {
       t,
-      position: [1.3, 0.07, -1.4],
-      rotation: [0, 0.35, 0],
+      position: [-0.25, 0.27, -1.3],
+      rotation: [0, 0.12, 0],
       ekspresi: 'senyum',
-      pegang: 'spatula',
-      lenganKiri: [-1.1 + Math.sin(t * 4) * 0.15, 0, 0.3],
-      lenganKanan: [-0.2, 0, -0.3],
+      lenganKanan: [aKanan, 0, -0.05],
+      lenganKiri: [-1.2, 0, 0.05],
     };
+    pisauBudi = (
+      <group rotation={[-aKanan - 0.6, 0, 0]}>
+        <Pisau skala={0.38} putar={0} />
+        <Kilau t={t} mulai={41.4} n={8} sebar={0.12} position={[0, -0.08, 0.04]} durasi={0.7} warna="#ffffff" />
+      </group>
+    );
   }
 
   return (
@@ -204,7 +239,8 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
         <Langit />
         <Matahari position={[-55, 14, 95]} rotation={[0, Math.PI - 0.5, 0]} />
         <DuniaKampung t={t} pintuKulkas={pintuKulkas} tanpaHalaman={!diLuar && !(t >= 41)} />
-        <Budi {...budi} />
+        <Budi {...budi} pegangKananBenda={pisauBudi} />
+        {t >= 41 && <MejaBudi n={potonganBudi} />}
         <Nenek {...nenek} />
         {/* bawang di talenan */}
         {bawangDiTalenan && !(t >= 23 && t < 32) && (
