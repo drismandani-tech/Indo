@@ -13,6 +13,16 @@ import {fase, halus, keluarBack, lerp} from './waktu';
 
 type V3 = [number, number, number];
 
+
+// Pisau di tangan: gagang di genggaman, mata pisau keluar searah lengan (sumbu -y tangan)
+const Pisau: React.FC<{skala?: number; putar?: number}> = ({skala = 0.5, putar = Math.PI / 2}) => (
+  <group rotation={[0, putar, 0]}>
+    <group position={[0, -0.2 * skala, 0]}>
+      <Model src="food/cooking-knife" scale={skala} rotation={[0, 0, Math.PI / 2]} position={[0, -0.0, 0]} />
+    </group>
+  </group>
+);
+
 const Kamera: React.FC<{t: number}> = ({t}) => {
   const {camera, scene} = useThree();
   const b = bidikan(t);
@@ -111,7 +121,7 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
       rotation: [0, -0.05, 0],
       lenganKanan: [-1.15 + potong * 0.35, 0, -0.1],
       lenganKiri: [-0.95, 0, 0.35],
-      pegangKanan: <Model src="food/cooking-knife" scale={0.42} rotation={[Math.PI / 2, 0, Math.PI / 2]} position={[0, 0, 0.1]} />,
+      pegangKanan: <Pisau skala={0.42} putar={0} />,
     };
     budi = {t, position: [-0.62, 0.07, -1.25], rotation: [0, 0.35, 0], ekspresi: 'melongo', tanya: keluarBack(fase(t, 32.9, 33.5))};
   } else if (t < 41) {
@@ -138,24 +148,24 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
       pegangKanan:
         t > 38.6 ? (
           <group>
-            <Model src="food/cooking-knife" scale={0.5} rotation={[0, Math.PI / 2, Math.PI / 2]} position={[0, 0.0, 0.05]} />
+            <Pisau skala={0.5} />
             <Kilau t={t} mulai={kilauPisau} n={10} sebar={0.18} position={[0, 0.15, 0.08]} durasi={0.7} warna="#ffffff" />
             <Kilau t={t} mulai={kilauPisau + 0.8} n={8} sebar={0.16} position={[0, 0.15, 0.08]} durasi={0.7} />
           </group>
         ) : null,
     };
-    budi = {t, position: [-1.6, 0.07, -1.0], rotation: [0, -0.5, 0], ekspresi: 'melongo'};
+    budi = {t, position: [0.9, 0.07, -2.0], rotation: [0, -0.8, 0], ekspresi: 'melongo'};
   } else {
     nenek = {
       t,
-      position: [2.35, 0.07, -1.6],
+      position: [2.55, 0.07, -1.6],
       rotation: [0, -0.35, 0],
       lenganKiri: [-1.0 + Math.sin(t * 3) * 0.12, 0, 0.25],
       lenganKanan: [-0.6, 0, -0.2],
     };
     budi = {
       t,
-      position: [1.55, 0.07, -1.45],
+      position: [1.3, 0.07, -1.4],
       rotation: [0, 0.35, 0],
       ekspresi: 'senyum',
       pegang: 'spatula',
@@ -199,8 +209,8 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
         {/* bawang di talenan */}
         {bawangDiTalenan && !(t >= 23 && t < 32) && (
           <group position={[BAWANG_TALENAN[0], MEJA.tinggi + 0.13, BAWANG_TALENAN[2]]}>
-            <Model src="food/onion" scale={0.9} />
-            {t >= 32 && t < 36 && <Model src="food/onion-half" scale={0.9} position={[0.12, 0, 0.05]} rotation={[0, 0, 0]} />}
+            <Model src="food/onion" scale={t >= 32 && t < 36 ? 0.6 : 0.9} />
+            {t >= 32 && t < 36 && <Model src="food/onion-half" scale={0.7} position={[0.14, -0.02, 0.05]} rotation={[0, 0, -Math.PI / 2]} />}
           </group>
         )}
         {gasDapur && <PartikelGas n={26} posisi={gasDapur} ukuran={0.018} />}

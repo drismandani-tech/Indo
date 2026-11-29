@@ -203,7 +203,7 @@ const IsiDapur: React.FC<{t: number; pintuKulkas: number}> = ({t, pintuKulkas}) 
       <Model src="food/onion" scale={1} position={[3.25, 0.63, 0.66]} />
       <Model src="furniture/pottedPlant" scale={1.8} position={[3.3, 0.07, 1.3]} />
       {/* tanaman hijau supaya warna tidak cuma oranye-cokelat */}
-      <Model src="furniture/pottedPlant" scale={2.2} position={[-2.6, 0.07, -2.2]} />
+      <Model src="furniture/pottedPlant" scale={2.2} position={[-3.3, 0.07, -0.2]} />
       <Model src="furniture/pottedPlant" scale={1.6} position={[1.2, 0.07, 1.4]} />
       <Model src="furniture/plantSmall1" scale={2.4} position={[-1.4, 1.6, DAPUR.zBelakang + 0.2]} />
       <Model src="furniture/plantSmall2" scale={2.4} position={[0.25, 1.6, DAPUR.zBelakang + 0.2]} />
@@ -227,7 +227,8 @@ const IsiDapur: React.FC<{t: number; pintuKulkas: number}> = ({t, pintuKulkas}) 
         <Model src="food/carrot" scale={0.4} position={[-0.62, 0.02, 0.2]} rotation={[0, 0.4, Math.PI / 2]} />
       </group>
       {/* sinar matahari masuk lewat jendela depan */}
-      <SinarMatahari t={t} position={[0.15, 2.0, 1.5]} rotation={[0.85, 0.15, 0]} panjang={3.6} lebar={1.2} />
+      {/* sinar disembunyikan di adegan 9 supaya tidak melintang di wajah Budi */}
+      {!(t >= 32 && t < 36) && <SinarMatahari t={t} position={[0.15, 2.0, 1.5]} rotation={[0.85, 0.15, 0]} panjang={3.6} lebar={1.2} />}
       <SinarMatahari t={t + 2} position={[-3.6, 2.0, -1.2]} rotation={[0, Math.PI / 2, -0.75]} panjang={3} lebar={1.0} kuat={0.22} />
       <Debu t={t} position={[0, 0.6, -0.5]} ukuran={[5, 2.2, 3]} n={36} />
     </group>
