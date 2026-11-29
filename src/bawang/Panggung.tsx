@@ -197,7 +197,7 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
         <Budi {...budi} />
         <Nenek {...nenek} />
         {/* bawang di talenan */}
-        {bawangDiTalenan && (
+        {bawangDiTalenan && !(t >= 23 && t < 32) && (
           <group position={[BAWANG_TALENAN[0], MEJA.tinggi + 0.13, BAWANG_TALENAN[2]]}>
             <Model src="food/onion" scale={0.9} />
             {t >= 32 && t < 36 && <Model src="food/onion-half" scale={0.9} position={[0.12, 0, 0.05]} rotation={[0, 0, 0]} />}

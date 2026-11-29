@@ -31,7 +31,7 @@ export const bidikan = (t: number): Bidikan => {
   // 2. Medium shot Budi, zoom pelan ke wajah
   if (t < 6) return gerak(t, 3, 6, {pos: [0.35, 1.45, 1.25], lihat: [-0.22, 0.86, -1.5], fov: 38}, {pos: [0.05, 1.3, 0.45], lihat: [-0.28, 0.9, -1.5], fov: 34});
   // 3. Close-up menangis, kamera bergoyang
-  if (t < 9) return gerak(t, 6, 9, {pos: [0.25, 2.75, 0.35], lihat: [-0.2, 0.55, -1.7], fov: 40, guncang: 1}, {pos: [0.15, 2.6, 0.15], lihat: [-0.2, 0.55, -1.7], fov: 38, guncang: 1});
+  if (t < 9) return gerak(t, 6, 9, {pos: [0.22, 2.4, 0.1], lihat: [-0.22, 0.5, -1.72], fov: 42, guncang: 1}, {pos: [0.14, 2.32, -0.05], lihat: [-0.22, 0.5, -1.72], fov: 40, guncang: 1});
   // 4. Zoom masuk ke bawang, lalu dunia sel
   if (t < 9.7)
     return gerak(t, 9, 9.7, {pos: [0.25, 1.35, 0.5], lihat: BAWANG_TALENAN, fov: 38}, {pos: [-0.19, 0.86, -0.6], lihat: BAWANG_TALENAN, fov: 20}, (x) => x * x * x);
@@ -46,7 +46,7 @@ export const bidikan = (t: number): Bidikan => {
   if (t < 20.6) return gerak(t, 18, 20.6, {pos: sel([-0.2, 0.4, 3.8]), lihat: sel([0, 0.4, 0]), fov: 42}, {pos: sel([0, 3.0, 3.6]), lihat: sel([0, 3.6, 0]), fov: 46}, halusSekali);
   if (t < 23) return gerak(t, 20.6, 23, {pos: [0.6, 0.95, 0.3], lihat: [-0.28, 0.92, -1.4], fov: 42}, {pos: [0.5, 1.02, 0.1], lihat: [-0.3, 0.97, -1.5], fov: 38});
   // 7. Close-up mata + saraf, lalu mundur memperlihatkan alarm
-  if (t < 25.4) return gerak(t, 23, 25.4, {pos: [-0.17, 1.1, -0.82], lihat: [-0.24, 1.08, -1.5], fov: 30}, {pos: [-0.15, 1.12, -0.78], lihat: [-0.24, 1.1, -1.5], fov: 28});
+  if (t < 25.4) return gerak(t, 23, 25.4, {pos: [-0.02, 1.2, 0.05], lihat: [-0.26, 1.0, -1.5], fov: 32}, {pos: [-0.06, 1.19, -0.15], lihat: [-0.26, 1.01, -1.5], fov: 30});
   if (t < 28) return gerak(t, 25.4, 28, {pos: [0.15, 1.3, -0.05], lihat: [-0.28, 1.13, -1.5], fov: 36}, {pos: [0.25, 1.32, 0.15], lihat: [-0.3, 1.13, -1.5], fov: 38});
   // 8. Air mata seperti keran
   if (t < 32) return gerak(t, 28, 32, {pos: [0.7, 1.35, 0.9], lihat: [-0.3, 0.86, -1.5], fov: 40}, {pos: [0.45, 1.3, 0.55], lihat: [-0.3, 0.88, -1.5], fov: 40});
