@@ -29,12 +29,13 @@ export const Langit: React.FC<{warna?: [number, string][]} & Omit<React.Componen
     () =>
       teksturGradasi(
         warna ?? [
-          [0, '#6f8fc9'],
-          [0.32, '#a9b6d8'],
-          [0.47, '#ffc98a'],
-          [0.53, '#ffad66'],
-          [0.62, '#f3a36b'],
-          [1, '#d98a5a'],
+          [0, '#2f6fd0'],
+          [0.3, '#5d9ae6'],
+          [0.44, '#9fcdf5'],
+          [0.5, '#ffe2b0'],
+          [0.53, '#ffc88a'],
+          [0.6, '#9fc98a'],
+          [1, '#6f9f5a'],
         ],
       ),
     // eslint-disable-next-line react-hooks/exhaustive-deps

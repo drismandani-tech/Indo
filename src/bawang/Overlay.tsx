@@ -187,8 +187,8 @@ export const Tekstur: React.FC<{frame: number}> = ({frame}) => {
         <rect width="100%" height="100%" filter="url(#grain)" />
       </svg>
       {/* vignette tipis + rona hangat */}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60,25,5,0.38) 100%)'}} />
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,170,80,0.07), rgba(255,120,40,0.05))', mixBlendMode: 'soft-light'}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(40,20,10,0.34) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,190,110,0.04), rgba(255,150,70,0.03))', mixBlendMode: 'soft-light'}} />
     </AbsoluteFill>
   );
 };

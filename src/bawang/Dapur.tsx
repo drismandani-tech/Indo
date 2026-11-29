@@ -107,7 +107,7 @@ const Halaman: React.FC<{t: number}> = ({t}) => (
     </mesh>
     {/* jalan tanah di depan rumah */}
     {Array.from({length: 14}).map((_, i) => (
-      <Model key={'j' + i} src="town/road" scale={2.6} position={[-17 + i * 2.6, 0, 7.6]} warna={{colormap: '#cfa774'}} tanpaGaris bayangan={false} />
+      <Model key={'j' + i} src="town/road" scale={2.6} position={[-17 + i * 2.6, 0, 7.6]} warna={{colormap: '#cfa774'}} bayangan={false} />
     ))}
     {/* pagar bambu depan */}
     {Array.from({length: 9}).map((_, i) =>
@@ -135,7 +135,7 @@ const Halaman: React.FC<{t: number}> = ({t}) => (
       />
     ))}
     {Array.from({length: 16}).map((_, i) => (
-      <Model key={'r' + i} src="nature/grass_large" scale={2} position={[(acak(i, 4) - 0.5) * 18, 0, 4 + acak(i, 5) * 3]} tanpaGaris />
+      <Model key={'r' + i} src="nature/grass_large" scale={2} position={[(acak(i, 4) - 0.5) * 18, 0, 4 + acak(i, 5) * 3]} />
     ))}
     {/* benda halaman */}
     <Model src="survival/barrel" scale={2.5} position={[3.0, 0, 2.3]} />
@@ -159,16 +159,16 @@ const IsiDapur: React.FC<{t: number; pintuKulkas: number}> = ({t, pintuKulkas}) 
     <group>
       {/* lantai papan kayu */}
       {Array.from({length: 6}).map((_, i) => (
-        <Model key={'l' + i} src="town/planks" scale={[S_RUMAH, 1, S_RUMAH]} position={[-2.6 + (i % 3) * 2.6, 0.0, zb + 1.3 + Math.floor(i / 3) * 2.6]} tanpaGaris bayangan={false} />
+        <Model key={'l' + i} src="town/planks" scale={[S_RUMAH, 1, S_RUMAH]} position={[-2.6 + (i % 3) * 2.6, 0.0, zb + 1.3 + Math.floor(i / 3) * 2.6]} bayangan={false} />
       ))}
       {/* tikar */}
-      <Model src="furniture/rugRectangle" scale={1.4} position={[-1.6, 0.075, 0.9]} warna={{carpet: '#d6b06a', carpetWhite: '#c8553d'}} tanpaGaris />
+      <Model src="furniture/rugRectangle" scale={1.4} position={[-1.6, 0.075, 0.9]} warna={{carpet: '#d6b06a', carpetWhite: '#c8553d'}} />
       {/* meja dapur belakang */}
       <group position={[-2.3, 0.07, zb + 0.9]}>
-        <Model src="furniture/kitchenCabinetDrawer" scale={S_PERABOT} position={[0, 0, 0]} warna={{wood: '#b9875a'}} />
-        <Model src="furniture/kitchenSink" scale={S_PERABOT} position={[0.86, 0, 0]} warna={{wood: '#b9875a'}} />
-        <Model src="furniture/kitchenCabinet" scale={S_PERABOT} position={[1.72, 0, 0]} warna={{wood: '#b9875a'}} />
-        <Model src="furniture/kitchenCabinetDrawer" scale={S_PERABOT} position={[2.58, 0, 0]} warna={{wood: '#b9875a'}} />
+        <Model src="furniture/kitchenCabinetDrawer" scale={S_PERABOT} position={[0, 0, 0]} warna={{wood: '#f0e4cc'}} />
+        <Model src="furniture/kitchenSink" scale={S_PERABOT} position={[0.86, 0, 0]} warna={{wood: '#f0e4cc'}} />
+        <Model src="furniture/kitchenCabinet" scale={S_PERABOT} position={[1.72, 0, 0]} warna={{wood: '#f0e4cc'}} />
+        <Model src="furniture/kitchenCabinetDrawer" scale={S_PERABOT} position={[2.58, 0, 0]} warna={{wood: '#f0e4cc'}} />
         {/* barang di atas meja */}
         <Model src="food/knife-block" scale={0.7} position={[2.1, 0.92, -0.35]} />
         <Model src="food/cutting-board-round" scale={0.55} position={[2.95, 0.92, -0.4]} rotation={[1.3, 0, 0]} />
@@ -202,6 +202,16 @@ const IsiDapur: React.FC<{t: number; pintuKulkas: number}> = ({t, pintuKulkas}) 
       <Model src="food/onion" scale={1} position={[3.1, 0.63, 0.55]} />
       <Model src="food/onion" scale={1} position={[3.25, 0.63, 0.66]} />
       <Model src="furniture/pottedPlant" scale={1.8} position={[3.3, 0.07, 1.3]} />
+      {/* tanaman hijau supaya warna tidak cuma oranye-cokelat */}
+      <Model src="furniture/pottedPlant" scale={2.2} position={[-2.6, 0.07, -2.2]} />
+      <Model src="furniture/pottedPlant" scale={1.6} position={[1.2, 0.07, 1.4]} />
+      <Model src="furniture/plantSmall1" scale={2.4} position={[-1.4, 1.6, DAPUR.zBelakang + 0.2]} />
+      <Model src="furniture/plantSmall2" scale={2.4} position={[0.25, 1.6, DAPUR.zBelakang + 0.2]} />
+      <Model src="furniture/plantSmall1" scale={2.4} position={[1.55, 1.84, DAPUR.zBelakang + 0.3]} />
+      <Model src="nature/plant_bushDetailed" scale={2.4} position={[-0.8, 0, 2.6]} />
+      <Model src="nature/plant_bushLarge" scale={2.6} position={[0.9, 0, 2.5]} />
+      <Model src="nature/plant_bushDetailed" scale={2.6} position={[-4.4, 0, -1.6]} />
+      <Model src="nature/plant_bushDetailed" scale={2.6} position={[4.5, 0, -0.6]} />
       <Model src="furniture/chair" scale={S_PERABOT} position={[-1.9, 0.07, -0.2]} rotation={[0, 0.4, 0]} warna={{wood: '#a87b4f'}} />
       <Model src="furniture/lampWall" scale={1.6} position={[0.9, 2.35, zb + 0.06]} />
       {/* meja talenan di tengah */}
@@ -228,7 +238,7 @@ export const DuniaKampung: React.FC<{t: number; pintuKulkas?: number; tanpaHalam
   <group>
     {!tanpaHalaman && <Halaman t={t} />}
     {/* rumah utama: 3 x 2 petak, dapur di dalamnya */}
-    <Rumah w={3} d={2} scale={S_RUMAH} position={[-2.6, 0.06, -1.97]} jendela={['pz:1', 'nx:0', 'px:1']} pintu="pz:0" warnaAtap={WARNA_ATAP} />
+    <Rumah w={3} d={2} scale={S_RUMAH} position={[-2.6, 0.06, -1.97]} jendela={['pz:1', 'nx:0', 'px:1']} pintu="pz:0" warnaAtap={WARNA_ATAP} warnaDinding="#8fcdbf" />
     <IsiDapur t={t} pintuKulkas={pintuKulkas} />
   </group>
 );

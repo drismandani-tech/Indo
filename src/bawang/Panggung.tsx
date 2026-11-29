@@ -6,7 +6,7 @@ import {DuniaKampung, KULKAS, MEJA} from './Dapur';
 import {DuniaBawang} from './DalamBawang';
 import {Budi, Nenek} from './Karakter';
 import {Model} from './toon';
-import {Langit, Matahari, PartikelGas, UapDingin, Kilau, acak} from './Efek';
+import {Langit, Matahari, PartikelGas, UapDingin, Kilau, acak, teksturBulat} from './Efek';
 import {Alarm, Saraf} from './Saraf';
 import {bidikan, BAWANG_TALENAN, KEPALA_BUDI} from './Kamera';
 import {fase, halus, keluarBack, lerp} from './waktu';
@@ -31,7 +31,7 @@ const Kamera: React.FC<{t: number}> = ({t}) => {
     cam.updateProjectionMatrix();
     // kabut: di dunia sel tidak dipakai
     const diSel = (t >= 9.7 && t < 20.6);
-    scene.fog = diSel ? null : new THREE.Fog('#f6cf9f', t < 3 ? 14 : 9, t < 3 ? 70 : 48);
+    scene.fog = diSel ? null : new THREE.Fog('#cfe2f2', t < 3 ? 22 : 12, t < 3 ? 95 : 70);
   });
   return null;
 };
@@ -68,7 +68,7 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
   } else if (t < 9) {
     budi = {...budi, ekspresi: 'lebay', airMata: 1.3, pegang: null};
     bawangDiTalenan = false;
-    nenek = {t, position: [0.3, 0.07, -2.75], rotation: [0, 0.1, 0], lenganKiri: [-1.1 + Math.sin(t * 4) * 0.15, 0, 0.2]};
+    nenek = {t, position: [0.22, 0.07, -2.55], rotation: [0, -0.1, 0], lenganKiri: [-1.1 + Math.sin(t * 4) * 0.15, 0, 0.2]};
   } else if (t < 20.6) {
     budi = {...budi, ekspresi: 'nangis', airMata: 0.6};
   } else if (t < 23) {
@@ -113,7 +113,7 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
       lenganKiri: [-0.95, 0, 0.35],
       pegangKanan: <Model src="food/cooking-knife" scale={0.42} rotation={[Math.PI / 2, 0, Math.PI / 2]} position={[0, 0, 0.1]} />,
     };
-    budi = {t, position: [-0.75, 0.07, -1.25], rotation: [0, 0.35, 0], ekspresi: 'melongo', tanya: keluarBack(fase(t, 32.9, 33.5))};
+    budi = {t, position: [-0.62, 0.07, -1.25], rotation: [0, 0.35, 0], ekspresi: 'melongo', tanya: keluarBack(fase(t, 32.9, 33.5))};
   } else if (t < 41) {
     pintuKulkas = halus(fase(t, 36.1, 37.2));
     const balik = halus(fase(t, 37.3, 38.2));
@@ -168,12 +168,12 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
     <>
       <Kamera t={t} />
       {/* cahaya matahari sore + isian lembut */}
-      <hemisphereLight args={['#f4f6ff', '#8a6f55', diSel ? 1.6 : 1.55]} />
-      <ambientLight intensity={diSel ? 0.9 : 0.7} color="#fff6ea" />
+      <hemisphereLight args={['#dfeaff', '#6e5a48', diSel ? 1.3 : 1.0]} />
+      <ambientLight intensity={diSel ? 0.7 : 0.38} color="#ffffff" />
       <directionalLight
         position={[-7, 6.5, 11]}
-        intensity={2.4}
-        color="#ffb46b"
+        intensity={3.1}
+        color="#ffc27a"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-9}
@@ -213,10 +213,9 @@ export const Panggung: React.FC<{t: number}> = ({t}) => {
       <group visible={diSel}>{diSel && <DuniaBawang t={t} />}</group>
       {/* kabut tipis di antara Budi dan Nenek: latar terasa jauh & tidak fokus */}
       {t >= 6 && t < 9 && (
-        <mesh position={[0, 1.2, -2.3]}>
-          <planeGeometry args={[8, 4]} />
-          <meshBasicMaterial color="#f3d2a6" transparent opacity={0.42} depthWrite={false} fog={false} />
-        </mesh>
+        <sprite position={[0.22, 1.3, -2.3]} scale={[1.4, 1.6, 1]}>
+          <spriteMaterial map={teksturBulat()} color="#fbefdc" transparent opacity={0.6} depthWrite={false} fog={false} />
+        </sprite>
       )}
     </>
   );

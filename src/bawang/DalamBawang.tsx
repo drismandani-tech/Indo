@@ -2,7 +2,7 @@
 // pisau raksasa memotong, zat bercampur lalu berubah jadi gas hijau muda.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {Edges} from '@react-three/drei';
+import {Edges, Outlines} from '@react-three/drei';
 import {Bentuk, GARIS, Model, Toon} from './toon';
 import {Kilau, PartikelGas, acak, teksturBulat} from './Efek';
 import {clamp, fase, halus, halusSekali, lerp} from './waktu';
@@ -43,9 +43,9 @@ const LatarSel: React.FC = () => {
     c.height = 256;
     const g = c.getContext('2d')!;
     const gr = g.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, '#fff8e6');
-    gr.addColorStop(0.5, '#fbe9c4');
-    gr.addColorStop(1, '#f2d6a6');
+    gr.addColorStop(0, '#1d2a5c');
+    gr.addColorStop(0.5, '#3a2a6e');
+    gr.addColorStop(1, '#123f55');
     g.fillStyle = gr;
     g.fillRect(0, 0, 4, 256);
     const t = new THREE.CanvasTexture(c);
@@ -64,7 +64,8 @@ const LatarSel: React.FC = () => {
 const Zat: React.FC<{p: [number, number, number]; warna: string; r?: number; glow?: number}> = ({p, warna, r = 0.07, glow = 0.25}) => (
   <mesh position={p} castShadow={false}>
     <sphereGeometry args={[r, 14, 12]} />
-    <Toon color={warna} emissive={warna} emissiveIntensity={glow} />
+    <Toon color={warna} emissive={warna} emissiveIntensity={glow + 0.15} />
+    <Outlines thickness={3.6} color={GARIS} />
   </mesh>
 );
 
@@ -93,14 +94,14 @@ export const DuniaBawang: React.FC<{t: number}> = ({t}) => {
       dinding.push(
         <mesh key="w" position={[s.x, s.y, 0]}>
           <boxGeometry args={[W, H, D]} />
-          <Toon color="#fff3c9" transparent opacity={0.28} />
-          <Edges color={GARIS} threshold={20} lineWidth={2} />
+          <Toon color="#bfe8ff" transparent opacity={0.16} />
+          <Edges color="#d8f1ff" threshold={20} lineWidth={2.5} />
         </mesh>,
         // sekat ruang ungu (vakuola)
         <mesh key="v" position={[s.x + W * 0.2, s.y, 0]}>
           <boxGeometry args={[W * 0.48, H * 0.78, D * 0.75]} />
-          <Toon color="#e6d4ff" transparent opacity={0.35} />
-          <Edges color="#6b3fb8" threshold={20} lineWidth={2} />
+          <Toon color="#d2a8ff" transparent opacity={0.2} />
+          <Edges color="#e7cdff" threshold={20} lineWidth={2.5} />
         </mesh>,
         // inti sel kecil
         <Bentuk key="n" geo={<sphereGeometry args={[0.07, 12, 10]} />} color="#f4a259" position={[s.x - W * 0.38, s.y + H * 0.28, 0.1]} garis={2} castShadow={false} />,
@@ -119,7 +120,7 @@ export const DuniaBawang: React.FC<{t: number}> = ({t}) => {
           <mesh key={'s' + k} position={[px, py, pz]} rotation={[dt * 6 + k, dt * 4, k]} scale={1 - dt * 0.6}>
             <boxGeometry args={[0.28, 0.2, 0.02]} />
             <Toon color={k % 3 === 0 ? '#e6d4ff' : '#fff3c9'} transparent opacity={0.75 * (1 - dt)} />
-            <Edges color={GARIS} threshold={20} lineWidth={1.5} />
+            <Edges color="#d8f1ff" threshold={20} lineWidth={1.5} />
           </mesh>,
         );
       }
@@ -168,7 +169,7 @@ export const DuniaBawang: React.FC<{t: number}> = ({t}) => {
   return (
     <group position={POS_SEL}>
       <LatarSel />
-      <ambientLight intensity={0.6} />
+      <ambientLight intensity={0.9} />
       <group>{isiSel}</group>
       {zatBebas}
       {gas.length > 0 && <PartikelGas n={gas.length} posisi={(i) => gas[i]} ukuran={0.075} />}

@@ -31,7 +31,7 @@ export const bidikan = (t: number): Bidikan => {
   // 2. Medium shot Budi, zoom pelan ke wajah
   if (t < 6) return gerak(t, 3, 6, {pos: [0.35, 1.45, 1.25], lihat: [-0.22, 0.86, -1.5], fov: 38}, {pos: [0.05, 1.3, 0.45], lihat: [-0.28, 0.9, -1.5], fov: 34});
   // 3. Close-up menangis, kamera bergoyang
-  if (t < 9) return gerak(t, 6, 9, {pos: [-0.2, 1.25, 0.9], lihat: [-0.12, 1.0, -1.8], fov: 40, guncang: 1}, {pos: [-0.18, 1.22, 0.65], lihat: [-0.12, 1.0, -1.8], fov: 38, guncang: 1});
+  if (t < 9) return gerak(t, 6, 9, {pos: [0.25, 2.75, 0.35], lihat: [-0.2, 0.55, -1.7], fov: 40, guncang: 1}, {pos: [0.15, 2.6, 0.15], lihat: [-0.2, 0.55, -1.7], fov: 38, guncang: 1});
   // 4. Zoom masuk ke bawang, lalu dunia sel
   if (t < 9.7)
     return gerak(t, 9, 9.7, {pos: [0.25, 1.35, 0.5], lihat: BAWANG_TALENAN, fov: 38}, {pos: [-0.19, 0.86, -0.6], lihat: BAWANG_TALENAN, fov: 20}, (x) => x * x * x);
@@ -51,7 +51,7 @@ export const bidikan = (t: number): Bidikan => {
   // 8. Air mata seperti keran
   if (t < 32) return gerak(t, 28, 32, {pos: [0.7, 1.35, 0.9], lihat: [-0.3, 0.86, -1.5], fov: 40}, {pos: [0.45, 1.3, 0.55], lihat: [-0.3, 0.88, -1.5], fov: 40});
   // 9. Low angle Nenek santai memotong, Budi melongo
-  if (t < 36) return gerak(t, 32, 36, {pos: [0.35, 0.42, 1.25], lihat: [-0.3, 1.0, -1.45], fov: 46}, {pos: [0.15, 0.48, 0.95], lihat: [-0.32, 1.05, -1.45], fov: 44});
+  if (t < 36) return gerak(t, 32, 36, {pos: [0.25, 0.42, 1.35], lihat: [-0.38, 1.0, -1.45], fov: 48}, {pos: [0.1, 0.48, 1.05], lihat: [-0.4, 1.05, -1.45], fov: 46});
   // 10. Kulkas tua di pojok + pisau tajam
   if (t < 41) return gerak(t, 36, 41, {pos: [-0.9, 1.75, 0.8], lihat: [-3.0, 1.25, -2.2], fov: 44}, {pos: [-1.35, 1.65, 0.35], lihat: [-2.8, 1.25, -1.85], fov: 42});
   // 11. Wide shot hangat masak bersama

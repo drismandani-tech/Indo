@@ -8,7 +8,7 @@ import {staticFile} from 'remotion';
 let _gradasi: THREE.DataTexture | null = null;
 export const gradasiToon = () => {
   if (_gradasi) return _gradasi;
-  const data = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
+  const data = new Uint8Array([62, 62, 62, 255, 160, 160, 160, 255, 255, 255, 255, 255]);
   const t = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
   t.minFilter = THREE.NearestFilter;
   t.magFilter = THREE.NearestFilter;
@@ -20,7 +20,7 @@ export const gradasiToon = () => {
 
 export const GARIS = '#1b130e';
 // tebal garis tepi dalam piksel layar. Catatan: di drei 10.7 mode piksel justru aktif saat screenspace=false (terbalik).
-export const GARIS_PX = 3.2;
+export const GARIS_PX = 4.6;
 
 type BahanProps = {
   color?: string;
