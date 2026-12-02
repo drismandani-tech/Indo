@@ -1,0 +1,2 @@
+frames=0-3599
+# ubah baris ini lalu push untuk memicu render di GitHub Actions
