@@ -8,6 +8,9 @@ import {Uji} from './bawang/Uji';
 import {BawangShort} from './bawang/BawangShort';
 import {ThumbnailBawang} from './bawang/Thumbnail';
 import {DURASI, FPS} from './bawang/waktu';
+import {Katalog} from './minimarket/Katalog';
+import {MinimarketShort} from './minimarket/MinimarketShort';
+import {DURASI as DURASI_MM, FPS as FPS_MM} from './minimarket/waktu';
 
 // Data contoh hanya untuk pratinjau di Remotion Studio.
 // Saat render, data asli dibuat oleh scripts/siapkan.mjs dari naskah.yaml.
@@ -48,5 +51,8 @@ export const Root: React.FC = () => (
     {/* Shorts "Kenapa Bawang Bikin Nangis?" (45 detik x 60 fps = 2700 frame) */}
     <Composition id="BawangShort" component={BawangShort} width={1080} height={1920} fps={FPS} durationInFrames={DURASI * FPS} defaultProps={{dpr: 1}} />
     <Still id="BawangThumbnail" component={ThumbnailBawang} width={1080} height={1920} />
+    {/* Shorts "Perang Minimarket di Kampung Budi" (60 detik x 60 fps = 3600 frame) */}
+    <Composition id="MinimarketShort" component={MinimarketShort} width={1080} height={1920} fps={FPS_MM} durationInFrames={DURASI_MM * FPS_MM} defaultProps={{dpr: 1}} />
+    <Still id="Katalog" component={Katalog} width={1920} height={1440} defaultProps={{grup: 'kota'}} />
   </>
 );

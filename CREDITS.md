@@ -34,3 +34,8 @@ Teks lisensi asli tiap paket disimpan di `public/aset/<paket>/License*.txt`.
 ## Perangkat lunak
 
 - Remotion (lisensi Remotion; gratis untuk perorangan & tim kecil), three.js (MIT), React Three Fiber & drei (MIT).
+
+## Shorts "Perang Minimarket" (src/minimarket/)
+- City Kit Commercial, Car Kit, City Kit Suburban oleh Kenney (kenney.nl), lisensi CC0. File di public/aset/kota, public/aset/mobil, public/aset/perumahan.
+- Emoji 3D: Microsoft Fluent Emoji (MIT) via @lobehub/fluent-emoji-3d.
+- Papan nama toko memakai tulisan biasa, bukan logo asli merek.
