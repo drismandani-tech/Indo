@@ -166,7 +166,7 @@ export const DuniaJalan: React.FC<{
     {[-9, 9].map((x) => (
       <LampuJalan key={x} nyala={malam} position={[x, 0, -3.9]} rotation={[0, Math.PI, 0]} />
     ))}
-    <LampuJalan nyala={malam} position={[-1.5, 0, 4.0]} />
+    <LampuJalan nyala={malam} position={[6.5, 0, 4.0]} />
     {/* motor/mobil parkir */}
     <Model src="mobil/sedan" scale={1.35} position={[-12, 0.4, 1.4]} rotation={[0, Math.PI / 2, 0]} />
   </group>
