@@ -43,7 +43,7 @@ jobs:
           S=$(( A + ${{ matrix.bagian }} * N )); E=$(( S + N - 1 )); [ $E -gt $B ] && E=$B
           mkdir -p out/potong
           if [ $S -le $B ]; then
-            npx remotion render src/index.ts MinimarketShort out/potong/p${{ matrix.bagian }}.mp4 --frames=$S-$E --muted --gl=swangle --concurrency=4 --crf=18 --log=error
+            npx remotion render src/index.ts MinimarketShort out/potong/p${{ matrix.bagian }}.mp4 --frames=$S-$E --muted --gl=swangle --concurrency=2 --crf=18 --log=error
           fi
       - uses: actions/upload-artifact@v4
         with:
