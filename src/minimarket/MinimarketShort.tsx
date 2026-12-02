@@ -13,6 +13,7 @@ export type PropsMinimarket = {
   dpr?: number;
   subtitle?: Potongan[] | null;
   thumbnail?: boolean;
+  detik?: number; // paksa waktu tertentu (untuk thumbnail)
 };
 
 const ada = (nama: string) => getStaticFiles().some((f) => f.name === nama);
@@ -54,10 +55,10 @@ export const EFEK: [string, number, number][] = [
   ['pop', 57.3, 0.6],
 ];
 
-export const MinimarketShort: React.FC<PropsMinimarket> = ({dpr = 1, subtitle, thumbnail}) => {
+export const MinimarketShort: React.FC<PropsMinimarket> = ({dpr = 1, subtitle, thumbnail, detik}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
-  const t = frame / fps;
+  const t = detik ?? frame / fps;
   // tunggu font Montserrat siap supaya tulisan di papan toko (canvas) tidak pakai font cadangan
   const [siap, setSiap] = useState(false);
   const [h] = useState(() => delayRender('font'));

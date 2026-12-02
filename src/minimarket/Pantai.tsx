@@ -29,8 +29,8 @@ const Gerobak: React.FC<{warna: string; t: number} & Omit<React.ComponentProps<'
 export const DuniaPantai: React.FC<{t: number}> = ({t}) => {
   // 35-40: gerobak geser dari ujung ke tengah. 40-44: berubah jadi minimarket mini.
   const geser = halusSekali(fase(t, 36.0, 39.4));
-  const xA = lerp(-9, -1.1, geser);
-  const xB = lerp(9, 1.1, geser);
+  const xA = lerp(-4.6, -1.1, geser);
+  const xB = lerp(4.6, 1.1, geser);
   const ubah = fase(t, 40.3, 41.0);
   const gerobakSkala = 1 - halus(ubah);
   const tokoSkala = keluarBack(fase(t, 40.7, 41.3));
@@ -68,7 +68,7 @@ export const DuniaPantai: React.FC<{t: number}> = ({t}) => {
       )}
       {/* pengunjung pantai: tersebar, lalu berkumpul di tengah */}
       {Array.from({length: 22}).map((_, i) => {
-        const x0 = (acak(i, 1) - 0.5) * 30;
+        const x0 = (acak(i, 1) - 0.5) * 16;
         const z0 = 1.5 + acak(i, 2) * 7;
         const kumpul = halus(fase(t, 36.5 + acak(i, 3) * 1.5, 39.6 + acak(i, 3)));
         const x = lerp(x0, (acak(i, 4) - 0.5) * 7, kumpul * 0.85);

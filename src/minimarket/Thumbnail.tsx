@@ -1,16 +1,14 @@
 // Thumbnail 1080x1920: dua toko berdempetan + teks besar
 import React from 'react';
-import {AbsoluteFill, Freeze, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import '@fontsource/montserrat/900.css';
 import {MinimarketShort} from './MinimarketShort';
 
-const DETIK = 14.4; // dua toko berdempetan, celah satu tembok
+const DETIK = 18.6; // dua toko berdempetan, perang promo
 
 export const ThumbnailMinimarket: React.FC = () => (
   <AbsoluteFill>
-    <Freeze frame={Math.round(DETIK * 60)}>
-      <MinimarketShort thumbnail />
-    </Freeze>
+    <MinimarketShort thumbnail detik={DETIK} />
     <AbsoluteFill style={{alignItems: 'center'}}>
       <div
         style={{
