@@ -111,10 +111,83 @@ const Tanah: React.FC = () => {
   );
 };
 
+// ---------- papan nama toko ----------
+const PapanNama: React.FC<{teks: string; warna: [string, string]; lebar: number} & Omit<React.ComponentProps<'group'>, 'children'>> = ({teks, warna, lebar, ...rest}) => {
+  const tex = useMemo(() => teksturTeks(teks, warna[0], warna[1], 1024, 170), [teks, warna]);
+  return (
+    <group {...rest}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[lebar, 0.62, 0.08]} />
+        <meshStandardMaterial color={warna[1]} roughness={0.6} />
+      </mesh>
+      <mesh position={[0, 0, 0.045]}>
+        <planeGeometry args={[lebar, 0.62]} />
+        <meshStandardMaterial map={tex} roughness={0.5} />
+      </mesh>
+    </group>
+  );
+};
+
+// ---------- tiang & kabel listrik ----------
+const TIANG_X = [-7.5, 5.5, 18];
+const Kabel: React.FC = () => {
+  const kabel = useMemo(() => {
+    const garis: THREE.TubeGeometry[] = [];
+    for (let i = 0; i < TIANG_X.length - 1; i++) {
+      for (const [dy, dz] of [
+        [7.0, -0.35],
+        [7.0, 0.35],
+        [6.6, 0],
+      ]) {
+        const a = new THREE.Vector3(TIANG_X[i], dy, 1.3 + dz);
+        const b = new THREE.Vector3(TIANG_X[i + 1], dy, 1.3 + dz);
+        const tengah = a.clone().lerp(b, 0.5);
+        tengah.y -= 0.7;
+        garis.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, tengah, b), 40, 0.012, 4));
+      }
+      // kabel ke ruko
+      const a = new THREE.Vector3(TIANG_X[i], 6.6, 1.3);
+      const b = new THREE.Vector3(TIANG_X[i] + 1.5, 4.6, -4.9);
+      const tg = a.clone().lerp(b, 0.5);
+      tg.y -= 0.5;
+      garis.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, tg, b), 30, 0.01, 4));
+    }
+    return garis;
+  }, []);
+  return (
+    <group>
+      {TIANG_X.map((x, i) => (
+        <group key={i} position={[x, 0, 1.3]}>
+          <mesh position={[0, 3.7, 0]} castShadow>
+            <cylinderGeometry args={[0.08, 0.11, 7.4, 10]} />
+            <meshStandardMaterial color="#9b9c98" roughness={0.8} />
+          </mesh>
+          <mesh position={[0, 7.0, 0]} castShadow>
+            <boxGeometry args={[0.1, 0.1, 1.0]} />
+            <meshStandardMaterial color="#6b6b6b" roughness={0.7} />
+          </mesh>
+          <mesh position={[0, 6.2, 0.15]} castShadow>
+            <cylinderGeometry args={[0.18, 0.18, 0.5, 12]} />
+            <meshStandardMaterial color="#8a8d90" roughness={0.6} metalness={0.3} />
+          </mesh>
+        </group>
+      ))}
+      {kabel.map((g, i) => (
+        <mesh key={i} geometry={g} castShadow>
+          <meshStandardMaterial color="#1a1a1a" roughness={0.6} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
 // ---------- deretan ruko (City Kit Commercial) ----------
 const RUKO = ['a', 'c', 'h', 'f', 'b', 'd', 'k', 'e', 'g', 'l', 'm', 'n', 'i', 'j'];
 const WARNA_RUKO = ['#ffd8a8', '#bfe6d8', '#ffc4c4', '#d8d0ff', '#fff0a8', '#c8e8ff', '#ffd0b0', '#e0ffd0'];
 const LEBAR: Record<string, number> = {k: 2.08, l: 2.08, m: 2.08, n: 2.08};
+
+const PAPAN = ['APOTEK SEHAT', 'FOTOKOPI', 'KONTER HP', 'TOKO EMAS', 'BENGKEL MOTOR', 'LAUNDRY KILAT', 'TOKO BANGUNAN', 'ROTI ENAK', 'WARKOP', 'SALON AYU', 'TOKO KUE', 'APOTEK', 'SEMBAKO', 'ELEKTRONIK'];
+const WARNA_PAPAN: [string, string][] = [['#ffffff', '#1d6fe0'], ['#111111', '#ffd21f'], ['#ffffff', '#e8261c'], ['#ffffff', '#2fa34a'], ['#ffd21f', '#1d3b75'], ['#ffffff', '#7a3e8f'], ['#111111', '#ff9f1c']];
 
 const DeretRuko: React.FC<{z: number; balik?: boolean; mulai?: number}> = ({z, balik, mulai = 0}) => {
   const s = 4.6;
@@ -125,6 +198,7 @@ const DeretRuko: React.FC<{z: number; balik?: boolean; mulai?: number}> = ({z, b
     const k = RUKO[i % RUKO.length];
     const w = (LEBAR[k] ?? 0.9) * s;
     isi.push(<Model key={i} src={`kota/building-${k}`} scale={s} tint={WARNA_RUKO[i % WARNA_RUKO.length]} position={[x + w / 2, 0, z]} rotation={[0, balik ? Math.PI : 0, 0]} />);
+    if (!balik) isi.push(<PapanNama key={'p' + i} teks={PAPAN[i % PAPAN.length]} warna={WARNA_PAPAN[i % WARNA_PAPAN.length]} lebar={Math.min(w * 0.82, 3.6)} position={[x + w / 2, 2.75, z + 2.2]} />);
     x += w + 0.05;
     i++;
   }
@@ -200,6 +274,51 @@ const Tenda: React.FC<{t: number}> = ({t}) => {
         <meshStandardMaterial color="#9a9da3" metalness={0.7} roughness={0.4} />
       </mesh>
       <Renceng t={t} />
+      <PapanWarung />
+    </group>
+  );
+};
+
+// Papan "WARUNG SAMBAL" di atas tenda
+const PapanWarung: React.FC = () => {
+  const tex = useMemo(
+    () =>
+      kanvas(1024, 256, (g) => {
+        g.fillStyle = '#ffd21f';
+        g.fillRect(0, 0, 1024, 256);
+        g.lineWidth = 18;
+        g.strokeStyle = '#111';
+        g.strokeRect(9, 9, 1006, 238);
+        g.font = "900 104px 'Montserrat', 'Arial Black', sans-serif";
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.lineWidth = 14;
+        g.strokeStyle = '#111';
+        g.fillStyle = '#d8231b';
+        g.strokeText('WARUNG SAMBAL', 512, 112, 940);
+        g.fillText('WARUNG SAMBAL', 512, 112, 940);
+        g.font = "800 52px 'Montserrat', 'Arial Black', sans-serif";
+        g.fillStyle = '#111';
+        g.fillText('BU SRI  •  PEDASNYA NAGIH', 512, 205);
+      }),
+    [],
+  );
+  return (
+    <group position={[0, 2.98, 0.28]}>
+      <mesh castShadow>
+        <boxGeometry args={[2.5, 0.64, 0.06]} />
+        <meshStandardMaterial color="#ffd21f" roughness={0.6} />
+      </mesh>
+      <mesh position={[0, 0, 0.035]}>
+        <planeGeometry args={[2.5, 0.63]} />
+        <meshStandardMaterial map={tex} roughness={0.5} />
+      </mesh>
+      {[-1.0, 1.0].map((x) => (
+        <mesh key={x} position={[x, -0.5, -0.02]}>
+          <boxGeometry args={[0.05, 0.4, 0.05]} />
+          <meshStandardMaterial color="#9a9da3" metalness={0.7} roughness={0.4} />
+        </mesh>
+      ))}
     </group>
   );
 };
@@ -450,7 +569,7 @@ const Meja: React.FC = () => {
   return (
     <group>
       {/* meja Kenney (tableCrossCloth) diskalakan ke 1,4 x 0,8 m, tinggi 0,75 m */}
-      <Model src="furniture/tableCrossCloth" scale={[1.67, 2.14, 1.78]} position={[MEJA.x - 0.71, 0, MEJA.z + 0.4]} warna={{carpet: '#f3ece2'}} />
+      <Model src="furniture/tableCrossCloth" scale={[1.67, 2.14, 1.78]} position={[MEJA.x - 0.71, 0, MEJA.z + 0.4]} warna={{carpet: '#f3ece2', wood: '#8a5a36'}} />
       {/* taplak kotak-kotak */}
       <mesh position={[MEJA.x, MEJA.tinggi + 0.004, MEJA.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[1.5, 0.9]} />
@@ -516,13 +635,14 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
       <Model src="furniture/trashcan" scale={0.9} position={[-1.75, 0, -2.6]} tint="#7cc63a" />
       <Model src="furniture/cardboardBoxClosed" scale={1.8} position={[1.55, 0, -3.25]} />
       <Model src="survival/bucket" scale={0.8} position={[-1.55, 0, -3.0]} tint="#2f8fe0" />
-      <Motor position={[-2.35, 0, 0.0]} rotation={[0, 0.35, 0]} warna="#d81c2a" />
-      <Motor position={[2.75, 0, 0.25]} rotation={[0, -0.3, 0]} warna="#1d5fc4" />
-      <GerobakBakso position={[-3.7, 0, -1.6]} rotation={[0, 0.5, 0]} />
+      <Motor position={[-2.4, 0, 0.45]} rotation={[0, 0.35, 0]} warna="#d81c2a" />
+      <Motor position={[2.45, 0, 0.45]} rotation={[0, -0.3, 0]} warna="#1d5fc4" />
+      <GerobakBakso position={[-2.95, 0, -1.2]} rotation={[0, 0.5, 0]} />
       {[-9, -5.2, 4.6, 9.4, 13].map((x, i) => (
         <UmbulUmbul key={i} t={t} fase={i * 1.7} position={[x, 0, 0.7 + acak(i, 3) * 0.2]} warna={i % 2 ? ['#e8261c', '#ffffff', '#e8261c', '#ffd21f'] : ['#2fa34a', '#ffd21f', '#1d5fc4', '#ffffff']} />
       ))}
       <Hijau />
+      <Kabel />
       <Lalu t={t} />
     </group>
   );

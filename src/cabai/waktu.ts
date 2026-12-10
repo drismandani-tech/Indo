@@ -34,13 +34,13 @@ export const levelPada = (t: number): Level | null => {
 // Teks besar 1-3 kata (y 70-76%)
 export const TEKS_BESAR: {mulai: number; akhir: number; teks: string; warna: 'kuning' | 'putih' | 'merah'}[] = [
   {mulai: 0.5, akhir: 3, teks: 'SIAP?', warna: 'kuning'},
-  {mulai: 3.8, akhir: 7, teks: 'Manis!', warna: 'putih'},
-  {mulai: 7.8, akhir: 11, teks: 'Hangat~', warna: 'kuning'},
-  {mulai: 12.0, akhir: 16, teks: 'Pedas?', warna: 'kuning'},
-  {mulai: 17.0, akhir: 21, teks: 'Banjir!', warna: 'putih'},
-  {mulai: 22.0, akhir: 27, teks: 'KEBAKARAN!', warna: 'kuning'},
+  {mulai: 5.0, akhir: 7, teks: 'Manis!', warna: 'putih'},
+  {mulai: 9.0, akhir: 11, teks: 'Hangat~', warna: 'kuning'},
+  {mulai: 12.7, akhir: 16, teks: 'Pedas?', warna: 'kuning'},
+  {mulai: 18.2, akhir: 21, teks: 'Banjir!', warna: 'putih'},
+  {mulai: 23.1, akhir: 27, teks: 'KEBAKARAN!', warna: 'kuning'},
   {mulai: 29.6, akhir: 34, teks: 'Otak ditipu!', warna: 'putih'},
-  {mulai: 35.6, akhir: 40, teks: 'AMPUN!', warna: 'kuning'},
+  {mulai: 36.3, akhir: 40, teks: 'AMPUN!', warna: 'kuning'},
   {mulai: 41.2, akhir: 46, teks: 'REKOR!', warna: 'kuning'},
   {mulai: 47.4, akhir: 50, teks: 'Kamu kuat\nlevel berapa?', warna: 'putih'},
 ];

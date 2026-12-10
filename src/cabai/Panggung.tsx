@@ -43,9 +43,9 @@ const PIRING: [number, number] = [0.12, MEJA_Y + 0.06];
 
 const L2 = (a: [number, number], b: [number, number], p: number): [number, number] => [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
 
-// fase makan: [0, 0.45) cabai muncul di piring, [0.45, 0.8) tangan ke mulut, [0.8, 1.35) mengunyah, [1.35, 1.75) tangan turun
-const MAKAN = {ambil: 0.45, mulut: 0.8, kunyah: 1.35, turun: 1.75};
-
+// fase makan (detik sejak level mulai): cabai muncul di piring -> diambil -> DITUNJUKKAN ke kamera -> ke mulut -> dikunyah -> tangan turun
+const MAKAN = {ambil: 0.35, tunjuk: 0.7, mulut: 1.35, kunyah: 1.6, turun: 2.0, selesai: 2.35};
+const TUNJUK: [number, number] = [0.4, 1.2];
 type Status = {
   budi: PoseBudi;
   ibu: PoseBudi;
@@ -63,27 +63,33 @@ const status = (t: number): Status => {
   const a = lv ? t - lv.mulai : 0;
   const warna = lv?.warna ?? '#e8261c';
 
-  // tangan kanan: siklus makan
+  // tangan kanan: siklus makan (Level 7 dua kali lebih cepat, supaya gong tepat di detik 41)
+  const cepat = no === 7 ? 2 : 1;
+  // Level 3: cabai rawit ditunjukkan lebih lama dengan gaya "sok kuat" sebelum dimakan
+  const tahan = no === 3 ? 1.3 : 0;
+  const ar = a * cepat;
+  const am = ar < MAKAN.mulut ? ar : ar < MAKAN.mulut + tahan ? MAKAN.mulut - 0.001 : ar - tahan;
   let ka: [number, number] = TANGAN_MEJA_KA;
   let pegang: PoseBudi['pegang'] = null;
-  let cabaiDiPiring = t >= 2.7 && no >= 1;
-  if (lv && a < MAKAN.turun + 0.2 && no > 0) {
-    if (a < MAKAN.ambil) ka = L2(TANGAN_MEJA_KA, PIRING, halus(a / MAKAN.ambil));
-    else if (a < MAKAN.mulut) {
-      ka = L2(PIRING, MULUT, halus((a - MAKAN.ambil) / (MAKAN.mulut - MAKAN.ambil)));
-      pegang = {jenis: 'cabai', warna};
-      cabaiDiPiring = false;
-    } else if (a < MAKAN.kunyah) {
+  let cabaiDiPiring = (t >= 2.7 && !lv) || (lv !== null && am < MAKAN.tunjuk - 0.15);
+  const cabaiTangan = {jenis: 'cabai' as const, warna, level: no};
+  if (lv && am < MAKAN.selesai) {
+    if (am < MAKAN.ambil) ka = L2(TANGAN_MEJA_KA, PIRING, halus(am / MAKAN.ambil));
+    else if (am < MAKAN.tunjuk) {
+      const p = halus((am - MAKAN.ambil) / (MAKAN.tunjuk - MAKAN.ambil));
+      ka = L2(PIRING, TUNJUK, p);
+      if (p > 0.15) pegang = cabaiTangan;
+    } else if (am < MAKAN.mulut) {
+      ka = [TUNJUK[0] + Math.sin(t * 7) * 0.012, TUNJUK[1] + Math.sin(t * 5) * 0.01];
+      pegang = cabaiTangan;
+    } else if (am < MAKAN.kunyah) {
+      ka = L2(TUNJUK, MULUT, halus((am - MAKAN.mulut) / (MAKAN.kunyah - MAKAN.mulut)));
+      pegang = cabaiTangan;
+    } else if (am < MAKAN.turun) {
       ka = [MULUT[0] + Math.sin(a * 30) * 0.01, MULUT[1]];
-      pegang = a < MAKAN.mulut + 0.25 ? {jenis: 'cabai', warna} : null;
-      cabaiDiPiring = false;
-    } else {
-      ka = L2(MULUT, TANGAN_MEJA_KA, halus((a - MAKAN.kunyah) / (MAKAN.turun - MAKAN.kunyah)));
-      cabaiDiPiring = false;
-    }
-  } else if (lv) cabaiDiPiring = false;
-  // LV5 & seterusnya: cabai sudah dimakan setelah fase ambil
-  if (lv && a < MAKAN.ambil) cabaiDiPiring = true;
+      pegang = am < MAKAN.kunyah + 0.12 ? cabaiTangan : null;
+    } else ka = L2(MULUT, TANGAN_MEJA_KA, halus((am - MAKAN.turun) / (MAKAN.selesai - MAKAN.turun)));
+  }
 
   let ki: [number, number] = TANGAN_MEJA_KI;
   let ekspresi: PoseBudi['ekspresi'] = 'santai';
@@ -97,31 +103,32 @@ const status = (t: number): Status => {
   let pegangKiri: PoseBudi['pegang'] = null;
   let susu = false;
 
-  const kunyah = lv && a >= MAKAN.mulut && a < MAKAN.kunyah;
+  const kunyah = lv && am >= MAKAN.kunyah && am < MAKAN.turun;
   if (t < 3) {
     ekspresi = t > 1.6 ? 'senang' : 'santai';
     ki = [-0.24, MEJA_Y + 0.05 + Math.max(0, Math.sin(t * 7)) * 0.03 * fase(t, 1.5, 2)];
   } else if (no === 1) {
     ekspresi = 'senang';
-    if (a > MAKAN.kunyah) ki = [-0.38, 1.25 + Math.sin(t * 6) * 0.03]; // jempol / melambai santai
+    if (a > MAKAN.turun) ki = [-0.38, 1.25 + Math.sin(t * 6) * 0.03]; // melambai santai
   } else if (no === 2) {
     ekspresi = 'senang';
-    merah = 0.15 * fase(a, 1.2, 2.5);
+    merah = 0.15 * fase(a, 2.0, 3.0);
   } else if (no === 3) {
-    ekspresi = a > 1.3 ? 'gugup' : 'senang';
-    merah = 0.35 * fase(a, 1.3, 2.4);
-    keringat2D = a > 1.4 ? 0.25 : 0;
-    keringat = a > 1.6 ? 0.2 : 0;
+    // "sok kuat": senyum tipis + satu tetes keringat
+    ekspresi = a > 0.8 ? 'sokKuat' : 'senang';
+    merah = 0.3 * fase(a, 3.2, 3.9);
+    keringat2D = a > 0.9 ? 0.25 : 0;
+    keringat = 0;
   } else if (no === 4) {
     ekspresi = 'keringat';
-    merah = lerp(0.4, 0.8, fase(a, 1.0, 2.2));
+    merah = lerp(0.4, 0.8, fase(a, 1.9, 2.8));
     keringat2D = 1;
-    keringat = a > 1.2 ? 1 : 0.3;
-    uap = fase(a, 1.3, 2.2) * 0.8;
+    keringat = a > 2.0 ? 1 : 0.3;
+    uap = fase(a, 2.0, 2.8) * 0.8;
     // tangan kiri mengipas mulut
-    if (a > 1.6) ki = [-0.12 + Math.sin(t * 22) * 0.06, 1.0 + Math.cos(t * 22) * 0.02];
+    if (a > 2.3) ki = [-0.12 + Math.sin(t * 22) * 0.06, 1.0 + Math.cos(t * 22) * 0.02];
   } else if (no === 5 && t < 27) {
-    const mulaiApi = lv!.mulai + 1.3;
+    const mulaiApi = lv!.mulai + 2.1;
     ekspresi = t < mulaiApi ? 'keringat' : 'api';
     merah = 1;
     keringat2D = 1;
@@ -140,12 +147,12 @@ const status = (t: number): Status => {
     uap = 0.6;
     ki = [-0.14 + Math.sin(t * 14) * 0.05, 0.98];
   } else if (no === 6) {
-    ekspresi = a < MAKAN.kunyah ? 'keringat' : 'api';
+    ekspresi = a < MAKAN.turun ? 'keringat' : 'api';
     merah = 1;
     keringat2D = 1;
-    keringat = a > 1.2 ? 0.8 : 0;
+    keringat = a > 2.0 ? 0.8 : 0;
     uap = 1;
-    api = a > 1.4 ? 0.35 * (0.5 + 0.5 * Math.sin(t * 9)) : 0;
+    api = a > 2.1 ? 0.35 * (0.5 + 0.5 * Math.sin(t * 9)) : 0;
     // memukul meja berulang (kedua tangan)
     if (t >= PUKUL[0] - 0.3) {
       let angkat = 1;
@@ -160,7 +167,7 @@ const status = (t: number): Status => {
     }
   } else if (no === 7) {
     if (t < 41) {
-      ekspresi = a > MAKAN.kunyah - 0.2 ? 'kaget' : 'keringat';
+      ekspresi = am > MAKAN.turun ? 'kaget' : 'keringat';
       merah = 1;
       keringat2D = 1;
       uap = 0.6;
@@ -257,11 +264,21 @@ const IsiMeja: React.FC<{t: number; s: Status}> = ({t, s}) => {
       <group position={[piring[0], piring[1] + lompat(t, 0), piring[2]]}>
         {t >= 2.6 && <Model src="food/plate" scale={0.3 * keluarBack(fase(t, 2.6, 2.85))} />}
         {s.cabaiDiPiring && (
-          <group position={[0, 0.03, 0]} scale={2.0 * muncul} rotation={[0, 0.5, 0]}>
+          <group position={[0, 0.03, 0]} scale={3.0 * muncul} rotation={[0, 0.5, 0]}>
             <Cabai3D level={cabai.no} warna={cabai.warna} />
           </group>
         )}
       </group>
+      {/* bayangan kontak benda di meja */}
+      {[
+        [piring[0], piring[2], 0.36, 0.3],
+        [0.42, MEJA.z - 0.12, 0.26, 0.22],
+        [-0.62, MEJA.z + 0.05, 0.12, 0.1],
+        [0.62, MEJA.z - 0.28, 0.1, 0.09],
+        [-0.3, MEJA.z - 0.3, 0.22, 0.2],
+      ].map(([x, z, w, d], i) => (
+        <BayanganKaki key={i} posisi={[x, MEJA_Y + 0.002, z]} lebar={w} dalam={d} />
+      ))}
       {/* cobek berisi sambal */}
       <group position={[0.42, MEJA_Y + 0.005 + lompat(t, 1), MEJA.z - 0.12]}>
         <Model src="food/mortar" scale={0.5} tint="#6e655d" />
@@ -294,13 +311,12 @@ const IsiMeja: React.FC<{t: number; s: Status}> = ({t, s}) => {
 
 const Pejalan: React.FC<{t: number; kamera: V3}> = ({t, kamera}) => {
   const daftar: {gaya: Gaya; z: number; v: number; off: number}[] = [
-    {gaya: {kaos: '#ffd23f', celana: '#2d3b55', hijab: '#f7a1c4', rok: '#ffd23f'}, z: -6.2, v: -0.9, off: 9},
+    {gaya: {kaos: '#ff6b5a', celana: '#333'}, z: 0.6, v: 0.7, off: 13.5},
+    {gaya: {kaos: '#ffd23f', celana: '#2d3b55', hijab: '#f7a1c4', rok: '#ffd23f'}, z: 0.7, v: -0.6, off: 17.2},
+    {gaya: {kaos: '#4fc3f7', celana: '#444', topi: '#e8261c'}, z: 11.6, v: 1.0, off: 8},
     {gaya: {kaos: '#ff6b5a', celana: '#333'}, z: 15.2, v: 1.1, off: 0},
-    {gaya: {kaos: '#4fc3f7', celana: '#444'}, z: -6.2, v: 0.8, off: 4},
-    {gaya: {kaos: '#7bd389', celana: '#3a2a3a', hijab: '#1d5fc4', rok: '#7bd389'}, z: -6.2, v: -1.0, off: 15},
     {gaya: {kaos: '#c38dff', celana: '#222', topi: '#222'}, z: 13.5, v: 1.0, off: 2},
     {gaya: {kaos: '#ff9f1c', celana: '#333'}, z: 14.2, v: -1.2, off: 11},
-    {gaya: {kaos: '#ffffff', celana: '#1d3b75'}, z: -6.2, v: 1.2, off: 22},
   ];
   return (
     <group>
@@ -327,7 +343,7 @@ const Pasca: React.FC<{t: number}> = ({t}) => {
   const {gl, scene, camera, size} = useThree();
   const post = useMemo(() => {
     const p: any = makePost(gl, scene, camera, size.width, size.height, {ssaa: 1, ao: true, aoRadius: 0.5, aoThickness: 1, aoScale: 1.4, aoAmt: 0.75});
-    p.bloom.strength = 0.35;
+    p.bloom.strength = 0.18;
     p.bloom.radius = 0.5;
     p.bloom.threshold = 1.0;
     return p;
@@ -356,10 +372,11 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
   // titik mulut Budi di dunia (bidang menghadap kamera)
   const lokal = (x: number, y: number, z = 0.03): V3 => [BUDI[0] + Math.cos(sudutBudi) * x + Math.sin(sudutBudi) * z, y, BUDI[2] - Math.sin(sudutBudi) * x + Math.cos(sudutBudi) * z];
   const mulut = lokal(0.04, 1.03, 0.06);
+  const pipiKiri = lokal(-0.13, 1.03, 0.08);
   // arah api: ke kanan layar & sedikit ke depan
   const kanan: V3 = [Math.cos(sudutBudi), 0, -Math.sin(sudutBudi)];
   const depan: V3 = [Math.sin(sudutBudi), 0, Math.cos(sudutBudi)];
-  const arah: V3 = [kanan[0] * 0.6 + depan[0] * 0.7, 0.22, kanan[2] * 0.6 + depan[2] * 0.7];
+  const arah: V3 = [-kanan[0] * 0.65 + depan[0] * 0.7, 0.18, -kanan[2] * 0.65 + depan[2] * 0.7];
   const n = Math.hypot(...arah);
   const arahN: V3 = [arah[0] / n, arah[1] / n, arah[2] / n];
   const lv = levelPada(t);
@@ -375,13 +392,13 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
   return (
     <>
       <Kamera t={t} />
-      <Environment files={staticFile('aset/polyhaven/langit_siang_1k.hdr')} background environmentIntensity={0.85} backgroundIntensity={1.0} />
+      <Environment files={staticFile('aset/polyhaven/langit_siang_1k.hdr')} background environmentIntensity={0.7} backgroundIntensity={1.0} />
       <fog attach="fog" args={['#cfe3f5', 30, 95]} />
-      <hemisphereLight args={['#fff3e0', '#7a6a58', 0.25]} />
+      <hemisphereLight args={['#fff3e0', '#7a6a58', 0.15]} />
       <directionalLight
-        position={[-7, 11, 8]}
-        intensity={3.4}
-        color="#ffe2b8"
+        position={[-8, 10, 9]}
+        intensity={5.2}
+        color="#ffd9a8"
         castShadow
         shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-12}
@@ -392,7 +409,7 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
         shadow-camera-far={40}
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
-        shadow-radius={5}
+        shadow-radius={1.5}
       />
       {/* cahaya pantul hangat di bawah tenda */}
       <pointLight position={[0, 2.1, -1.0]} color="#ffb59a" intensity={2.2} distance={5} decay={2} />
@@ -416,12 +433,12 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
           urutan={3}
         />
       )}
-      <Pejalan t={t} kamera={kamera} />
+      {kamera[1] > 2.2 && <Pejalan t={t} kamera={kamera} />}
 
       {/* efek */}
-      <Api t={t} mulai={22.3} akhir={26.6} mulut={mulut} arah={arahN} kamera={kamera} kuat={0.8} n={90} />
-      {lv?.no === 6 && <Api t={t} mulai={35.45} akhir={39.6} mulut={mulut} arah={[arahN[0], 0.35, arahN[2]]} kamera={kamera} kuat={0.45} n={50} />}
-      <ApiKartun t={t} kuat={lv?.no === 5 && t < 27 ? s.api : lv?.no === 6 ? s.api * 1.4 : 0} mulut={mulut} kamera={kamera} panjang={lv?.no === 6 ? 0.9 : 1.6} naik={lv?.no === 6 ? 0.6 : 0.18} />
+      <Api t={t} mulai={23.1} akhir={26.6} mulut={mulut} arah={arahN} kamera={kamera} kuat={0.8} n={90} />
+      {lv?.no === 6 && <Api t={t} mulai={36.1} akhir={39.6} mulut={mulut} arah={[arahN[0], 0.35, arahN[2]]} kamera={kamera} kuat={0.45} n={50} />}
+      <ApiKartun t={t} kuat={lv?.no === 5 && t < 27 ? s.api : lv?.no === 6 ? s.api * 1.4 : 0} mulut={pipiKiri} kamera={kamera} panjang={lv?.no === 6 ? 0.9 : 1.5} naik={lv?.no === 6 ? 0.6 : 0.12} />
       <CahayaApi t={t} kuat={s.api} pos={[mulut[0] + arahN[0] * 0.6, mulut[1], mulut[2] + arahN[2] * 0.6]} />
       <Keringat t={t} mulai={12.7} akhir={41} kepala={KEPALA_BUDI} kamera={kamera} deras={s.keringat} />
       <Uap t={t} kuat={s.uap} pos={[KEPALA_BUDI[0], 1.38, KEPALA_BUDI[2]]} kamera={kamera} />

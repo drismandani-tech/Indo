@@ -21,6 +21,77 @@ export const teksturBulat = () => {
   return _bulat;
 };
 
+// Tekstur 2D bergaris hitam (sama gaya dengan tokoh)
+const kanvas2D = (w: number, h: number, f: (g: CanvasRenderingContext2D) => void) => {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  f(c.getContext('2d')!);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+let _tetes: THREE.Texture | null = null;
+export const teksturTetes = () =>
+  (_tetes ??= kanvas2D(128, 128, (g) => {
+    g.beginPath();
+    g.moveTo(64, 10);
+    g.quadraticCurveTo(100, 70, 92, 88);
+    g.arc(64, 86, 28, 0, Math.PI);
+    g.quadraticCurveTo(28, 70, 64, 10);
+    g.closePath();
+    g.fillStyle = '#7fd0ff';
+    g.fill();
+    g.lineWidth = 9;
+    g.strokeStyle = '#111';
+    g.lineJoin = 'round';
+    g.stroke();
+    g.beginPath();
+    g.ellipse(52, 80, 7, 12, 0.3, 0, Math.PI * 2);
+    g.fillStyle = '#ffffff';
+    g.fill();
+  }));
+let _gumpal: THREE.Texture | null = null;
+export const teksturGumpal = () =>
+  (_gumpal ??= kanvas2D(256, 256, (g) => {
+    const bulat: [number, number, number][] = [
+      [128, 150, 62],
+      [80, 140, 48],
+      [176, 140, 50],
+      [104, 100, 50],
+      [156, 96, 46],
+    ];
+    g.lineWidth = 14;
+    g.strokeStyle = '#111';
+    for (const [x, y, r] of bulat) {
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.stroke();
+    }
+    g.fillStyle = '#ffffff';
+    for (const [x, y, r] of bulat) {
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = '#dfe6ee';
+    g.beginPath();
+    g.arc(140, 165, 34, 0, Math.PI * 2);
+    g.fill();
+  }));
+
+const Stiker: React.FC<{p: V3; s: number; tex: THREE.Texture; kamera: V3; rot?: number; sy?: number}> = ({p, s, tex, kamera, rot = 0, sy = 1}) => {
+  const r = hadap(kamera, p);
+  return (
+    <group position={p} rotation={[0, r[1], 0]}>
+      <mesh rotation={[r[0], 0, rot]} scale={[s, s * sy, s]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={tex} transparent alphaTest={0.5} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
 // Bidang yang selalu menghadap kamera (dihitung manual supaya deterministik)
 const hadap = (kamera: V3, p: V3): [number, number, number] => {
   const dx = kamera[0] - p[0];
@@ -52,6 +123,7 @@ const Sprite: React.FC<{p: V3; s: number; warna: THREE.Color | string; opacity: 
 const lerpV = (a: V3, b: V3, p: number): V3 => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p];
 
 // ---------- api menyembur dari mulut ----------
+// api partikel dikurangi (gaya utama api = kartun 2D)
 const API_INTI = new THREE.Color(2.6, 2.2, 1.3);
 const API_TENGAH = new THREE.Color(2.2, 0.9, 0.12);
 const API_LUAR = new THREE.Color(1.2, 0.22, 0.04);
@@ -83,7 +155,7 @@ export const Api: React.FC<{t: number; mulai: number; akhir: number; mulut: V3; 
     const p: V3 = [mulut[0] + arah[0] * jarak + jx, mulut[1] + arah[1] * jarak + jy, mulut[2] + arah[2] * jarak + jz];
     const warna = u < 0.2 ? API_INTI.clone().lerp(API_TENGAH, u / 0.2) : u < 0.6 ? API_TENGAH.clone().lerp(API_LUAR, (u - 0.2) / 0.4) : API_LUAR.clone().lerp(ASAP, (u - 0.6) / 0.4);
     const s = (0.05 + u * 0.32) * (0.7 + acak(i, 5) * 0.6) * kuat;
-    const op = (u < 0.1 ? u / 0.1 : 1 - Math.pow((u - 0.1) / 0.9, 1.5)) * 0.75;
+    const op = (u < 0.1 ? u / 0.1 : 1 - Math.pow((u - 0.1) / 0.9, 1.5)) * 0.35;
     isi.push(<Sprite key={i} p={p} s={s} warna={warna} opacity={op} kamera={kamera} aditif={u < 0.7} rot={acak(i, 6) * 6} />);
   }
   return <group>{isi}</group>;
@@ -104,12 +176,7 @@ export const Keringat: React.FC<{t: number; mulai: number; akhir: number; kepala
     const v: V3 = [sisi * (0.6 + a * 0.9), 1.2 + acak(i, 2) * 1.1, (acak(i, 3) - 0.3) * 0.8];
     const p: V3 = [kepala[0] + sisi * 0.15 + v[0] * umur, kepala[1] + 0.1 + v[1] * umur - 4.9 * umur * umur, kepala[2] + v[2] * umur];
     if (p[1] < 0.77) continue;
-    isi.push(
-      <mesh key={i} position={p} scale={[0.022, 0.03, 0.022]}>
-        <sphereGeometry args={[1, 10, 8]} />
-        <meshPhysicalMaterial color="#9fdcff" roughness={0.05} transmission={0} clearcoat={1} emissive="#5ab8ff" emissiveIntensity={0.35} />
-      </mesh>,
-    );
+    isi.push(<Stiker key={i} p={p} s={0.06} tex={teksturTetes()} kamera={kamera} rot={-sisi * 0.4} />);
   }
   void kamera;
   return <group>{isi}</group>;
@@ -124,7 +191,9 @@ export const Uap: React.FC<{t: number; kuat: number; pos: V3; kamera: V3; warna?
     const umur = (((t + acak(i, 1) * hidup) % hidup) + hidup) % hidup;
     const u = umur / hidup;
     const p: V3 = [pos[0] + (acak(i, 2) - 0.5) * 0.3 + Math.sin(t * 2 + i) * 0.05 * u, pos[1] + u * 0.9, pos[2] + (acak(i, 3) - 0.5) * 0.2];
-    isi.push(<Sprite key={i} p={p} s={0.12 + u * 0.35} warna={warna} opacity={Math.sin(u * Math.PI) * 0.5 * kuat} kamera={kamera} />);
+    const besar = Math.sin(Math.min(1, u * 1.3) * Math.PI) * (0.12 + u * 0.18) * kuat;
+    if (besar > 0.02) isi.push(<Stiker key={i} p={p} s={besar} tex={teksturGumpal()} kamera={kamera} rot={acak(i, 4) * 6} />);
+    void warna;
   }
   return <group>{isi}</group>;
 };
@@ -166,7 +235,7 @@ export const CahayaApi: React.FC<{t: number; kuat: number; pos: V3}> = ({t, kuat
 export const useNol = () => useMemo(() => 0, []);
 
 // ---------- api kartun 2D (bergaris hitam, cocok dengan tokoh stickman) ----------
-export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3; panjang?: number; naik?: number}> = ({t, kuat, mulut, kamera, panjang = 1.5, naik = 0.25}) => {
+export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3; panjang?: number; naik?: number; kiri?: boolean}> = ({t, kuat, mulut, kamera, panjang = 1.5, naik = 0.25, kiri = true}) => {
   const {canvas, tex} = React.useMemo(() => {
     const c = document.createElement('canvas');
     c.width = 1024;
@@ -225,11 +294,13 @@ export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3
   const W = panjang;
   return (
     <group position={mulut} rotation={[0, sudut, 0]}>
+      <group scale={[kiri ? -1 : 1, 1, 1]}>
       <group rotation={[0, 0, naik]}>
         <mesh position={[W / 2 - 0.02, 0, 0.04]} renderOrder={5}>
           <planeGeometry args={[W, W / 2]} />
           <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} color={new THREE.Color(1.15, 1.15, 1.15)} />
         </mesh>
+      </group>
       </group>
     </group>
   );

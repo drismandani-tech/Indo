@@ -16,9 +16,9 @@ const ada = (nama: string) => getStaticFiles().some((f) => f.name === nama);
 export const EFEK: [string, number, number][] = [
   ['pop', 0.5, 0.7],
   ...LEVEL.map((l): [string, number, number] => ['ting', l.mulai, 0.6]),
-  ...[3.8, 7.8, 12.0, 17.0, 22.0, 29.6, 35.6, 41.2, 47.4].map((d): [string, number, number] => ['pop', d, 0.55]),
-  ['desis', 22.3, 0.85],
-  ['desis', 35.45, 0.4],
+  ...[5.0, 9.0, 12.7, 18.2, 23.1, 29.6, 36.3, 41.2, 47.4].map((d): [string, number, number] => ['pop', d, 0.55]),
+  ['desis', 23.1, 0.85],
+  ['desis', 36.1, 0.4],
   ...PUKUL.map((d): [string, number, number] => ['buk', d, 0.8]),
   ['gong', 41.0, 0.9],
   ['whoosh', 41.2, 0.5],

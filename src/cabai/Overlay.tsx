@@ -8,6 +8,10 @@ import {LEVEL, NASKAH, TEKS_BESAR, clamp, fase, keluarBack, levelPada} from './w
 const FONT = "'Montserrat', sans-serif";
 const W = 1080;
 const H = 1920;
+// Area aman YouTube Shorts: x 8%-82%, y <= 76%
+const KIRI = Math.round(W * 0.08);
+const KANAN = Math.round(W * 0.82);
+const LEBAR_AMAN = KANAN - KIRI;
 
 // ---------- HUD: y 4%-16% ----------
 const HUD: React.FC<{t: number}> = ({t}) => {
@@ -16,11 +20,11 @@ const HUD: React.FC<{t: number}> = ({t}) => {
     // hook: tampilkan judul seri
     const p = keluarBack(fase(t, 0.15, 0.5));
     return (
-      <div style={{position: 'absolute', top: H * 0.05, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${p})`}}>
-        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 92, color: '#FFD21F', WebkitTextStroke: '14px #111', paintOrder: 'stroke fill', letterSpacing: 1, lineHeight: 1}}>LEVEL KEPEDASAN</div>
+      <div style={{position: 'absolute', top: H * 0.05, left: KIRI, width: LEBAR_AMAN, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${p})`}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#FFD21F', WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', letterSpacing: 1, lineHeight: 1}}>LEVEL KEPEDASAN</div>
         <div style={{display: 'flex', gap: 10, marginTop: 18}}>
           {Array.from({length: 8}).map((_, i) => (
-            <Img key={i} src={staticFile('ikon/1f336-fe0f.webp')} style={{width: 62, height: 62, filter: 'grayscale(1) brightness(0.55)', opacity: 0.75}} />
+            <Img key={i} src={staticFile('ikon/1f336-fe0f.webp')} style={{width: 54, height: 54, filter: 'grayscale(1) brightness(0.55)', opacity: 0.75}} />
           ))}
         </div>
       </div>
@@ -30,27 +34,27 @@ const HUD: React.FC<{t: number}> = ({t}) => {
   const pop = keluarBack(fase(d, 0, 0.32));
   const denyut = 1 + Math.max(0, 1 - d / 0.5) * 0.12;
   return (
-    <div style={{position: 'absolute', top: H * 0.04, height: H * 0.12, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 20, transform: `scale(${(0.6 + 0.4 * pop) * denyut})`}}>
+    <div style={{position: 'absolute', top: H * 0.04, height: H * 0.12, left: KIRI, width: LEBAR_AMAN, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${(0.6 + 0.4 * pop) * denyut})`}}>
         <div
           style={{
             background: lv.no >= 5 ? '#E8261C' : '#FFD21F',
             color: lv.no >= 5 ? '#fff' : '#111',
-            border: '7px solid #111',
+            border: '6px solid #111',
             borderRadius: 60,
-            padding: '6px 26px',
+            padding: '2px 22px',
             fontFamily: FONT,
             fontWeight: 900,
-            fontSize: 50,
-            boxShadow: '0 7px 0 #111',
+            fontSize: 40,
+            boxShadow: '0 6px 0 #111',
             whiteSpace: 'nowrap',
           }}
         >
           LEVEL {lv.no}
         </div>
-        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: lv.nama.length > 12 ? 58 : 66, color: '#fff', WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', whiteSpace: 'nowrap', lineHeight: 1}}>{lv.nama}</div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 38, color: '#FFD21F', WebkitTextStroke: '9px #111', paintOrder: 'stroke fill', lineHeight: 1, whiteSpace: 'nowrap', opacity: clamp(d / 0.25)}}>{lv.shu}</div>
       </div>
-      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 46, color: '#FFD21F', WebkitTextStroke: '10px #111', paintOrder: 'stroke fill', lineHeight: 1, opacity: clamp(d / 0.25)}}>{lv.shu}</div>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: lv.nama.length > 12 ? 60 : 66, color: '#fff', WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', whiteSpace: 'nowrap', lineHeight: 1, transform: `scale(${0.7 + 0.3 * pop})`}}>{lv.nama}</div>
       <div style={{display: 'flex', gap: 8}}>
         {Array.from({length: 8}).map((_, i) => {
           const nyala = i < lv.no;
@@ -61,8 +65,8 @@ const HUD: React.FC<{t: number}> = ({t}) => {
               key={i}
               src={staticFile('ikon/1f336-fe0f.webp')}
               style={{
-                width: 56,
-                height: 56,
+                width: 50,
+                height: 50,
                 transform: `scale(${s}) rotate(${nyala ? Math.sin(t * 6 + i) * 6 : 0}deg)`,
                 filter: nyala ? `drop-shadow(0 0 ${baru ? 14 : 6}px rgba(255,180,40,0.95))` : 'grayscale(1) brightness(0.5)',
                 opacity: nyala ? 1 : 0.7,
@@ -83,7 +87,7 @@ const TeksBesar: React.FC<{t: number}> = ({t}) => {
   const keluar = clamp((k.akhir - t) / 0.15);
   const baris = k.teks.toUpperCase().split('\n');
   const terpanjang = Math.max(...baris.map((b) => b.length));
-  const fs = baris.length > 1 ? 60 : Math.min(138, Math.floor(960 / (0.8 * terpanjang)));
+  const fs = baris.length > 1 ? 58 : Math.min(130, Math.floor((LEBAR_AMAN - 40) / (0.82 * terpanjang)));
   const warna = k.warna === 'kuning' ? '#FFD21F' : k.warna === 'merah' ? '#FF3B30' : '#FFFFFF';
   const goyang = Math.sin((t - k.mulai) * 5) * 1.5;
   return (
@@ -92,12 +96,12 @@ const TeksBesar: React.FC<{t: number}> = ({t}) => {
         position: 'absolute',
         top: H * 0.7,
         height: H * 0.06,
-        left: 40,
-        right: 40,
+        left: KIRI,
+        width: LEBAR_AMAN,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        transform: `scale(${p * keluar}) rotate(${-2 + goyang}deg)`,
+        transform: `scale(${p * keluar}) rotate(${-1.5 + goyang * 0.6}deg)`,
       }}
     >
       <div style={{fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 0.98, color: warna, WebkitTextStroke: `${Math.round(fs * 0.16)}px #111`, paintOrder: 'stroke fill', textAlign: 'center', textShadow: '0 8px 0 rgba(0,0,0,0.45)', whiteSpace: 'nowrap'}}>
@@ -148,8 +152,8 @@ const Lup: React.FC<{t: number}> = ({t}) => {
   if (t < 27.2 || t >= 34) return null;
   const p = keluarBack(fase(t, 27.2, 27.65));
   const tutup = clamp((34 - t) / 0.25);
-  const D = 470;
-  const kiri = W - D - 50;
+  const D = 430;
+  const kiri = KANAN - D;
   const atas = H * 0.175;
   const d = t - 27.2;
   // fase cerita di dalam lup
@@ -168,7 +172,7 @@ const Lup: React.FC<{t: number}> = ({t}) => {
       {/* gagang lup mengarah ke mulut Budi */}
       <div style={{position: 'absolute', left: -150, top: D - 70, width: 190, height: 40, background: 'linear-gradient(#6b4a2a,#3e2a17)', border: '7px solid #111', borderRadius: 20, transform: 'rotate(-38deg)', transformOrigin: 'right center'}} />
       <div style={{position: 'absolute', inset: 0, borderRadius: '50%', border: '16px solid #111', boxShadow: 'inset 0 0 0 10px #c9ced6, 0 14px 0 rgba(0,0,0,0.35)', overflow: 'hidden', background: '#ffe9e4'}}>
-        <svg width={D} height={D} viewBox="0 0 470 470">
+        <svg width={D} height={D} viewBox="0 0 470 470" style={{position: 'absolute', inset: 0}}>
           {/* jaringan lidah */}
           <rect x="0" y="250" width="470" height="220" fill="#ff8f9c" />
           <path d="M0 260 Q 60 230 120 262 T 240 262 T 360 262 T 470 258 L470 470 L0 470 Z" fill="#ff7486" stroke="#111" strokeWidth="6" />
@@ -207,12 +211,12 @@ const Lup: React.FC<{t: number}> = ({t}) => {
             })}
         </svg>
         {/* label */}
-        <div style={{position: 'absolute', top: 158, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 36, color: '#111'}}>{nempel ? 'Saraf: "ADA API!"' : 'Kapsaisin datang...'}</div>
-        <div style={{position: 'absolute', top: 202, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 25, color: '#7a1a1a'}}>saraf pendeteksi panas di lidah</div>
+        <div style={{position: 'absolute', top: 138, left: 60, right: 60, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 28, color: '#111'}}>{nempel ? 'Saraf: "ADA API!"' : 'Kapsaisin datang...'}</div>
+        <div style={{position: 'absolute', top: 174, left: 70, right: 70, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 20, color: '#7a1a1a'}}>saraf panas di lidah</div>
         {/* otak mengira terbakar */}
-        <div style={{position: 'absolute', left: D / 2 - 55, top: 40, width: 110, height: 110, transform: `scale(${otakApi ? 1 + Math.sin(t * 10) * 0.05 : 0.9})`}}>
-          <Img src={staticFile('ikon/1f9e0.webp')} style={{width: 110, height: 110, opacity: sinyal > 0 ? 1 : 0.35}} />
-          {otakApi && <Img src={staticFile('ikon/1f525.webp')} style={{position: 'absolute', right: -60, top: -10, width: 72, height: 72}} />}
+        <div style={{position: 'absolute', left: D / 2 - 45, top: 42, width: 90, height: 90, transform: `scale(${otakApi ? 1 + Math.sin(t * 10) * 0.05 : 0.9})`}}>
+          <Img src={staticFile('ikon/1f9e0.webp')} style={{width: 90, height: 90, opacity: sinyal > 0 ? 1 : 0.35}} />
+          {otakApi && <Img src={staticFile('ikon/1f525.webp')} style={{position: 'absolute', right: -50, top: -6, width: 60, height: 60}} />}
         </div>
       </div>
       {/* kilau kaca */}
@@ -224,10 +228,10 @@ const Lup: React.FC<{t: number}> = ({t}) => {
 // ---------- kilat, warna hangat, merah saat pedas ----------
 const Suasana: React.FC<{t: number}> = ({t}) => {
   const kilat = (a: number, b: number) => (t < a || t > b ? 0 : 1 - (t - a) / (b - a));
-  let putih = Math.max(kilat(41, 41.35) * 0.85, kilat(22.3, 22.5) * 0.5);
+  let putih = Math.max(kilat(41, 41.35) * 0.85, kilat(23.1, 23.3) * 0.4);
   for (const l of LEVEL) putih = Math.max(putih, kilat(l.mulai, l.mulai + 0.15) * 0.35);
   const lv = levelPada(t);
-  const panas = lv ? (lv.no >= 5 && t < 27 ? 0.45 : lv.no === 6 ? 0.35 : lv.no === 4 ? 0.18 : 0) : 0;
+  const panas = lv ? (lv.no >= 5 && t < 27 ? 0.22 : lv.no === 6 ? 0.18 : lv.no === 4 ? 0.1 : 0) : 0;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {/* color grading hangat-cerah */}
@@ -244,6 +248,5 @@ export const Lapisan: React.FC<{t: number}> = ({t}) => (
     <HUD t={t} />
     <Lup t={t} />
     <TeksBesar t={t} />
-    <Narasi t={t} />
   </>
 );

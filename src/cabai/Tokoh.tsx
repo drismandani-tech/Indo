@@ -4,7 +4,7 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {clamp} from './waktu';
 
-export type Ekspresi = 'santai' | 'senang' | 'gugup' | 'keringat' | 'api' | 'roh' | 'lega' | 'kaget' | 'melet' | 'kosong';
+export type Ekspresi = 'sokKuat' | 'santai' | 'senang' | 'gugup' | 'keringat' | 'api' | 'roh' | 'lega' | 'kaget' | 'melet' | 'kosong';
 
 export type PoseBudi = {
   duduk?: boolean;
@@ -15,8 +15,8 @@ export type PoseBudi = {
   lenganKiri?: number;
   sikuKanan?: number;
   sikuKiri?: number;
-  pegang?: {jenis: 'cabai' | 'susu' | 'piring' | 'ulekan'; warna?: string} | null;
-  pegangKiri?: {jenis: 'cabai' | 'susu' | 'piring' | 'ulekan'; warna?: string} | null;
+  pegang?: {jenis: 'cabai' | 'susu' | 'piring' | 'ulekan'; warna?: string; level?: number} | null;
+  pegangKiri?: {jenis: 'cabai' | 'susu' | 'piring' | 'ulekan'; warna?: string; level?: number} | null;
   tanganKanan?: [number, number] | null; // posisi target tangan (meter, relatif kaki tokoh) -> lengan dihitung otomatis
   tanganKiri?: [number, number] | null;
   langkah?: number; // fase jalan (radian) untuk pejalan kaki
@@ -71,7 +71,134 @@ const garis = (g: CanvasRenderingContext2D, titik: [number, number][], tebal = 0
   g.stroke();
 };
 
-// Cabai 2D kecil di tangan
+// Cabai 2D besar di tangan, bentuk sesuai level (supaya jelas cabai apa)
+const gambarCabaiLevel = (g: CanvasRenderingContext2D, x: number, y: number, level: number) => {
+  const k = 0.95;
+  g.save();
+  g.translate(cx(x), cy(y));
+  g.scale(k, k);
+  g.lineWidth = 0.02 * PX;
+  g.strokeStyle = GARIS;
+  g.lineJoin = 'round';
+  const P = PX;
+  const tangkai = (dx: number, dy: number) => {
+    g.beginPath();
+    g.moveTo(dx * P, dy * P);
+    g.quadraticCurveTo((dx + 0.01) * P, (dy - 0.07) * P, (dx + 0.05) * P, (dy - 0.09) * P);
+    g.lineWidth = 0.028 * P;
+    g.strokeStyle = GARIS;
+    g.stroke();
+    g.lineWidth = 0.016 * P;
+    g.strokeStyle = '#3f8f2a';
+    g.stroke();
+    g.beginPath();
+    g.ellipse(dx * P, dy * P, 0.045 * P, 0.022 * P, 0, 0, Math.PI * 2);
+    g.fillStyle = '#3f8f2a';
+    g.fill();
+    g.lineWidth = 0.014 * P;
+    g.strokeStyle = GARIS;
+    g.stroke();
+  };
+  const isi = (warna: string) => {
+    g.fillStyle = warna;
+    g.fill();
+    g.lineWidth = 0.02 * P;
+    g.strokeStyle = GARIS;
+    g.stroke();
+  };
+  const kilap = (x0: number, y0: number, w: number) => {
+    g.beginPath();
+    g.ellipse(x0 * P, y0 * P, w * P, w * 0.35 * P, -0.6, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,0.7)';
+    g.fill();
+  };
+  if (level === 1) {
+    // paprika: bulat besar berlekuk, merah
+    g.beginPath();
+    g.moveTo(-0.09 * P, 0.0);
+    g.bezierCurveTo(-0.13 * P, 0.1 * P, -0.08 * P, 0.2 * P, -0.03 * P, 0.17 * P);
+    g.quadraticCurveTo(0, 0.2 * P, 0.03 * P, 0.17 * P);
+    g.bezierCurveTo(0.08 * P, 0.2 * P, 0.13 * P, 0.1 * P, 0.09 * P, 0);
+    g.quadraticCurveTo(0, -0.04 * P, -0.09 * P, 0);
+    isi('#e8261c');
+    kilap(-0.05, 0.06, 0.03);
+    tangkai(0, -0.01);
+  } else if (level === 2) {
+    // jalapeño: hijau gemuk, ujung tumpul
+    g.beginPath();
+    g.moveTo(-0.045 * P, 0);
+    g.bezierCurveTo(-0.06 * P, 0.12 * P, -0.03 * P, 0.24 * P, 0.01 * P, 0.25 * P);
+    g.bezierCurveTo(0.05 * P, 0.24 * P, 0.06 * P, 0.1 * P, 0.045 * P, 0);
+    g.quadraticCurveTo(0, -0.02 * P, -0.045 * P, 0);
+    isi('#3f9a2a');
+    kilap(-0.02, 0.08, 0.022);
+    tangkai(0, -0.005);
+  } else if (level === 3) {
+    // rawit: kecil, ramping, merah dengan pangkal hijau
+    g.beginPath();
+    g.moveTo(-0.018 * P, 0);
+    g.quadraticCurveTo(-0.025 * P, 0.1 * P, 0.02 * P, 0.16 * P);
+    g.quadraticCurveTo(0.01 * P, 0.08 * P, 0.018 * P, 0);
+    g.closePath();
+    const gr = g.createLinearGradient(0, 0, 0, 0.16 * P);
+    gr.addColorStop(0, '#5fae2e');
+    gr.addColorStop(0.35, '#f03a17');
+    gr.addColorStop(1, '#e01f12');
+    isi(gr as unknown as string);
+    tangkai(0, -0.004);
+  } else if (level === 4) {
+    // habanero: oranye bulat seperti lampion
+    g.beginPath();
+    g.moveTo(-0.06 * P, 0.0);
+    g.bezierCurveTo(-0.1 * P, 0.06 * P, -0.07 * P, 0.14 * P, 0.0, 0.15 * P);
+    g.bezierCurveTo(0.07 * P, 0.14 * P, 0.1 * P, 0.06 * P, 0.06 * P, 0.0);
+    g.quadraticCurveTo(0, -0.03 * P, -0.06 * P, 0);
+    isi('#ff8a00');
+    g.beginPath();
+    g.moveTo(-0.02 * P, 0.01 * P);
+    g.quadraticCurveTo(-0.03 * P, 0.08 * P, -0.005 * P, 0.14 * P);
+    g.lineWidth = 0.01 * P;
+    g.strokeStyle = 'rgba(0,0,0,0.5)';
+    g.stroke();
+    kilap(-0.04, 0.05, 0.025);
+    tangkai(0, -0.01);
+  } else if (level === 5 || level === 6 || level === 7) {
+    // ghost (merah keriput panjang), reaper (merah benjol + ekor), pepper X (kuning-hijau benjol)
+    const warna = level === 7 ? '#d8c21c' : level === 6 ? '#b30d12' : '#c8140f';
+    const panjang = level === 5 ? 0.22 : level === 6 ? 0.15 : 0.17;
+    g.beginPath();
+    g.moveTo(-0.05 * P, 0);
+    const n = 6;
+    for (let i = 1; i <= n; i++) {
+      const u = i / n;
+      const w = 0.05 * (1 - u * 0.75);
+      g.quadraticCurveTo((-w - 0.018) * P, (u - 0.5 / n) * panjang * P, -w * P, u * panjang * P);
+    }
+    if (level === 6) g.quadraticCurveTo(0.02 * P, (panjang + 0.05) * P, 0.05 * P, (panjang + 0.035) * P);
+    else g.quadraticCurveTo(0, (panjang + 0.02) * P, 0.012 * P, panjang * P);
+    for (let i = n; i >= 1; i--) {
+      const u = (i - 1) / n;
+      const w = 0.05 * (1 - u * 0.75);
+      g.quadraticCurveTo((w + 0.018) * P, (u + 0.5 / n) * panjang * P, w * P, u * panjang * P);
+    }
+    g.closePath();
+    isi(warna);
+    // keriput
+    g.lineWidth = 0.008 * P;
+    g.strokeStyle = 'rgba(0,0,0,0.45)';
+    for (let i = 1; i < 5; i++) {
+      g.beginPath();
+      g.moveTo(-0.03 * P, i * panjang * 0.2 * P);
+      g.quadraticCurveTo(0, (i * panjang * 0.2 + 0.012) * P, 0.025 * P, i * panjang * 0.2 * P);
+      g.stroke();
+    }
+    kilap(-0.025, 0.05, 0.018);
+    tangkai(0, -0.006);
+  }
+  g.restore();
+};
+
+// Cabai 2D kecil (logo kaos)
 const gambarCabai = (g: CanvasRenderingContext2D, x: number, y: number, warna: string, sudut: number) => {
   g.save();
   g.translate(cx(x), cy(y));
@@ -161,7 +288,10 @@ const gambarUlekan = (g: CanvasRenderingContext2D, x: number, y: number, sudut: 
 
 const gambarBenda = (g: CanvasRenderingContext2D, b: PoseBudi['pegang'], x: number, y: number, sudut: number) => {
   if (!b) return;
-  if (b.jenis === 'cabai') gambarCabai(g, x, y, b.warna ?? '#e8261c', -0.4 - sudut * 0.3);
+  if (b.jenis === 'cabai') {
+    if (b.level) gambarCabaiLevel(g, x, y - 0.02, b.level);
+    else gambarCabai(g, x, y, b.warna ?? '#e8261c', -0.4 - sudut * 0.3);
+  }
   if (b.jenis === 'susu') gambarGelasSusu(g, x, y - 0.06);
   if (b.jenis === 'piring') gambarPiring(g, x, y + 0.03);
   if (b.jenis === 'ulekan') gambarUlekan(g, x, y, sudut);
@@ -229,16 +359,26 @@ export const gambarTokoh = (g: CanvasRenderingContext2D, gaya: Gaya, p: PoseBudi
   g.stroke();
 
   if (gaya.celemek && !p.pucat) {
+    // celemek pendek: pinggang sampai lutut, dengan tali di pinggang
+    const atas = pinggul + 0.02;
+    const bawah = 0.42;
+    garis(g, [[-0.17, atas + 0.01], [0.17, atas + 0.01]], 0.022, '#c9b48a');
     g.beginPath();
-    g.moveTo(cx(-0.12), cy(bahu - 0.12));
-    g.lineTo(cx(0.12), cy(bahu - 0.12));
-    g.lineTo(cx(0.15), cy(pinggul - 0.3));
-    g.quadraticCurveTo(cx(0), cy(pinggul - 0.34), cx(-0.15), cy(pinggul - 0.3));
+    g.moveTo(cx(-0.13), cy(atas));
+    g.lineTo(cx(0.13), cy(atas));
+    g.lineTo(cx(0.16), cy(bawah));
+    g.quadraticCurveTo(cx(0), cy(bawah - 0.03), cx(-0.16), cy(bawah));
     g.closePath();
     g.fillStyle = gaya.celemek;
     g.fill();
-    g.lineWidth = 0.022 * PX;
+    g.lineWidth = 0.02 * PX;
+    g.strokeStyle = GARIS;
     g.stroke();
+    // saku
+    g.strokeRect(cx(-0.06), cy(atas - 0.12), 0.12 * PX, 0.08 * PX);
+    // simpul tali di samping
+    garis(g, [[0.17, atas + 0.01], [0.22, atas - 0.06]], 0.016);
+    garis(g, [[0.17, atas + 0.01], [0.24, atas - 0.02]], 0.016);
   }
   if (gaya.logoCabai && !p.pucat) gambarCabai(g, -0.07, (bahu + pinggul) / 2 + 0.03, '#e8261c', 0.25);
 
@@ -357,13 +497,20 @@ export const gambarTokoh = (g: CanvasRenderingContext2D, gaya: Gaya, p: PoseBudi
     } else if (gayaMata === 'x') {
       garis(g, [[x - 0.025, y + 0.025], [x + 0.025, y - 0.025]], 0.018);
       garis(g, [[x - 0.025, y - 0.025], [x + 0.025, y + 0.025]], 0.018);
+    } else if (gayaMata === 'sayu') {
+      // mata setengah tertutup, percaya diri
+      g.beginPath();
+      g.ellipse(cx(x), cy(y - 0.006), 0.02 * PX, 0.02 * PX, 0, 0, Math.PI);
+      g.fillStyle = GARIS;
+      g.fill();
+      garis(g, [[x - 0.03, y + 0.002], [x + 0.03, y - 0.002]], 0.016);
     } else if (gayaMata === 'kosong') {
       lingkaran(g, x, y, 0.035, '#ffffff', 0.014);
     }
   };
   const e = p.ekspresi;
   const gm =
-    e === 'santai' || e === 'senang' ? 'titik' : e === 'gugup' || e === 'keringat' || e === 'kaget' ? 'besar' : e === 'api' ? 'kuat' : e === 'roh' ? 'x' : e === 'lega' ? 'pejam' : e === 'melet' ? 'kuat' : 'kosong';
+    e === 'santai' || e === 'senang' ? 'titik' : e === 'sokKuat' ? 'sayu' : e === 'gugup' || e === 'keringat' || e === 'kaget' ? 'besar' : e === 'api' ? 'kuat' : e === 'roh' ? 'x' : e === 'lega' ? 'pejam' : e === 'melet' ? 'kuat' : 'kosong';
   mata(-0.065, gm);
   mata(0.065, gm);
 
@@ -385,6 +532,15 @@ export const gambarTokoh = (g: CanvasRenderingContext2D, gaya: Gaya, p: PoseBudi
     g.arc(cx(fx), cy(my + 0.03), (e === 'senang' ? 0.055 : 0.045) * PX, 0.15 * Math.PI, 0.85 * Math.PI);
     g.lineWidth = 0.02 * PX;
     g.strokeStyle = GARIS;
+    g.stroke();
+  } else if (e === 'sokKuat') {
+    // senyum tipis miring
+    g.beginPath();
+    g.moveTo(cx(fx - 0.045), cy(my + 0.01));
+    g.quadraticCurveTo(cx(fx + 0.01), cy(my - 0.012), cx(fx + 0.055), cy(my + 0.03));
+    g.lineWidth = 0.018 * PX;
+    g.strokeStyle = GARIS;
+    g.lineCap = 'round';
     g.stroke();
   } else if (e === 'lega') {
     g.beginPath();
