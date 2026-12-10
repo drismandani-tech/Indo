@@ -39,3 +39,10 @@ Teks lisensi asli tiap paket disimpan di `public/aset/<paket>/License*.txt`.
 - City Kit Commercial, Car Kit, City Kit Suburban oleh Kenney (kenney.nl), lisensi CC0. File di public/aset/kota, public/aset/mobil, public/aset/perumahan.
 - Emoji 3D: Microsoft Fluent Emoji (MIT) via @lobehub/fluent-emoji-3d.
 - Papan nama toko memakai tulisan biasa, bukan logo asli merek.
+
+## Shorts "Level Kepedasan Cabai" (src/cabai/)
+- Kenney (kenney.nl), lisensi CC0: City Kit Commercial (public/aset/kota), Car Kit (public/aset/mobil), Food Kit (public/aset/food: mortar, mortar-pestle, paprika, plate, glass, bottle-ketchup, bottle-oil, bowl-broth, dll), Furniture Kit (public/aset/furniture: tableCrossCloth, stoolBar, trashcan, cardboardBoxClosed), Nature Kit, City Kit Suburban, Fantasy Town Kit (cart), Survival Kit (bucket).
+- Poly Haven (polyhaven.com), lisensi CC0: tekstur asphalt_02, brick_pavement_02, wood_table_001; HDRI kloofendal_48d_partly_cloudy_puresky (public/aset/polyhaven/).
+- Emoji 3D 🌶️ 🧠 🔥: Microsoft Fluent Emoji (MIT) via @lobehub/fluent-emoji-3d.
+- Post-processing (AO, depth of field, bloom, grading): src/sinema/post.ts, diadaptasi dari Lemo-Opuscar (MIT).
+- Dibuat sendiri: tokoh Budi & Ibu (stickman 2D digambar dengan kode), cabai 3D tiap level, tenda belang, etalase, motor, gas melon, umbul-umbul, api kartun, efek suara & musik (ffmpeg).
