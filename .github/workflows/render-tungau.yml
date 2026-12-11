@@ -42,6 +42,9 @@ jobs:
           for d in 1 8 13; do
             npx remotion still src/index.ts TungauShort out/diam/detik-$d.png --frame=$((d * 60)) --log=error
           done
+      - name: Lembar sampel klip (1 bingkai per detik)
+        if: env.MODE == 'sampel'
+        run: pip install -q pillow && python3 scripts/sampel-stok.py && mkdir -p out/diam && cp out/sampel/*.jpg out/diam/
       - name: Render video penuh
         if: env.MODE == 'video'
         run: |
@@ -61,7 +64,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$MODE" = diam ]; then
+          if [ "$MODE" = sampel ]; then
+            gh release create "tungau-sampel-${{ github.run_number }}" out/diam/*.jpg \
+              --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
+              --title "Sampel klip stok" --notes "1 bingkai per detik."
+          elif [ "$MODE" = diam ]; then
             gh release create "tungau-diam-${{ github.run_number }}" out/diam/*.png \
               --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
               --title "Gambar diam: Kamu Tidak Sendirian" --notes "Detik 1, 8, dan 13 untuk dicek sebelum render penuh."
