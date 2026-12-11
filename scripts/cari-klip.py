@@ -4,19 +4,28 @@
 Key dibaca dari env PIXABAY_API_KEY (GitHub Secrets). Key TIDAK pernah dicetak
 atau ditulis ke file. Hasil: out/klip/lembar-kontak.jpg + out/klip/kandidat.json
 """
-import io, json, os, sys, urllib.parse, urllib.request
+import io, json, os, re, sys, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 if not KEY:
     sys.exit("PIXABAY_API_KEY kosong. Isi di Settings > Secrets > Actions.")
 
+# (kode, nama, kata kunci, tag wajib salah satu)
 ADEGAN = [
-    ("A", "Mata macro", ["eye macro", "eye close up"]),
-    ("B", "Cermin / wajah", ["mirror reflection face"]),
-    ("C", "Pori kulit macro", ["skin pores macro", "face skin close up"]),
-    ("D", "Mikroskop (opsional)", ["microscope"]),
+    ("A", "Mata macro", ["eye macro", "eye close up", "human eye", "woman eye close up", "iris eye"],
+     ["eye", "iris", "pupil", "eyes"]),
+    ("B", "Cermin / wajah", ["mirror reflection face", "woman mirror", "man looking mirror", "bathroom mirror face"],
+     ["mirror", "reflection"]),
+    ("C", "Pori kulit", ["skin pores macro", "face skin close up", "skin texture macro", "facial skin"],
+     ["skin", "pores", "face", "facial", "complexion"]),
+    ("D", "Mikroskop", ["microscope"], ["microscope", "microscopic", "laboratory"]),
 ]
+HEWAN = {"dog", "cat", "frog", "animal", "bird", "snail", "insect", "fish", "horse", "lizard",
+         "reptile", "amphibian", "canine", "puppy", "kitten", "cow", "goat", "chameleon", "owl",
+         "spider", "fly", "bee", "butterfly", "gecko", "toad", "mollusk", "gastropod", "pet",
+         "eagle", "monkey", "cattle", "sheep", "snake", "crocodile", "wildlife", "feline"}
+MANUSIA = {"woman", "man", "girl", "boy", "human", "person", "people", "face", "model", "lady"}
 PER_ADEGAN = int(os.environ.get("PER_ADEGAN", "3"))
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) indo-video-bot"}
 
@@ -37,6 +46,17 @@ def cari(q):
         return []
 
 
+def tagset(h):
+    return {t.strip().lower() for t in re.split(r"[,]", h.get("tags", "")) for t in [t] + t.split()}
+
+
+def cocok(h, wajib, kode):
+    t = tagset(h)
+    if t & HEWAN or not (t & set(wajib)):
+        return False
+    return kode == "D" or bool(t & MANUSIA)
+
+
 def skor(h):
     v = h["videos"].get("large") or h["videos"].get("medium") or {}
     w, hh = v.get("width", 0), v.get("height", 1)
@@ -45,13 +65,13 @@ def skor(h):
 
 
 hasil = {}
-for kode, nama, kata in ADEGAN:
+for kode, nama, kata, wajib in ADEGAN:
     lihat, daftar = set(), []
     for q in kata:
         hits = cari(q)
         print(f"{kode} '{q}': {len(hits)} hasil")
         for h in hits:
-            if h["id"] not in lihat:
+            if h["id"] not in lihat and cocok(h, wajib, kode):
                 lihat.add(h["id"]); daftar.append(h)
     daftar.sort(key=skor)  # stabil: urutan relevansi Pixabay tetap dipakai
     hasil[kode] = (nama, daftar[:PER_ADEGAN])
