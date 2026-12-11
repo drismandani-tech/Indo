@@ -1,1 +1,1 @@
-mode=sampel # 2
+mode=diam # 2

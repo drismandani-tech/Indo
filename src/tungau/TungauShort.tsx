@@ -84,24 +84,24 @@ const IsiPita: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Potong r={POTONG.mataA}>
-        <Klip id={6336} detik={4} zoom={(t) => lerp(1.05, 1.22, t / 150)} />
+        <Klip id={6336} detik={48} asal="50% 62%" zoom={(t) => lerp(1.08, 1.3, t / 150)} />
       </Potong>
       <Potong r={[POTONG.cermin[0], POTONG.salah[1]]}>
-        <Klip id={42963} detik={2} zoom={(t) => lerp(1.0, 1.12, t / 240)} asal="45% 35%" />
+        <Klip id={42963} detik={13} zoom={(t) => lerp(1.0, 1.12, t / 240)} asal="45% 35%" />
         {/* "SALAH." : warna dicabut, gelap */}
         <AbsoluteFill style={{background: '#000', opacity: f >= 330 ? 0.25 + 0.2 * acak(f) : 0}} />
       </Potong>
       <Potong r={POTONG.kulit}>
         <Klip
           id={43631}
-          detik={3}
-          asal="38% 60%"
+          detik={13}
+          asal="64% 42%"
           zoom={(t) => lerp(1.4, 2.0, t / 150) + Math.pow(fase(t, 120, 150), 2) * 0.9}
           blur={(t) => Math.pow(fase(t, 118, 150), 2) * 10}
         />
       </Potong>
       <Potong r={[POTONG.lensa[0], POTONG.lensa[1]]}>
-        <Klip id={74254} detik={2} asal="50% 45%" zoom={(t) => lerp(1.1, 2.6, Math.pow(t / 60, 1.6))} />
+        <Klip id={74254} detik={0} asal="38% 30%" zoom={(t) => lerp(1.1, 2.6, Math.pow(t / 60, 1.6))} />
       </Potong>
       <Sequence from={578} durationInFrames={POTONG.mikro[1] - 578} layout="none">
         <AbsoluteFill style={{clipPath: f < 600 ? `circle(${irisMikro * 75}% at 50% 47%)` : undefined}}>
@@ -109,7 +109,7 @@ const IsiPita: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
       <Potong r={POTONG.mataB}>
-        <Klip id={6336} detik={30} zoom={(t) => lerp(1.12, 1.3, t / 150)} />
+        <Klip id={6336} detik={54} asal="50% 62%" zoom={(t) => lerp(1.3, 1.5, t / 150)} />
         <AbsoluteFill style={{background: '#000', clipPath: `inset(0 0 ${100 - kedip * 50}% 0)`}} />
         <AbsoluteFill style={{background: '#000', clipPath: `inset(${100 - kedip * 50}% 0 0 0)`}} />
       </Potong>

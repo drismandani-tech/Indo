@@ -8,10 +8,10 @@ Lisensi: https://pixabay.com/service/license-summary/ — bebas dipakai komersia
 
 | Kode | Dipakai untuk | Pembuat | Halaman Pixabay | Detik dipakai |
 |---|---|---|---|---|
-| A3 | Mata close-up (awal & akhir) | Pixabay user 3444753 | https://pixabay.com/videos/id-6336/ | 4–6,5 dan 30–32,5 |
-| B1 | Wajah di cermin | MaxMedyk | https://pixabay.com/videos/id-42963/ | 2–6 |
-| C1 | Kulit wajah close-up | GreenCardShow | https://pixabay.com/videos/id-43631/ | 3–5,5 |
-| D3 | Lensa mikroskop | PolishSights | https://pixabay.com/videos/id-74254/ | 2–3 |
+| A3 | Mata close-up (awal & akhir) | Pixabay user 3444753 | https://pixabay.com/videos/id-6336/ | 48–50,5 dan 54–56,5 |
+| B1 | Wajah di cermin | MaxMedyk | https://pixabay.com/videos/id-42963/ | 13–17 |
+| C1 | Kulit wajah close-up | GreenCardShow | https://pixabay.com/videos/id-43631/ | 13–15,5 |
+| D3 | Lensa mikroskop | PolishSights | https://pixabay.com/videos/id-74254/ | 0–1 |
 
 ## Font
 
