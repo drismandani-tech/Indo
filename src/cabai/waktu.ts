@@ -47,7 +47,7 @@ export const TEKS_BESAR: {mulai: number; akhir: number; teks: string; warna: 'ku
 
 // Narasi (versi teks; kalau voice.mp3 ada, tetap jadi subtitle)
 export const NASKAH: {mulai: number; akhir: number; teks: string}[] = [
-  {mulai: 0, akhir: 3, teks: 'Ada cabai yang pedasnya setara semprotan merica polisi. Budi mau coba semuanya.'},
+  {mulai: 0, akhir: 3, teks: 'Ada cabai yang pedasnya setara semprotan merica polisi. Bang Kumis mau coba semuanya.'},
   {mulai: 3, akhir: 7, teks: 'Level satu. Nol pedas.'},
   {mulai: 7, akhir: 11, teks: 'Mulai hangat.'},
   {mulai: 11, akhir: 16, teks: 'Pedas? Masih tahan.'},

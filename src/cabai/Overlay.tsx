@@ -20,7 +20,7 @@ const HUD: React.FC<{t: number}> = ({t}) => {
     // hook: tampilkan judul seri
     const p = keluarBack(fase(t, 0.15, 0.5));
     return (
-      <div style={{position: 'absolute', top: H * 0.05, left: KIRI, width: LEBAR_AMAN, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${p})`}}>
+      <div style={{position: 'absolute', top: H * 0.04, left: KIRI, width: LEBAR_AMAN, boxSizing: 'border-box', padding: '22px 0 20px', borderRadius: 44, background: 'rgba(20,12,8,0.5)', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${p})`}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#FFD21F', WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', letterSpacing: 1, lineHeight: 1}}>LEVEL KEPEDASAN</div>
         <div style={{display: 'flex', gap: 10, marginTop: 18}}>
           {Array.from({length: 8}).map((_, i) => (
@@ -34,7 +34,7 @@ const HUD: React.FC<{t: number}> = ({t}) => {
   const pop = keluarBack(fase(d, 0, 0.32));
   const denyut = 1 + Math.max(0, 1 - d / 0.5) * 0.12;
   return (
-    <div style={{position: 'absolute', top: H * 0.04, height: H * 0.12, left: KIRI, width: LEBAR_AMAN, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between'}}>
+    <div style={{position: 'absolute', top: H * 0.035, height: H * 0.13, left: KIRI, width: LEBAR_AMAN, boxSizing: 'border-box', padding: '14px 0 12px', borderRadius: 44, background: 'rgba(20,12,8,0.5)', boxShadow: '0 0 0 3px rgba(255,255,255,0.12) inset', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${(0.6 + 0.4 * pop) * denyut})`}}>
         <div
           style={{
@@ -169,7 +169,7 @@ const Lup: React.FC<{t: number}> = ({t}) => {
   ];
   return (
     <div style={{position: 'absolute', left: kiri, top: atas, width: D, height: D, transform: `scale(${p * tutup})`, transformOrigin: '20% 90%'}}>
-      {/* gagang lup mengarah ke mulut Budi */}
+      {/* gagang lup mengarah ke mulut Bang Kumis */}
       <div style={{position: 'absolute', left: -150, top: D - 70, width: 190, height: 40, background: 'linear-gradient(#6b4a2a,#3e2a17)', border: '7px solid #111', borderRadius: 20, transform: 'rotate(-38deg)', transformOrigin: 'right center'}} />
       <div style={{position: 'absolute', inset: 0, borderRadius: '50%', border: '16px solid #111', boxShadow: 'inset 0 0 0 10px #c9ced6, 0 14px 0 rgba(0,0,0,0.35)', overflow: 'hidden', background: '#ffe9e4'}}>
         <svg width={D} height={D} viewBox="0 0 470 470" style={{position: 'absolute', inset: 0}}>

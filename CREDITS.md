@@ -45,4 +45,5 @@ Teks lisensi asli tiap paket disimpan di `public/aset/<paket>/License*.txt`.
 - Poly Haven (polyhaven.com), lisensi CC0: tekstur asphalt_02, brick_pavement_02, wood_table_001; HDRI kloofendal_48d_partly_cloudy_puresky (public/aset/polyhaven/).
 - Emoji 3D 🌶️ 🧠 🔥: Microsoft Fluent Emoji (MIT) via @lobehub/fluent-emoji-3d.
 - Post-processing (AO, depth of field, bloom, grading): src/sinema/post.ts, diadaptasi dari Lemo-Opuscar (MIT).
-- Dibuat sendiri: tokoh Budi & Ibu (stickman 2D digambar dengan kode), cabai 3D tiap level, tenda belang, etalase, motor, gas melon, umbul-umbul, api kartun, efek suara & musik (ffmpeg).
+- Tokoh Bang Kumis, Ibu Sri, Mas Dimas, Neng Rara: paket karakter milik channel (`karakter/`), pose video dibuat dengan generator di `karakter/generator/video.py`.
+- Dibuat sendiri: cabai 3D tiap level, kucing oren & kursi plastik, tenda belang, etalase, motor, gas melon, umbul-umbul, api kartun, efek suara & musik (ffmpeg).

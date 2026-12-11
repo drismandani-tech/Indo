@@ -235,43 +235,61 @@ export const CahayaApi: React.FC<{t: number; kuat: number; pos: V3}> = ({t, kuat
 export const useNol = () => useMemo(() => 0, []);
 
 // ---------- api kartun 2D (bergaris hitam, cocok dengan tokoh stickman) ----------
-export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3; panjang?: number; naik?: number; kiri?: boolean}> = ({t, kuat, mulut, kamera, panjang = 1.5, naik = 0.25, kiri = true}) => {
+export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3; panjang?: number; naik?: number; kiri?: boolean; dz?: number; geser?: number; lengkung?: number; tebal?: number}> = ({
+  t,
+  kuat,
+  mulut,
+  kamera,
+  panjang = 1.5,
+  naik = 0.25,
+  kiri = true,
+  dz = 0.04,
+  geser = 0.035,
+  lengkung = 0,
+  tebal = 1,
+}) => {
+  // kanvas 1024x768; mulut di (16, Y0). lengkung = berapa piksel ujung api naik (api melengkung ke atas)
+  const CW = 1024;
+  const CH = 768;
+  const Y0 = 520;
   const {canvas, tex} = React.useMemo(() => {
     const c = document.createElement('canvas');
-    c.width = 1024;
-    c.height = 512;
+    c.width = CW;
+    c.height = CH;
     const tx = new THREE.CanvasTexture(c);
     tx.colorSpace = THREE.SRGBColorSpace;
     return {canvas: c, tex: tx};
   }, []);
   React.useLayoutEffect(() => {
     const g = canvas.getContext('2d')!;
-    g.clearRect(0, 0, 1024, 512);
+    g.clearRect(0, 0, CW, CH);
     if (kuat <= 0.01) {
       tex.needsUpdate = true;
       return;
     }
-    // bentuk lidah api: dari kiri (mulut) melebar ke kanan, tepi bergelombang
+    // bentuk lidah api: tipis di mulut, melebar & melengkung naik ke ujung, tepi bergelombang
+    const pusat = (u: number) => Y0 - lengkung * u * u;
     const lapis = (skala: number, warna: string, garis: boolean, fase: number) => {
       const L = 1000 * skala * kuat;
-      const R = 200 * skala * (0.6 + 0.4 * kuat);
+      const R = 200 * tebal * skala * (0.6 + 0.4 * kuat);
+      const n = 12;
+      const lebar = (u: number) => R * Math.pow(u, 1.15) * (1 - Math.pow(u, 4) * 0.45);
       g.beginPath();
-      g.moveTo(16, 256);
-      const n = 9;
+      g.moveTo(16, Y0);
       for (let i = 1; i <= n; i++) {
         const u = i / n;
         const x = 16 + L * u;
-        const w = R * Math.pow(u, 0.6) * (1 - Math.pow(u, 3) * 0.6);
         const gel = Math.sin(t * 26 + i * 1.7 + fase) * 22 * u;
-        g.quadraticCurveTo(x - L / n / 2, 256 - w - 34 * u + gel, x, 256 - w * 0.75 + gel);
+        const um = (i - 0.5) / n;
+        g.quadraticCurveTo(x - L / n / 2, pusat(um) - lebar(um) * 1.15 - 20 * u + gel, x, pusat(u) - lebar(u) * 0.8 + gel);
       }
-      g.quadraticCurveTo(16 + L * 1.06, 256 + Math.sin(t * 20 + fase) * 30, 16 + L * 0.95, 256 + R * 0.35);
+      g.quadraticCurveTo(16 + L * 1.06, pusat(1) + Math.sin(t * 20 + fase) * 30, 16 + L * 0.95, pusat(0.95) + R * 0.35);
       for (let i = n; i >= 1; i--) {
         const u = i / n;
         const x = 16 + L * u;
-        const w = R * Math.pow(u, 0.6) * (1 - Math.pow(u, 3) * 0.6);
         const gel = Math.cos(t * 24 + i * 1.3 + fase) * 22 * u;
-        g.quadraticCurveTo(x + L / n / 2, 256 + w + 30 * u + gel, x - L / n, 256 + w * 0.8 + gel);
+        const um = (i - 0.5) / n;
+        g.quadraticCurveTo(x - L / n / 2, pusat(um) + lebar(um) * 1.1 + 16 * u + gel, x - L / n, pusat(Math.max(0, u - 1 / n)) + lebar(Math.max(0, u - 1 / n)) * 0.8 + gel);
       }
       g.closePath();
       g.fillStyle = warna;
@@ -292,15 +310,16 @@ export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3
   if (kuat <= 0.01) return null;
   const sudut = Math.atan2(kamera[0] - mulut[0], kamera[2] - mulut[2]);
   const W = panjang;
+  const H = (W * CH) / CW;
   return (
     <group position={mulut} rotation={[0, sudut, 0]}>
       <group scale={[kiri ? -1 : 1, 1, 1]}>
-      <group rotation={[0, 0, naik]}>
-        <mesh position={[W / 2 - 0.02, 0, 0.04]} renderOrder={5}>
-          <planeGeometry args={[W, W / 2]} />
-          <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} color={new THREE.Color(1.15, 1.15, 1.15)} />
-        </mesh>
-      </group>
+        <group rotation={[0, 0, naik]}>
+          <mesh position={[W / 2 + geser, H / 2 - (H * (CH - Y0)) / CH, dz]} renderOrder={5}>
+            <planeGeometry args={[W, H]} />
+            <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} color={new THREE.Color(1.15, 1.15, 1.15)} />
+          </mesh>
+        </group>
       </group>
     </group>
   );

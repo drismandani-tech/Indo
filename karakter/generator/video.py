@@ -38,7 +38,7 @@ def cabai(level, rot, s=1.15):
     """Cabai tiap level, tangkai di pangkal (0,0), badan memanjang ke +y."""
     g = ''
     if level == 3:
-        return rawit(0, 0, rot, s)
+        return rawit(0, 0, rot, s * 0.68)  # rawit: kecil & ramping
     body = {
         1: ('#e8312a', 'M-16,4 C-26,10 -26,34 -14,40 C-8,46 0,42 0,38 C0,42 8,46 14,40 C26,34 26,10 16,4 Q0,-2 -16,4Z'),
         2: ('#3d9b3a', 'M-9,3 C-14,16 -13,40 -2,52 C2,56 6,54 8,48 C13,34 12,14 9,3 Q0,-1 -9,3Z'),
@@ -126,7 +126,7 @@ def tulis(nama, cname, p, ekstra='', c_override=None):
         c.update(c_override)
     pc = compact(c, p)
     body = smooth.person(c, pc)
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 300 410" width="1200" height="1640">{DEFS}{body}{ekstra}</svg>'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 300 410" width="900" height="1230">{DEFS}{body}{ekstra}</svg>'
     open(os.path.join(OUT, f'{nama}.svg'), 'w').write(rapikan(svg))
     return nama
 
@@ -218,8 +218,9 @@ for e, co, tag in (('smile', NOTOWEL, 'senyum'), ('smug', NOTOWEL, 'sok'), ('gug
 # menyembur api: tangan mengepak panik (4 pose antara)
 for i in range(4):
     a = math.sin(i / 4 * math.pi * 2)
-    L = lengan(K, -1, (70 - 6 * a, 200), (52 - 10 * a, 130 + 12 * a), k='open')
-    Rr = lengan(K, 1, (232 + 6 * a, 200), (252 + 10 * a, 132 - 12 * a), k='open')
+    # tangan panik di dekat kepala (tidak terlalu lebar supaya Ibu Sri tetap kelihatan di kanan)
+    L = lengan(K, -1, (84 - 4 * a, 206), (80 - 8 * a, 140 + 10 * a), k='open')
+    Rr = lengan(K, 1, (218 + 4 * a, 206), (222 + 8 * a, 142 - 10 * a), k='open')
     daftar.append(tulis(f'kumis_api_{i}', 'kumis', dasar('kumis', 'hot', L, Rr, duduk=True, hot=True, hr=6 + 3 * a)))
 
 # kipas mulut (penjelasan): tangan kiri layar mengipas di samping pipi

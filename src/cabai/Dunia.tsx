@@ -77,33 +77,33 @@ const Tanah: React.FC = () => {
   return (
     <group>
       {/* trotoar */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -4.2]} receiveShadow>
-        <planeGeometry args={[80, 10.4]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -3.5]} receiveShadow>
+        <planeGeometry args={[80, 12]} />
         <meshStandardMaterial {...paving} color="#d9cfc2" roughness={0.9} normalScale={new THREE.Vector2(0.6, 0.6)} />
       </mesh>
       {/* kanstin hitam-putih */}
-      <mesh position={[0, -0.07, 1.05]} receiveShadow castShadow>
+      <mesh position={[0, -0.07, 2.55]} receiveShadow castShadow>
         <boxGeometry args={[80, 0.16, 0.22]} />
         <meshStandardMaterial map={belang} roughness={0.8} />
       </mesh>
       {/* jalan aspal */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, 6.5]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.15, 8]} receiveShadow>
         <planeGeometry args={[80, 11]} />
         <meshStandardMaterial {...aspal} color="#8a8a8a" roughness={0.95} />
       </mesh>
       {/* marka putus-putus */}
       {Array.from({length: 20}).map((_, i) => (
-        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-38 + i * 4, -0.145, 6.5]}>
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-38 + i * 4, -0.145, 8]}>
           <planeGeometry args={[2, 0.14]} />
           <meshStandardMaterial color="#f3f0e6" roughness={0.7} />
         </mesh>
       ))}
       {/* trotoar seberang */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 15]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 16.5]} receiveShadow>
         <planeGeometry args={[80, 6]} />
         <meshStandardMaterial {...paving} color="#d9cfc2" roughness={0.9} />
       </mesh>
-      <mesh position={[0, -0.07, 12.05]} receiveShadow>
+      <mesh position={[0, -0.07, 13.55]} receiveShadow>
         <boxGeometry args={[80, 0.16, 0.22]} />
         <meshStandardMaterial map={belang} roughness={0.8} />
       </mesh>
@@ -139,14 +139,14 @@ const Kabel: React.FC = () => {
         [7.0, 0.35],
         [6.6, 0],
       ]) {
-        const a = new THREE.Vector3(TIANG_X[i], dy, 1.3 + dz);
-        const b = new THREE.Vector3(TIANG_X[i + 1], dy, 1.3 + dz);
+        const a = new THREE.Vector3(TIANG_X[i], dy, 2.3 + dz);
+        const b = new THREE.Vector3(TIANG_X[i + 1], dy, 2.3 + dz);
         const tengah = a.clone().lerp(b, 0.5);
         tengah.y -= 0.7;
         garis.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, tengah, b), 40, 0.012, 4));
       }
       // kabel ke ruko
-      const a = new THREE.Vector3(TIANG_X[i], 6.6, 1.3);
+      const a = new THREE.Vector3(TIANG_X[i], 6.6, 2.3);
       const b = new THREE.Vector3(TIANG_X[i] + 1.5, 4.6, -4.9);
       const tg = a.clone().lerp(b, 0.5);
       tg.y -= 0.5;
@@ -157,7 +157,7 @@ const Kabel: React.FC = () => {
   return (
     <group>
       {TIANG_X.map((x, i) => (
-        <group key={i} position={[x, 0, 1.3]}>
+        <group key={i} position={[x, 0, 2.3]}>
           <mesh position={[0, 3.7, 0]} castShadow>
             <cylinderGeometry args={[0.08, 0.11, 7.4, 10]} />
             <meshStandardMaterial color="#9b9c98" roughness={0.8} />
@@ -355,18 +355,18 @@ const Etalase: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (prop
   return (
     <group {...props}>
       {/* lemari kayu */}
-      <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.7, 0.9, 0.6]} />
+      <mesh position={[0, 0.31, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.7, 0.62, 0.6]} />
         <meshStandardMaterial {...kayu} color="#c08b5c" roughness={0.6} />
       </mesh>
       {/* papan nama di depan lemari */}
-      <mesh position={[0, 0.55, 0.305]}>
+      <mesh position={[0, 0.36, 0.305]}>
         <planeGeometry args={[1.5, 0.27]} />
         <meshStandardMaterial map={papan} roughness={0.6} />
       </mesh>
       {/* kotak kaca */}
-      <mesh position={[0, 1.15, 0]}>
-        <boxGeometry args={[1.66, 0.5, 0.56]} />
+      <mesh position={[0, 0.81, 0]}>
+        <boxGeometry args={[1.66, 0.38, 0.56]} />
         <meshPhysicalMaterial color="#e8f6ff" transmission={0} transparent opacity={0.18} roughness={0.05} metalness={0.1} depthWrite={false} />
       </mesh>
       {/* rangka aluminium */}
@@ -376,12 +376,12 @@ const Etalase: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (prop
         [-0.83, -0.28],
         [0.83, -0.28],
       ].map(([x, z], i) => (
-        <mesh key={i} position={[x, 1.15, z]} castShadow>
-          <boxGeometry args={[0.03, 0.5, 0.03]} />
+        <mesh key={i} position={[x, 0.81, z]} castShadow>
+          <boxGeometry args={[0.03, 0.38, 0.03]} />
           <meshStandardMaterial color="#cfd3d8" metalness={0.8} roughness={0.3} />
         </mesh>
       ))}
-      <mesh position={[0, 1.41, 0]} castShadow>
+      <mesh position={[0, 1.0, 0]} castShadow>
         <boxGeometry args={[1.7, 0.03, 0.6]} />
         <meshStandardMaterial color="#cfd3d8" metalness={0.8} roughness={0.3} />
       </mesh>
@@ -391,7 +391,7 @@ const Etalase: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (prop
         const z = i < 5 ? 0.1 : -0.12;
         const warna = ['#c8200f', '#e0451a', '#a8160c', '#d83a10', '#8c1d0a'][(i * 3) % 5];
         return (
-          <group key={i} position={[x, 0.91, z]}>
+          <group key={i} position={[x, 0.625, z]}>
             <mesh position={[0, 0.09, 0]} castShadow>
               <cylinderGeometry args={[0.075, 0.075, 0.18, 20]} />
               <meshPhysicalMaterial color="#ffffff" transparent opacity={0.35} roughness={0.05} clearcoat={1} depthWrite={false} />
@@ -407,10 +407,8 @@ const Etalase: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (prop
           </group>
         );
       })}
-      {/* cobek besar di atas etalase (Kenney mortar) */}
-      <Model src="food/mortar" scale={0.7} position={[-0.45, 1.43, 0]} tint="#7a7068" />
-      <Model src="food/mortar-pestle" scale={0.55} position={[0.5, 1.43, 0.05]} rotation={[0, 0.4, 0]} tint="#8a7f75" />
-      <Model src="food/bottle-oil" scale={0.6} position={[0.1, 1.43, -0.1]} />
+      {/* botol minyak di ujung kanan etalase */}
+      <Model src="food/bottle-oil" scale={0.6} position={[0.78, 1.015, 0.12]} />
     </group>
   );
 };
@@ -437,51 +435,189 @@ const GasMelon: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (pro
   </group>
 );
 
-// ---------- motor bebek parkir ----------
-const Motor: React.FC<{warna?: string} & Omit<React.ComponentProps<'group'>, 'children'>> = ({warna = '#1d5fc4', ...rest}) => (
-  <group {...rest}>
-    {[-0.62, 0.62].map((x, i) => (
-      <group key={i} position={[x, 0.29, 0]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <torusGeometry args={[0.24, 0.06, 12, 28]} />
-          <meshStandardMaterial color="#1a1a1a" roughness={0.8} />
-        </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.15, 0.15, 0.05, 16]} />
-          <meshStandardMaterial color="#b8bcc2" metalness={0.8} roughness={0.3} />
-        </mesh>
-      </group>
-    ))}
-    {/* bodi */}
-    <mesh position={[-0.2, 0.55, 0]} rotation={[0, 0, 0.1]} castShadow>
-      <boxGeometry args={[0.8, 0.28, 0.3]} />
-      <meshPhysicalMaterial color={warna} roughness={0.25} clearcoat={1} />
-    </mesh>
-    <mesh position={[-0.3, 0.78, 0]} castShadow>
-      <boxGeometry args={[0.6, 0.1, 0.3]} />
-      <meshStandardMaterial color="#222" roughness={0.6} />
-    </mesh>
-    <mesh position={[0.45, 0.65, 0]} rotation={[0, 0, -0.35]} castShadow>
-      <boxGeometry args={[0.18, 0.7, 0.26]} />
-      <meshPhysicalMaterial color={warna} roughness={0.25} clearcoat={1} />
-    </mesh>
-    <mesh position={[0.58, 1.02, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-      <cylinderGeometry args={[0.02, 0.02, 0.62, 8]} />
-      <meshStandardMaterial color="#888" metalness={0.8} roughness={0.3} />
-    </mesh>
-    <mesh position={[0.66, 0.92, 0]}>
-      <sphereGeometry args={[0.07, 12, 8]} />
-      <meshStandardMaterial color="#fff6d0" emissive="#fff0c0" emissiveIntensity={0.3} />
-    </mesh>
-    {/* spion */}
-    {[-0.3, 0.3].map((z, i) => (
-      <mesh key={i} position={[0.56, 1.15, z]} castShadow>
-        <boxGeometry args={[0.02, 0.06, 0.09]} />
-        <meshStandardMaterial color="#222" />
+// ---------- motor bebek parkir (semua bagian menyambung, tegak) ----------
+const Motor: React.FC<{warna?: string} & Omit<React.ComponentProps<'group'>, 'children'>> = ({warna = '#1d5fc4', ...rest}) => {
+  const cat = <meshPhysicalMaterial color={warna} roughness={0.25} clearcoat={1} />;
+  const hitam = <meshStandardMaterial color="#1e1e1e" roughness={0.7} />;
+  const krom = <meshStandardMaterial color="#c4c8ce" metalness={0.85} roughness={0.25} />;
+  return (
+    <group {...rest}>
+      {/* roda */}
+      {[-0.6, 0.6].map((x, i) => (
+        <group key={i} position={[x, 0.27, 0]}>
+          <mesh castShadow>
+            <torusGeometry args={[0.21, 0.065, 12, 28]} />
+            {hitam}
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.14, 0.14, 0.07, 18]} />
+            {krom}
+          </mesh>
+        </group>
+      ))}
+      {/* bodi belakang + spakbor */}
+      <mesh position={[-0.42, 0.6, 0]} castShadow>
+        <boxGeometry args={[0.78, 0.32, 0.32]} />
+        {cat}
       </mesh>
+      <mesh position={[-0.6, 0.44, 0]} castShadow>
+        <boxGeometry args={[0.5, 0.06, 0.2]} />
+        {hitam}
+      </mesh>
+      {/* jok */}
+      <mesh position={[-0.4, 0.8, 0]} castShadow>
+        <boxGeometry args={[0.66, 0.09, 0.3]} />
+        <meshStandardMaterial color="#2a2a2a" roughness={0.55} />
+      </mesh>
+      {/* dek kaki menyambung bodi ke depan */}
+      <mesh position={[0.08, 0.4, 0]} castShadow>
+        <boxGeometry args={[0.52, 0.08, 0.28]} />
+        {cat}
+      </mesh>
+      {/* tameng depan (miring ke belakang) */}
+      <mesh position={[0.4, 0.66, 0]} rotation={[0, 0, 0.22]} castShadow>
+        <boxGeometry args={[0.12, 0.62, 0.34]} />
+        {cat}
+      </mesh>
+      {/* garpu depan: dari as roda ke setang */}
+      <mesh position={[0.52, 0.64, 0]} rotation={[0, 0, 0.24]} castShadow>
+        <cylinderGeometry args={[0.025, 0.025, 0.76, 8]} />
+        {krom}
+      </mesh>
+      {/* spakbor depan */}
+      <mesh position={[0.6, 0.53, 0]} castShadow>
+        <boxGeometry args={[0.36, 0.05, 0.16]} />
+        {cat}
+      </mesh>
+      {/* kepala setang + lampu */}
+      <mesh position={[0.36, 1.0, 0]} castShadow>
+        <boxGeometry args={[0.2, 0.14, 0.26]} />
+        {cat}
+      </mesh>
+      <mesh position={[0.36, 1.04, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <cylinderGeometry args={[0.02, 0.02, 0.66, 8]} />
+        {krom}
+      </mesh>
+      {[-0.33, 0.33].map((z, i) => (
+        <mesh key={i} position={[0.36, 1.04, z]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.028, 0.028, 0.1, 8]} />
+          {hitam}
+        </mesh>
+      ))}
+      <mesh position={[0.47, 1.0, 0]}>
+        <sphereGeometry args={[0.06, 14, 10]} />
+        <meshStandardMaterial color="#fff6d0" emissive="#fff0c0" emissiveIntensity={0.3} />
+      </mesh>
+      {/* spion */}
+      {[-0.22, 0.22].map((z, i) => (
+        <group key={i}>
+          <mesh position={[0.34, 1.14, z]}>
+            <cylinderGeometry args={[0.008, 0.008, 0.18, 6]} />
+            {krom}
+          </mesh>
+          <mesh position={[0.34, 1.24, z]} castShadow>
+            <boxGeometry args={[0.02, 0.06, 0.1]} />
+            {hitam}
+          </mesh>
+        </group>
+      ))}
+      {/* lampu belakang & knalpot */}
+      <mesh position={[-0.82, 0.64, 0]}>
+        <boxGeometry args={[0.03, 0.07, 0.16]} />
+        <meshStandardMaterial color="#e8261c" emissive="#a01010" emissiveIntensity={0.4} />
+      </mesh>
+      <mesh position={[-0.4, 0.3, 0.17]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.04, 0.05, 0.5, 10]} />
+        {krom}
+      </mesh>
+    </group>
+  );
+};
+
+// ---------- kursi plastik bertumpuk ----------
+export const KursiPlastik: React.FC<{warna?: string; tumpuk?: number} & Omit<React.ComponentProps<'group'>, 'children'>> = ({warna = '#e0241b', tumpuk = 1, ...rest}) => (
+  <group {...rest}>
+    {Array.from({length: tumpuk}).map((_, i) => (
+      <group key={i} position={[0, i * 0.075, -i * 0.012]}>
+        <mesh position={[0, 0.44, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.44, 0.035, 0.42]} />
+          <meshPhysicalMaterial color={warna} roughness={0.35} clearcoat={0.6} />
+        </mesh>
+        <mesh position={[0, 0.7, -0.21]} rotation={[-0.12, 0, 0]} castShadow>
+          <boxGeometry args={[0.42, 0.42, 0.03]} />
+          <meshPhysicalMaterial color={warna} roughness={0.35} clearcoat={0.6} />
+        </mesh>
+        {[
+          [-0.19, 0.18],
+          [0.19, 0.18],
+          [-0.19, -0.18],
+          [0.19, -0.18],
+        ].map(([x, z], j) => (
+          <mesh key={j} position={[x * 1.08, 0.22, z * 1.08]} rotation={[z * 0.5, 0, -x * 0.5]} castShadow>
+            <cylinderGeometry args={[0.018, 0.024, 0.45, 8]} />
+            <meshPhysicalMaterial color={warna} roughness={0.35} clearcoat={0.6} />
+          </mesh>
+        ))}
+      </group>
     ))}
   </group>
 );
+
+// ---------- kucing oren duduk di trotoar ----------
+const Kucing: React.FC<{t: number} & Omit<React.ComponentProps<'group'>, 'children'>> = ({t, ...rest}) => {
+  const bulu = <meshStandardMaterial color="#f29a3a" roughness={0.8} />;
+  const putih = <meshStandardMaterial color="#fff4e6" roughness={0.8} />;
+  const hitam = <meshStandardMaterial color="#1a1a1a" roughness={0.4} />;
+  const kibas = Math.sin(t * 2.4) * 0.35;
+  const toleh = Math.sin(t * 0.7) * 0.25;
+  return (
+    <group {...rest}>
+      <mesh position={[0, 0.13, 0]} scale={[0.13, 0.15, 0.17]} castShadow>
+        <sphereGeometry args={[1, 20, 16]} />
+        {bulu}
+      </mesh>
+      <mesh position={[0, 0.12, 0.1]} scale={[0.08, 0.1, 0.06]}>
+        <sphereGeometry args={[1, 16, 12]} />
+        {putih}
+      </mesh>
+      {[-0.06, 0.06].map((x, i) => (
+        <mesh key={i} position={[x, 0.03, 0.12]} scale={[0.035, 0.03, 0.05]} castShadow>
+          <sphereGeometry args={[1, 12, 8]} />
+          {putih}
+        </mesh>
+      ))}
+      <group position={[0, 0.31, 0.05]} rotation={[0, toleh, 0]}>
+        <mesh scale={[0.1, 0.088, 0.09]} castShadow>
+          <sphereGeometry args={[1, 20, 16]} />
+          {bulu}
+        </mesh>
+        {[-1, 1].map((k) => (
+          <mesh key={k} position={[0.055 * k, 0.08, 0]} rotation={[0, 0, -0.35 * k]} castShadow>
+            <coneGeometry args={[0.035, 0.07, 4]} />
+            {bulu}
+          </mesh>
+        ))}
+        {[-1, 1].map((k) => (
+          <mesh key={k} position={[0.037 * k, 0.012, 0.08]} scale={[0.014, 0.02, 0.01]}>
+            <sphereGeometry args={[1, 10, 8]} />
+            {hitam}
+          </mesh>
+        ))}
+        <mesh position={[0, -0.02, 0.088]} scale={[0.012, 0.009, 0.008]}>
+          <sphereGeometry args={[1, 8, 6]} />
+          <meshStandardMaterial color="#e87a8a" />
+        </mesh>
+      </group>
+      {/* ekor melengkung, bergoyang */}
+      <group position={[0.02, 0.04, -0.15]} rotation={[0, kibas, 0]}>
+        <mesh position={[0.1, 0, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <torusGeometry args={[0.1, 0.022, 8, 16, Math.PI * 0.9]} />
+          {bulu}
+        </mesh>
+      </group>
+    </group>
+  );
+};
 
 // ---------- gerobak bakso ----------
 const GerobakBakso: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (props) => {
@@ -497,10 +633,13 @@ const GerobakBakso: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = 
         <cylinderGeometry args={[0.18, 0.18, 0.3, 18]} />
         <meshStandardMaterial color="#d0d4da" metalness={0.8} roughness={0.25} />
       </mesh>
-      <mesh position={[0.44, 1.7, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[1.1, 0.34]} />
-        <meshStandardMaterial map={papan} side={THREE.DoubleSide} />
-      </mesh>
+      {/* papan BAKSO di kedua sisi panjang, satu muka saja supaya tidak pernah terbalik */}
+      {[1, -1].map((k) => (
+        <mesh key={k} position={[0.445 * k, 1.7, 0]} rotation={[0, (Math.PI / 2) * k, 0]}>
+          <planeGeometry args={[1.1, 0.34]} />
+          <meshStandardMaterial map={papan} side={THREE.FrontSide} />
+        </mesh>
+      ))}
       <mesh position={[0, 1.46, 0]} castShadow>
         <boxGeometry args={[0.95, 0.05, 1.3]} />
         <meshStandardMaterial color="#1d5fc4" roughness={0.5} />
@@ -551,7 +690,7 @@ const UmbulUmbul: React.FC<{t: number; warna: string[]; fase: number} & Omit<Rea
 };
 
 // ---------- meja bertaplak kotak-kotak + kursi plastik ----------
-export const MEJA = {x: 0, z: -1.2, tinggi: 0.75};
+export const MEJA = {x: 0.3, z: -1.25, tinggi: 0.75};
 
 const Meja: React.FC = () => {
   const kotak = useMemo(() => {
@@ -590,10 +729,10 @@ export const Kursi: React.FC<{warna?: string} & Omit<React.ComponentProps<'group
 // ---------- mobil lewat ----------
 const Lalu: React.FC<{t: number}> = ({t}) => {
   const daftar: {src: string; z: number; v: number; off: number; tint?: string}[] = [
-    {src: 'mobil/van', z: 4.2, v: 6, off: 0, tint: '#7de0ff'},
-    {src: 'mobil/sedan', z: 8.4, v: -7, off: 5},
-    {src: 'mobil/taxi', z: 4.2, v: 5, off: 52},
-    {src: 'mobil/suv', z: 8.4, v: -6, off: 22, tint: '#ffb0a0'},
+    {src: 'mobil/van', z: 5.7, v: 6, off: 0, tint: '#7de0ff'},
+    {src: 'mobil/sedan', z: 9.9, v: -7, off: 5},
+    {src: 'mobil/taxi', z: 5.7, v: 5, off: 52},
+    {src: 'mobil/suv', z: 9.9, v: -6, off: 22, tint: '#ffb0a0'},
   ];
   return (
     <group>
@@ -609,11 +748,11 @@ const Lalu: React.FC<{t: number}> = ({t}) => {
 // ---------- pohon & tanaman ----------
 const Hijau: React.FC = () => (
   <group>
-    <Model src="nature/tree_default" scale={2.8} position={[-6.5, 0, 0.3]} />
-    <Model src="nature/tree_oak" scale={2.6} position={[7.5, 0, 0.4]} />
+    <Model src="nature/tree_default" scale={2.8} position={[-6.5, 0, 1.6]} />
+    <Model src="nature/tree_oak" scale={2.6} position={[7.5, 0, 1.7]} />
     <Model src="perumahan/planter" scale={1.4} position={[3.2, 0, -3.8]} />
-    <Model src="nature/tree_palmTall" scale={2.4} position={[-12, 0, 13.5]} />
-    <Model src="nature/tree_default" scale={2.6} position={[9, 0, 13.6]} />
+    <Model src="nature/tree_palmTall" scale={2.4} position={[-12, 0, 15]} />
+    <Model src="nature/tree_default" scale={2.6} position={[9, 0, 15.1]} />
   </group>
 );
 
@@ -623,23 +762,26 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
     <group ref={ref}>
       <Tanah />
       <DeretRuko z={-7.2} />
-      <DeretRuko z={18.5} balik mulai={5} />
+      <DeretRuko z={20} balik mulai={5} />
       <Tenda t={t} />
-      <Etalase position={[0.25, 0, -2.85]} />
+      <Etalase position={[0.2, 0, -2.85]} />
       <GasMelon position={[1.3, 0, -2.75]} />
       <GasMelon position={[1.58, 0, -2.6]} rotation={[0, 0.6, 0]} />
       <Meja />
-      <Kursi position={[-0.25 - 0.22, 0, -1.95 + 0.18]} />
-      <Kursi position={[-1.05 - 0.22, 0, -0.45 + 0.18]} warna="#1d6fe0" />
-      <Kursi position={[0.95 - 0.22, 0, -0.4 + 0.18]} warna="#e0241b" />
-      <Model src="furniture/trashcan" scale={0.9} position={[-1.75, 0, -2.6]} tint="#7cc63a" />
+      {/* bangku Bang Kumis (tepat di bawahnya) */}
+      <Kursi position={[-0.75 - 0.22, 0, -1.4 - 0.32]} scale={[1.6, 1.4, 1.6]} />
+      <Model src="furniture/trashcan" scale={0.9} position={[-1.35, 0, -3.5]} tint="#7cc63a" />
       <Model src="furniture/cardboardBoxClosed" scale={1.8} position={[1.55, 0, -3.25]} />
-      <Model src="survival/bucket" scale={0.8} position={[-1.55, 0, -3.0]} tint="#2f8fe0" />
-      <Motor position={[-2.4, 0, 0.45]} rotation={[0, 0.35, 0]} warna="#d81c2a" />
-      <Motor position={[2.45, 0, 0.45]} rotation={[0, -0.3, 0]} warna="#1d5fc4" />
-      <GerobakBakso position={[-2.95, 0, -1.2]} rotation={[0, 0.5, 0]} />
+      <Model src="survival/bucket" scale={0.8} position={[-0.95, 0, -3.6]} tint="#2f8fe0" />
+      <Motor position={[-2.9, 0, 0.6]} rotation={[0, -1.25, 0]} warna="#d81c2a" />
+      <Motor position={[0.05, 0, 2.8]} rotation={[0, -1.42, 0]} warna="#1d5fc4" />
+      <GerobakBakso position={[-3.2, 0, -2.5]} rotation={[0, -1.3, 0]} />
+      {/* latar depan: kucing oren & kursi plastik bertumpuk */}
+      <Kucing t={t} position={[-0.75, 0, 3.0]} rotation={[0, 0.15, 0]} />
+      <KursiPlastik position={[-1.3, 0, 2.2]} rotation={[0, 0.6, 0]} tumpuk={3} warna="#e0241b" />
+      <KursiPlastik position={[1.75, 0, 1.2]} rotation={[0, -0.2, 0]} tumpuk={2} warna="#1d6fe0" />
       {[-9, -5.2, 4.6, 9.4, 13].map((x, i) => (
-        <UmbulUmbul key={i} t={t} fase={i * 1.7} position={[x, 0, 0.7 + acak(i, 3) * 0.2]} warna={i % 2 ? ['#e8261c', '#ffffff', '#e8261c', '#ffd21f'] : ['#2fa34a', '#ffd21f', '#1d5fc4', '#ffffff']} />
+        <UmbulUmbul key={i} t={t} fase={i * 1.7} position={[x, 0, 2.1 + acak(i, 3) * 0.2]} warna={i % 2 ? ['#e8261c', '#ffffff', '#e8261c', '#ffd21f'] : ['#2fa34a', '#ffd21f', '#1d5fc4', '#ffffff']} />
       ))}
       <Hijau />
       <Kabel />
