@@ -1,9 +1,9 @@
 // Tokoh dari paket karakter/ (Bang Kumis, Ibu Sri, Mas Dimas, Neng Rara) sebagai billboard 2D di dunia 3D.
 // Gambar pose = file SVG di public/karakter/ (dibuat oleh karakter/generator/video.py dari generator asli).
-import React, {Suspense, useLayoutEffect, useMemo} from 'react';
+import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {useLoader, useThree} from '@react-three/fiber';
-import {continueRender, delayRender, staticFile} from 'remotion';
+import {useLoader} from '@react-three/fiber';
+import {staticFile} from 'remotion';
 
 type V3 = [number, number, number];
 
@@ -19,23 +19,6 @@ const PH = VH * SKALA;
 
 // titik pada gambar (satuan viewBox) -> titik lokal (meter) relatif ke kaki tokoh
 export const titikLokal = (x: number, y: number, skala = 1): [number, number] => [(x - (VX + VW / 2)) * SKALA * skala, (KAKI - y) * SKALA * skala];
-
-// fallback Suspense: tahan render Remotion sampai gambar pose selesai dimuat
-// (handle dibuat di layout effect, bukan saat render, supaya render yang dibuang React tidak meninggalkan handle)
-// Setelah gambar siap, gambar ulang kanvas 3D dulu (advance) baru lepaskan render, supaya tokoh tidak hilang di frame itu.
-const Tunggu: React.FC = () => {
-  const advance = useThree((st) => st.advance);
-  useLayoutEffect(() => {
-    const h = delayRender('pose tokoh');
-    return () => {
-      requestAnimationFrame(() => {
-        advance(performance.now());
-        requestAnimationFrame(() => continueRender(h));
-      });
-    };
-  }, [advance]);
-  return null;
-};
 
 // Bahan tokoh: warna asli gambar + tint hangat tipis (±8%) + rim light tipis dari arah matahari (kiri atas).
 // Rim hanya di piksel terang dekat tepi yang menghadap matahari, jadi garis tepi hitam & warna asli tetap jelas.
@@ -71,12 +54,17 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// tekstur pose yang sudah dimuat di awal (lihat MuatSemuaPose di Panggung)
+export const SIMPAN_POSE = new Map<string, THREE.Texture>();
+// cadangan bila pose belum ada di daftar (mis. di Studio)
+const useLoaderPose = (pose: string) => useLoader(THREE.TextureLoader, staticFile(`karakter/${pose}.svg`));
+
 type Bingkai = {vx: number; vy: number; vw: number; vh: number; kaki: number; skala: number};
 const BINGKAI_TOKOH: Bingkai = {vx: VX, vy: VY, vw: VW, vh: VH, kaki: KAKI, skala: SKALA};
 export const BINGKAI_KUCING: Bingkai = {vx: 0, vy: 0, vw: 220, vh: 200, kaki: 193, skala: 0.0019};
 
 const Bidang: React.FC<{pose: string; warna: string; opacity: number; bayangan: boolean; urutan: number; bingkai: Bingkai}> = ({pose, warna, opacity, bayangan, urutan, bingkai}) => {
-  const tex = useLoader(THREE.TextureLoader, staticFile(`karakter/${pose}.svg`));
+  const tex = SIMPAN_POSE.get(pose) ?? useLoaderPose(pose);
   const {depth, mat} = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
@@ -135,9 +123,7 @@ export const TokohSVG: React.FC<{
   return (
     <group position={posisi} rotation={[0, sudut, 0]}>
       <group scale={[skala * (2 - n) * (cermin ? -1 : 1), skala * n, skala]} rotation={[0, 0, miring]}>
-        <Suspense fallback={<Tunggu />}>
-          <Bidang pose={pose} warna={warna} opacity={opacity} bayangan={bayangan} urutan={urutan} bingkai={bingkai} />
-        </Suspense>
+        <Bidang pose={pose} warna={warna} opacity={opacity} bayangan={bayangan} urutan={urutan} bingkai={bingkai} />
       </group>
     </group>
   );

@@ -1,17 +1,17 @@
 // Isi kanvas 3D: kamera, cahaya, HDRI, dunia, tokoh, efek, post-processing.
 import React, {useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
-import {useFrame, useThree} from '@react-three/fiber';
+import {useFrame, useLoader, useThree} from '@react-three/fiber';
 import {Environment} from '@react-three/drei';
 import {makePost} from '../sinema/post';
 import {staticFile} from 'remotion';
 import {Dunia, MEJA} from './Dunia';
 import {Model} from './Model';
 import {Cabai3D} from './Cabai3D';
-import {BINGKAI_KUCING, BayanganKaki, TokohSVG, titikLokal} from './TokohSVG';
+import {BINGKAI_KUCING, BayanganKaki, SIMPAN_POSE, TokohSVG, titikLokal} from './TokohSVG';
 import {Api, ApiKartun, CahayaApi, Gelombang, Keringat, Kilau, Uap} from './Efek';
 import {IBU, KEPALA_KUMIS, KUMIS, PUKUL, bidikan} from './Kamera';
-import {LEVEL, acak, clamp, fase, halus, keluarBack, lerp, levelPada} from './waktu';
+import {DURASI, FPS, LEVEL, acak, clamp, fase, halus, keluarBack, lerp, levelPada} from './waktu';
 
 type V3 = [number, number, number];
 
@@ -301,6 +301,25 @@ const Pasca: React.FC<{t: number}> = ({t}) => {
 
 const KUCING: V3 = [-1.65, 0, 3.0];
 
+// Semua pose yang dipakai di video dimuat sekali di awal (satu kali Suspense saat kanvas dibuat).
+// Memuat pose baru di tengah render video membuat render macet, jadi jangan lazy.
+const daftarPose = (): string[] => {
+  const set = new Set<string>(['kumis_roh_0', 'kumis_roh_1', 'kucing_0', 'kucing_1', 'kucing_2', 'kucing_3', 'kucing_kedip', 'dimas_santai', 'dimas_kedip', 'rara_santai', 'rara_kedip']);
+  for (let f = 0; f <= DURASI * FPS; f++) {
+    const st = status(f / FPS);
+    set.add(st.kumis);
+    if (st.ibu) set.add(st.ibu);
+  }
+  return [...set];
+};
+let _semuaPose: string[] | null = null;
+const MuatSemuaPose: React.FC = () => {
+  _semuaPose = _semuaPose ?? daftarPose();
+  const tex = useLoader(THREE.TextureLoader, _semuaPose.map((p) => staticFile(`karakter/${p}.svg`)));
+  _semuaPose.forEach((p, i) => SIMPAN_POSE.set(p, tex[i]));
+  return null;
+};
+
 // Bangku plastik Bang Kumis: ikut menghadap kamera bersama tokoh, tepat di belakang pinggul.
 // Kakinya tegak tepat di belakang betis, jadi tidak pernah terlihat di antara kaki.
 const KursiTokoh: React.FC<{posisi: V3; kamera: V3; tampil: boolean}> = ({posisi, kamera, tampil}) => {
@@ -348,6 +367,7 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
   return (
     <>
       <Kamera t={t} />
+      <MuatSemuaPose />
       <Environment files={staticFile('aset/polyhaven/langit_siang_1k.hdr')} background environmentIntensity={0.7} backgroundIntensity={1.0} />
       <fog attach="fog" args={['#cfe3f5', 30, 95]} />
       <hemisphereLight args={['#fff3e0', '#7a6a58', 0.15]} />
