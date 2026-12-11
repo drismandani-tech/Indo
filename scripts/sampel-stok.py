@@ -7,7 +7,7 @@ os.makedirs("out/sampel", exist_ok=True)
 F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
 for k in m["klip"]:
     d = f"out/sampel/{k['id']}"; os.makedirs(d, exist_ok=True)
-    subprocess.run(["npx", "remotion", "ffmpeg", "-loglevel", "error", "-i", f"public/stock/{k['id']}.mp4",
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"public/stock/{k['id']}.mp4",
                     "-vf", "fps=1,scale=384:216", f"{d}/%03d.png"], check=True)
     fs = sorted(glob.glob(f"{d}/*.png"))
     kol = 6; br = (len(fs) + kol - 1) // kol

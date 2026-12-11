@@ -1,1 +1,1 @@
-mode=sampel
+mode=sampel # 2
