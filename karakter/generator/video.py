@@ -96,8 +96,23 @@ def dasar(cname, expr, L, Rr, duduk=False, hr=None, hot=False, head_dx=0):
         p = dict(hip=(150, 296), ht=0, chest=(150, 154), st=0, head=(152, 80), hr=6, legs=[((124, 366), (114, 430)), ((178, 366), (188, 430))], arms=[L, Rr], expr=expr)
     else:
         p = dict(hip=(154, 292), ht=4, chest=(148, 150), st=-3, head=(146, 76), hr=-5, legs=[((138, 364), (134, 430)), ((172, 366), (184, 430))], arms=[L, Rr], expr=expr)
-    if duduk:  # duduk menghadap kamera: lutut terbuka ke samping, tulang kering tegak
+    if duduk == 'berdiri':  # melompat berdiri (pose api Level 5, sudah disetujui)
         p['legs'] = [((110, 280), (106, 432)), ((198, 280), (202, 432))]
+    elif duduk:
+        # duduk tampak depan: pinggul turun setinggi dudukan, paha memendek ke arah kamera,
+        # lutut sedikit lebih rendah dari pinggul & agak terbuka, betis lurus ke bawah, telapak menapak lantai
+        T = 22
+        p['hip'] = (p['hip'][0], p['hip'][1] + T)
+        p['chest'] = (p['chest'][0], p['chest'][1] + T)
+        p['head'] = (p['head'][0], p['head'][1] + T)
+        hy = p['hip'][1]
+        p['legs'] = [((104, hy + 40), (108, 432)), ((200, hy + 40), (196, 432))]
+        # tangan di atas meja (dekat wajah/kepala) ikut turun bersama badan; tangan di meja tetap di meja
+        for a in p['arms']:
+            if a['w'][1] < 200:
+                a['e'] = (a['e'][0], a['e'][1] + T)
+                a['w'] = (a['w'][0], a['w'][1] + T)
+        p['_T'] = T
     if hr is not None:
         p['hr'] = hr
     p['head'] = (p['head'][0] + head_dx, p['head'][1])
@@ -124,6 +139,10 @@ def tulis(nama, cname, p, ekstra='', c_override=None):
     c = dict(C[cname])
     if c_override:
         c.update(c_override)
+    p = dict(p)
+    T = p.pop('_T', 0)
+    if T and ekstra:
+        ekstra = f'<g transform="translate(0,{T})">{ekstra}</g>'
     pc = compact(c, p)
     body = smooth.person(c, pc)
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 300 410" width="900" height="1230">{DEFS}{body}{ekstra}</svg>'
@@ -178,6 +197,8 @@ for lv in range(1, 8):
     # tahan (sedikit goyang)
     w2 = (TUNJUK_W[0] + 3, TUNJUK_W[1] - 3)
     daftar.append(tulis(f'kumis_L{lv}_s', 'kumis', P(lengan(K, 1, TUNJUK_E, w2, k='hold', obj=benda(TUNJUK_E, w2, (0.08, 1), lambda r: cabai(lv, r)))), ekstra_lv(lv), co))
+    if lv == 3:  # pose duduk sok kuat: pegang cabai rawit di tangkainya
+        daftar.append(tulis('kumis_duduk_sokkuat', 'kumis', P(lengan(K, 1, TUNJUK_E, w2, k='hold', obj=benda(TUNJUK_E, w2, (0.08, 1), lambda r: cabai(lv, r)))), ekstra_lv(lv), co))
     # ke mulut: cabai mengarah ke mulut, tangan di samping mulut (tidak menutupi mulut/mata)
     for i in range(1, 4):
         t = hal(i / 3)
@@ -196,6 +217,9 @@ daftar.append(tulis('kumis_diam', 'kumis', P_rest('smile'), '', NOTOWEL))
 daftar.append(tulis('kumis_diam_kedip', 'kumis', P_rest('kedip'), '', NOTOWEL))
 daftar.append(tulis('kumis_sok', 'kumis', P_rest('smug'), drop(182, 112, 0.9, 15), NOTOWEL))
 daftar.append(tulis('kumis_gugup', 'kumis', P_rest('gugup'), drop(186, 110, 0.9, 15) + drop(108, 118, 0.8, -15), NOTOWEL))
+# nama pose duduk yang diminta Deri
+daftar.append(tulis('kumis_duduk_santai', 'kumis', P_rest('smile'), '', NOTOWEL))
+daftar.append(tulis('kumis_duduk_gugup', 'kumis', P_rest('gugup'), drop(186, 110, 0.9, 15) + drop(108, 118, 0.8, -15), NOTOWEL))
 # jempol (Level 1-2)
 for nm, e in (('kumis_jempol', 'smile'), ('kumis_jempol_kedip', 'kedip'), ('kumis_jempol_senang', 'happy')):
     daftar.append(tulis(nm, 'kumis', dasar('kumis', e, kiri_santai(), lengan(K, 1, (250, 236), (252, 182), k='thumbup'), duduk=True), '', NOTOWEL))
@@ -221,7 +245,7 @@ for i in range(4):
     # tangan panik di dekat kepala (tidak terlalu lebar supaya Ibu Sri tetap kelihatan di kanan)
     L = lengan(K, -1, (84 - 4 * a, 206), (80 - 8 * a, 140 + 10 * a), k='open')
     Rr = lengan(K, 1, (218 + 4 * a, 206), (222 + 8 * a, 142 - 10 * a), k='open')
-    daftar.append(tulis(f'kumis_api_{i}', 'kumis', dasar('kumis', 'hot', L, Rr, duduk=True, hot=True, hr=6 + 3 * a)))
+    daftar.append(tulis(f'kumis_api_{i}', 'kumis', dasar('kumis', 'hot', L, Rr, duduk='berdiri', hot=True, hr=6 + 3 * a)))
 
 # kipas mulut (penjelasan): tangan kiri layar mengipas di samping pipi
 for i in range(4):
@@ -286,5 +310,44 @@ ASLI = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'svg')
 for f in sorted(os.listdir(ASLI)):
     open(os.path.join(OUT, 'asli_' + f), 'w').write(rapikan(open(os.path.join(ASLI, f)).read()))
     daftar.append('asli_' + f[:-4])
-json.dump(sorted(daftar), open(os.path.join(OUT, 'daftar.json'), 'w'), indent=0)
 print(len(daftar), 'pose ->', os.path.abspath(OUT))
+
+# ================= KUCING OREN (2D, gaya sama: garis tepi tebal, warna rata) =================
+def kucing(ekor, kedip=False):
+    I = INK
+    L = f'stroke="{I}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
+    ox = 60 + ekor
+    g = ''
+    # ekor (di belakang badan)
+    g += f'<path d="M128,170 C160,168 {150+ekor},128 {ox+100},118" fill="none" stroke="{I}" stroke-width="17" stroke-linecap="round"/>'
+    g += f'<path d="M128,170 C160,168 {150+ekor},128 {ox+100},118" fill="none" stroke="#f29a3a" stroke-width="8" stroke-linecap="round"/>'
+    # badan duduk
+    g += f'<path d="M62,186 C52,150 62,112 100,108 C138,112 148,150 138,186 Z" fill="#f29a3a" {L}/>'
+    g += f'<path d="M84,186 C80,160 86,130 100,128 C114,130 120,160 116,186 Z" fill="#fff4e6"/>'
+    g += f'<path d="M66,150 q8,3 14,0 M64,166 q8,3 15,0 M134,150 q-8,3 -14,0 M136,166 q-8,3 -15,0" stroke="#c96a1c" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    # kaki depan
+    for x in (86, 114):
+        g += f'<ellipse cx="{x}" cy="186" rx="11" ry="7" fill="#fff4e6" {L}/>'
+    # telinga
+    g += f'<path d="M62,62 L58,22 L88,44 Z" fill="#f29a3a" {L}/><path d="M138,62 L142,22 L112,44 Z" fill="#f29a3a" {L}/>'
+    g += '<path d="M64,52 L62,32 L78,44 Z" fill="#f7a1b4"/><path d="M136,52 L138,32 L122,44 Z" fill="#f7a1b4"/>'
+    # kepala
+    g += f'<ellipse cx="100" cy="72" rx="46" ry="38" fill="#f29a3a" {L}/>'
+    g += f'<path d="M86,38 q2,10 0,16 M100,35 v16 M114,38 q-2,10 0,16" stroke="#c96a1c" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    g += f'<ellipse cx="100" cy="88" rx="22" ry="15" fill="#fff4e6"/>'
+    # mata besar mengkilap
+    if kedip:
+        g += f'<path d="M72,72 q9,7 18,0 M110,72 q9,7 18,0" stroke="{I}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    else:
+        for x in (81, 119):
+            g += f'<ellipse cx="{x}" cy="70" rx="10" ry="12" fill="{I}"/><circle cx="{x+3}" cy="65" r="4" fill="#fff"/><circle cx="{x-3}" cy="75" r="2" fill="#fff"/>'
+    g += '<ellipse cx="68" cy="86" rx="8" ry="5" fill="#ff8a8a" opacity=".55"/><ellipse cx="132" cy="86" rx="8" ry="5" fill="#ff8a8a" opacity=".55"/>'
+    g += f'<path d="M95,82 L105,82 L100,88 Z" fill="#e8607a" stroke="{I}" stroke-width="2.5" stroke-linejoin="round"/>'
+    g += f'<path d="M100,88 q-6,8 -12,3 M100,88 q6,8 12,3" stroke="{I}" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    g += f'<path d="M58,84 l-18,-3 M58,90 l-18,3 M142,84 l18,-3 M142,90 l18,3" stroke="{I}" stroke-width="2.5" stroke-linecap="round"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="660" height="600">{g}</svg>'
+
+for i, e in enumerate((0, 8, 14, 8)):
+    open(os.path.join(OUT, f'kucing_{i}.svg'), 'w').write(kucing(e)); daftar.append(f'kucing_{i}')
+open(os.path.join(OUT, 'kucing_kedip.svg'), 'w').write(kucing(8, True)); daftar.append('kucing_kedip')
+json.dump(sorted(daftar), open(os.path.join(OUT, "daftar.json"), "w"), indent=0)

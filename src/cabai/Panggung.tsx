@@ -8,7 +8,7 @@ import {staticFile} from 'remotion';
 import {Dunia, MEJA} from './Dunia';
 import {Model} from './Model';
 import {Cabai3D} from './Cabai3D';
-import {BayanganKaki, TokohSVG, titikLokal} from './TokohSVG';
+import {BINGKAI_KUCING, BayanganKaki, TokohSVG, titikLokal} from './TokohSVG';
 import {Api, ApiKartun, CahayaApi, Gelombang, Keringat, Kilau, Uap} from './Efek';
 import {IBU, KEPALA_KUMIS, KUMIS, PUKUL, bidikan} from './Kamera';
 import {LEVEL, acak, clamp, fase, halus, keluarBack, lerp, levelPada} from './waktu';
@@ -96,7 +96,7 @@ const status = (t: number): Status => {
   const L = `kumis_L${Math.max(1, no)}_`;
   const cabaiDiPiring = (t >= 2.7 && !lv) || (lv !== null && am < MAKAN.tunjuk * 0.25);
 
-  let kumis = kedip(t) ? 'kumis_diam_kedip' : 'kumis_diam';
+  let kumis = kedip(t) ? 'kumis_diam_kedip' : 'kumis_duduk_santai';
   let miring = 0;
   let api = 0;
   let keringat = 0;
@@ -108,18 +108,18 @@ const status = (t: number): Status => {
   if (lv && am < akhirMakan && !(no === 7 && t >= 41)) {
     makan = true;
     if (am < MAKAN.tunjuk) kumis = bingkai(L + 'a', 4, am / MAKAN.tunjuk);
-    else if (am < MAKAN.mulut) kumis = L + 's';
+    else if (am < MAKAN.mulut) kumis = no === 3 ? 'kumis_duduk_sokkuat' : L + 's';
     else if (am < MAKAN.kunyah) kumis = `${L}m${1 + Math.min(2, Math.floor(((am - MAKAN.mulut) / (MAKAN.kunyah - MAKAN.mulut)) * 3))}`;
     else if (am < MAKAN.turun) kumis = am < MAKAN.kunyah + 0.12 ? L + 'm3' : L + 't0';
     else kumis = bingkai(L + 't', 3, (am - MAKAN.turun) / (MAKAN.selesai - MAKAN.turun)).replace(/t(\d)$/, (_, d) => `t${+d + 1}`);
   }
 
   if (!makan) {
-    if (t < 3) kumis = t > 1.6 ? 'kumis_jempol_senang' : kedip(t) ? 'kumis_diam_kedip' : 'kumis_diam';
+    if (t < 3) kumis = t > 1.6 ? 'kumis_jempol_senang' : kedip(t) ? 'kumis_diam_kedip' : 'kumis_duduk_santai';
     else if (no === 1) kumis = a > 2.6 ? (kedip(t) ? 'kumis_jempol_kedip' : 'kumis_jempol_senang') : L + 'a0';
     else if (no === 2) kumis = L + 'a0';
     else if (no === 3) kumis = 'kumis_sok';
-    else if (no === 4) kumis = a > 2.4 && a < 3.4 ? bingkai('kumis_kipas_', 4, ((t * 6) % 1)) : 'kumis_gugup';
+    else if (no === 4) kumis = a > 2.4 && a < 3.4 ? bingkai('kumis_kipas_', 4, ((t * 6) % 1)) : 'kumis_duduk_gugup';
     else if (no === 5 && t < 27) {
       const mulaiApi = lv!.mulai + 2.1;
       api = t >= mulaiApi ? clamp((t - mulaiApi) / 0.2) * (1 - fase(t, 25.9, 26.15)) : 0;
@@ -160,8 +160,9 @@ const status = (t: number): Status => {
     keringat = a > 2.0 ? 1 : 0.3;
     uap = fase(a, 2.0, 2.8) * 0.8;
   } else if (no === 5) {
+    // Level 5 dibuat tenang: tetes besar sedikit (gambar tokoh sudah punya 2 tetes + asap di telinga)
     keringat = t < 27 ? 1 : 0.5;
-    uap = t < 27 ? 1 : 0.6;
+    uap = t < 27 ? 0 : 0.4;
   } else if (no === 6) {
     keringat = a > 2.0 ? 0.8 : 0;
     uap = 1;
@@ -254,16 +255,16 @@ const IsiMeja: React.FC<{t: number; s: Status}> = ({t, s}) => {
 
 // pengunjung warung di latar: Mas Dimas & Neng Rara (lebih kecil, tidak mencuri perhatian)
 const Pengunjung: React.FC<{t: number; kamera: V3}> = ({t, kamera}) => {
-  const daftar: {nama: string; pos: V3; skala: number; geser: number}[] = [
-    {nama: 'dimas', pos: [-2.35, 0, -2.8], skala: 0.9, geser: 0.7},
-    {nama: 'rara', pos: [-1.95, 0, -2.15], skala: 0.88, geser: 2.1},
+  const daftar: {nama: string; pos: V3; skala: number; geser: number; cermin?: boolean}[] = [
+    {nama: 'dimas', pos: [-3.05, 0, -2.25], skala: 0.9, geser: 0.7},
+    {nama: 'rara', pos: [-2.0, 0, -2.0], skala: 0.88, geser: 2.1, cermin: true},
   ];
   return (
     <group>
       {daftar.map((d) => (
         <group key={d.nama}>
-          <TokohSVG pose={kedip(t, d.geser) ? `${d.nama}_kedip` : `${d.nama}_santai`} posisi={d.pos} kamera={kamera} t={t} skala={d.skala} />
-          <BayanganKaki posisi={d.pos} lebar={0.55} dalam={0.32} />
+          <TokohSVG pose={kedip(t, d.geser) ? `${d.nama}_kedip` : `${d.nama}_santai`} posisi={d.pos} kamera={kamera} t={t} skala={d.skala} cermin={d.cermin} />
+          <BayanganKaki posisi={d.pos} lebar={0.6} dalam={0.3} geser={0.08} />
         </group>
       ))}
     </group>
@@ -296,6 +297,32 @@ const Pasca: React.FC<{t: number}> = ({t}) => {
     post.composer.render();
   }, 1);
   return null;
+};
+
+const KUCING: V3 = [-1.65, 0, 3.0];
+
+// Bangku plastik Bang Kumis: ikut menghadap kamera bersama tokoh, tepat di belakang pinggul.
+// Kakinya tegak tepat di belakang betis, jadi tidak pernah terlihat di antara kaki.
+const KursiTokoh: React.FC<{posisi: V3; kamera: V3; tampil: boolean}> = ({posisi, kamera, tampil}) => {
+  if (!tampil) return null;
+  const sudut = Math.atan2(kamera[0] - posisi[0], kamera[2] - posisi[2]);
+  const bahan = <meshPhysicalMaterial color="#e0241b" roughness={0.35} clearcoat={0.6} />;
+  return (
+    <group position={posisi} rotation={[0, sudut, 0]}>
+      <mesh position={[0, 0.37, -0.25]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.17, 0.15, 0.04, 28]} />
+        {bahan}
+      </mesh>
+      {[-0.2, 0.2].map((x) =>
+        [-0.16, -0.32].map((z) => (
+          <mesh key={`${x}${z}`} position={[x * 0.92, 0.18, z]} castShadow>
+            <cylinderGeometry args={[0.018, 0.022, 0.36, 8]} />
+            {bahan}
+          </mesh>
+        )),
+      )}
+    </group>
+  );
 };
 
 export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = ({t, pasca = true}) => {
@@ -348,14 +375,18 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
 
       {/* tokoh */}
       <TokohSVG pose={s.kumis} posisi={KUMIS} kamera={kamera} t={t} urutan={2} warna={warnaKumis} miring={s.miring} />
-      <BayanganKaki posisi={KUMIS} lebar={0.75} dalam={0.45} />
+      <BayanganKaki posisi={KUMIS} lebar={0.8} dalam={0.42} geser={0.1} />
+      <KursiTokoh posisi={KUMIS} kamera={kamera} tampil={!s.kumis.startsWith('kumis_api')} />
       {s.ibu && (
         <>
           <TokohSVG pose={s.ibu} posisi={IBU} kamera={kamera} t={t + 1} urutan={1} warna={t > 23 && t < 27 ? new THREE.Color(1 + 0.08 * nyala, 1, 1 - 0.12 * nyala).getStyle() : '#ffffff'} />
-          <BayanganKaki posisi={IBU} />
+          <BayanganKaki posisi={IBU} lebar={0.65} dalam={0.32} geser={0.08} />
         </>
       )}
       <Pengunjung t={t} kamera={kamera} />
+      {/* kucing oren 2D di latar depan (ekor bergoyang, sesekali berkedip) */}
+      <TokohSVG pose={kedip(t, 0.4) ? 'kucing_kedip' : `kucing_${Math.floor(t * 3) % 4}`} posisi={KUCING} kamera={kamera} t={t} bingkai={BINGKAI_KUCING} napas={0.5} />
+      <BayanganKaki posisi={KUCING} lebar={0.4} dalam={0.2} geser={0.04} />
       {s.roh > 0 && (
         <TokohSVG
           pose={Math.floor(t * 4) % 2 ? 'kumis_roh_1' : 'kumis_roh_0'}
@@ -371,12 +402,16 @@ export const Panggung: React.FC<{t: number; pasca?: boolean; efek?: string}> = (
       )}
 
       {/* efek */}
-      <Api t={t} mulai={23.1} akhir={26.0} mulut={mulut} arah={arahN} kamera={kamera} kuat={0.7} n={80} />
+      {/* Level 5: tanpa partikel api tambahan supaya layar tidak ramai */}
       {lv?.no === 6 && <Api t={t} mulai={36.1} akhir={39.6} mulut={mulut} arah={[arahN[0], 0.5, arahN[2]]} kamera={kamera} kuat={0.4} n={45} />}
       {/* api besar langsung dari mulut: rendah di pipi (mata tidak tertutup), melengkung naik ke kiri atas */}
-      <ApiKartun t={t} kuat={lv?.no === 5 && t < 27 ? s.api : lv?.no === 6 ? s.api * 1.4 : 0} mulut={mulut} kamera={kamera} panjang={lv?.no === 6 ? 0.5 : 0.5} naik={lv?.no === 6 ? 0.5 : 0.05} lengkung={lv?.no === 6 ? 80 : 230} tebal={lv?.no === 6 ? 1 : 1.55} geser={-0.01} />
+      <ApiKartun t={t} kuat={lv?.no === 5 && t < 27 ? s.api : lv?.no === 6 ? s.api * 1.4 : 0} mulut={mulut} kamera={kamera} panjang={lv?.no === 6 ? 0.5 : 0.64} naik={lv?.no === 6 ? 0.5 : -0.02} lengkung={lv?.no === 6 ? 80 : 330} tebal={lv?.no === 6 ? 1 : 1.9} geser={-0.01} />
       <CahayaApi t={t} kuat={s.api} pos={[mulut[0] + arahN[0] * 0.3 + depan[0] * 0.3, mulut[1] - 0.1, mulut[2] + arahN[2] * 0.3 + depan[2] * 0.3]} />
-      <Keringat t={t} mulai={12.7} akhir={41} kepala={KEPALA_KUMIS} kamera={kamera} deras={s.keringat} />
+      {lv?.no === 5 && t < 27 ? (
+        <Keringat t={t} mulai={21} akhir={27} kepala={KEPALA_KUMIS} kamera={kamera} jumlah={2} sebar={0.35} ukuran={0.085} />
+      ) : (
+        <Keringat t={t} mulai={12.7} akhir={41} kepala={KEPALA_KUMIS} kamera={kamera} deras={s.keringat * 0.6} />
+      )}
       <Uap t={t} kuat={s.uap} pos={[KEPALA_KUMIS[0], 1.5, KEPALA_KUMIS[2]]} kamera={kamera} />
       {lv && <Kilau t={t} mulai={lv.mulai} pos={[KUMIS[0] + 0.56, MEJA_Y + 0.15, KUMIS[2] + 0.12]} kamera={kamera} n={14} sebar={0.3} />}
       {PUKUL.map((p) => (

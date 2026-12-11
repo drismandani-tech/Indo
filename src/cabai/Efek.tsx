@@ -162,9 +162,9 @@ export const Api: React.FC<{t: number; mulai: number; akhir: number; mulut: V3; 
 };
 
 // ---------- semburan keringat ----------
-export const Keringat: React.FC<{t: number; mulai: number; akhir: number; kepala: V3; kamera: V3; deras?: number}> = ({t, mulai, akhir, kepala, kamera, deras = 1}) => {
+export const Keringat: React.FC<{t: number; mulai: number; akhir: number; kepala: V3; kamera: V3; deras?: number; jumlah?: number; sebar?: number; ukuran?: number}> = ({t, mulai, akhir, kepala, kamera, deras = 1, jumlah, sebar = 1, ukuran = 0.06}) => {
   if (t < mulai || t > akhir) return null;
-  const n = Math.round(26 * deras);
+  const n = jumlah ?? Math.round(26 * deras);
   const hidup = 0.9;
   const isi: React.ReactNode[] = [];
   for (let i = 0; i < n; i++) {
@@ -173,10 +173,10 @@ export const Keringat: React.FC<{t: number; mulai: number; akhir: number; kepala
     if (t - mulai < umur) continue;
     const sisi = i % 2 ? 1 : -1;
     const a = acak(i, 1);
-    const v: V3 = [sisi * (0.6 + a * 0.9), 1.2 + acak(i, 2) * 1.1, (acak(i, 3) - 0.3) * 0.8];
+    const v: V3 = [sisi * (0.6 + a * 0.9) * sebar, (1.2 + acak(i, 2) * 1.1) * sebar, (acak(i, 3) - 0.3) * 0.8 * sebar];
     const p: V3 = [kepala[0] + sisi * 0.15 + v[0] * umur, kepala[1] + 0.1 + v[1] * umur - 4.9 * umur * umur, kepala[2] + v[2] * umur];
     if (p[1] < 0.77) continue;
-    isi.push(<Stiker key={i} p={p} s={0.06} tex={teksturTetes()} kamera={kamera} rot={-sisi * 0.4} />);
+    isi.push(<Stiker key={i} p={p} s={ukuran} tex={teksturTetes()} kamera={kamera} rot={-sisi * 0.4} />);
   }
   void kamera;
   return <group>{isi}</group>;
@@ -273,7 +273,7 @@ export const ApiKartun: React.FC<{t: number; kuat: number; mulut: V3; kamera: V3
       const L = 1000 * skala * kuat;
       const R = 200 * tebal * skala * (0.6 + 0.4 * kuat);
       const n = 12;
-      const lebar = (u: number) => R * Math.pow(u, 1.15) * (1 - Math.pow(u, 4) * 0.45);
+      const lebar = (u: number) => R * Math.pow(u, 1.15 + 0.5 * (tebal - 1)) * (1 - Math.pow(u, 4) * 0.45) * (1 + 0.4 * (tebal - 1));
       g.beginPath();
       g.moveTo(16, Y0);
       for (let i = 1; i <= n; i++) {

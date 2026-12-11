@@ -563,62 +563,6 @@ export const KursiPlastik: React.FC<{warna?: string; tumpuk?: number} & Omit<Rea
   </group>
 );
 
-// ---------- kucing oren duduk di trotoar ----------
-const Kucing: React.FC<{t: number} & Omit<React.ComponentProps<'group'>, 'children'>> = ({t, ...rest}) => {
-  const bulu = <meshStandardMaterial color="#f29a3a" roughness={0.8} />;
-  const putih = <meshStandardMaterial color="#fff4e6" roughness={0.8} />;
-  const hitam = <meshStandardMaterial color="#1a1a1a" roughness={0.4} />;
-  const kibas = Math.sin(t * 2.4) * 0.35;
-  const toleh = Math.sin(t * 0.7) * 0.25;
-  return (
-    <group {...rest}>
-      <mesh position={[0, 0.13, 0]} scale={[0.13, 0.15, 0.17]} castShadow>
-        <sphereGeometry args={[1, 20, 16]} />
-        {bulu}
-      </mesh>
-      <mesh position={[0, 0.12, 0.1]} scale={[0.08, 0.1, 0.06]}>
-        <sphereGeometry args={[1, 16, 12]} />
-        {putih}
-      </mesh>
-      {[-0.06, 0.06].map((x, i) => (
-        <mesh key={i} position={[x, 0.03, 0.12]} scale={[0.035, 0.03, 0.05]} castShadow>
-          <sphereGeometry args={[1, 12, 8]} />
-          {putih}
-        </mesh>
-      ))}
-      <group position={[0, 0.31, 0.05]} rotation={[0, toleh, 0]}>
-        <mesh scale={[0.1, 0.088, 0.09]} castShadow>
-          <sphereGeometry args={[1, 20, 16]} />
-          {bulu}
-        </mesh>
-        {[-1, 1].map((k) => (
-          <mesh key={k} position={[0.055 * k, 0.08, 0]} rotation={[0, 0, -0.35 * k]} castShadow>
-            <coneGeometry args={[0.035, 0.07, 4]} />
-            {bulu}
-          </mesh>
-        ))}
-        {[-1, 1].map((k) => (
-          <mesh key={k} position={[0.037 * k, 0.012, 0.08]} scale={[0.014, 0.02, 0.01]}>
-            <sphereGeometry args={[1, 10, 8]} />
-            {hitam}
-          </mesh>
-        ))}
-        <mesh position={[0, -0.02, 0.088]} scale={[0.012, 0.009, 0.008]}>
-          <sphereGeometry args={[1, 8, 6]} />
-          <meshStandardMaterial color="#e87a8a" />
-        </mesh>
-      </group>
-      {/* ekor melengkung, bergoyang */}
-      <group position={[0.02, 0.04, -0.15]} rotation={[0, kibas, 0]}>
-        <mesh position={[0.1, 0, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <torusGeometry args={[0.1, 0.022, 8, 16, Math.PI * 0.9]} />
-          {bulu}
-        </mesh>
-      </group>
-    </group>
-  );
-};
-
 // ---------- gerobak bakso ----------
 const GerobakBakso: React.FC<Omit<React.ComponentProps<'group'>, 'children'>> = (props) => {
   const papan = useMemo(() => teksturTeks('BAKSO', '#ffffff', '#1d5fc4', 512, 160), []);
@@ -768,17 +712,14 @@ export const Dunia: React.FC<{t: number}> = ({t}) => {
       <GasMelon position={[1.3, 0, -2.75]} />
       <GasMelon position={[1.58, 0, -2.6]} rotation={[0, 0.6, 0]} />
       <Meja />
-      {/* bangku Bang Kumis (tepat di bawahnya) */}
-      <Kursi position={[-0.75 - 0.22, 0, -1.4 - 0.32]} scale={[1.6, 1.4, 1.6]} />
       <Model src="furniture/trashcan" scale={0.9} position={[-1.35, 0, -3.5]} tint="#7cc63a" />
       <Model src="furniture/cardboardBoxClosed" scale={1.8} position={[1.55, 0, -3.25]} />
       <Model src="survival/bucket" scale={0.8} position={[-0.95, 0, -3.6]} tint="#2f8fe0" />
-      <Motor position={[-2.9, 0, 0.6]} rotation={[0, -1.25, 0]} warna="#d81c2a" />
-      <Motor position={[0.05, 0, 2.8]} rotation={[0, -1.42, 0]} warna="#1d5fc4" />
-      <GerobakBakso position={[-3.2, 0, -2.5]} rotation={[0, -1.3, 0]} />
-      {/* latar depan: kucing oren & kursi plastik bertumpuk */}
-      <Kucing t={t} position={[-0.75, 0, 3.0]} rotation={[0, 0.15, 0]} />
-      <KursiPlastik position={[-1.3, 0, 2.2]} rotation={[0, 0.6, 0]} tumpuk={3} warna="#e0241b" />
+      <Motor position={[-4.6, 0, 0.6]} rotation={[0, -1.25, 0]} warna="#d81c2a" />
+      <Motor position={[-0.2, 0, 2.8]} rotation={[0, -1.42, 0]} warna="#1d5fc4" />
+      <GerobakBakso position={[-4.9, 0, -3.1]} rotation={[0, -1.3, 0]} />
+      {/* latar depan: kursi plastik bertumpuk (kucing 2D ada di Panggung) */}
+      <KursiPlastik position={[-1.95, 0, 2.3]} rotation={[0, 0.6, 0]} tumpuk={3} warna="#e0241b" scale={0.6} />
       <KursiPlastik position={[1.75, 0, 1.2]} rotation={[0, -0.2, 0]} tumpuk={2} warna="#1d6fe0" />
       {[-9, -5.2, 4.6, 9.4, 13].map((x, i) => (
         <UmbulUmbul key={i} t={t} fase={i * 1.7} position={[x, 0, 2.1 + acak(i, 3) * 0.2]} warna={i % 2 ? ['#e8261c', '#ffffff', '#e8261c', '#ffd21f'] : ['#2fa34a', '#ffd21f', '#1d5fc4', '#ffffff']} />

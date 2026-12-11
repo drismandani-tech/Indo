@@ -2,7 +2,7 @@
 // Gambar pose = file SVG di public/karakter/ (dibuat oleh karakter/generator/video.py dari generator asli).
 import React, {Suspense, useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
-import {useLoader} from '@react-three/fiber';
+import {useLoader, useThree} from '@react-three/fiber';
 import {continueRender, delayRender, staticFile} from 'remotion';
 
 type V3 = [number, number, number];
@@ -22,26 +22,95 @@ export const titikLokal = (x: number, y: number, skala = 1): [number, number] =>
 
 // fallback Suspense: tahan render Remotion sampai gambar pose selesai dimuat
 // (handle dibuat di layout effect, bukan saat render, supaya render yang dibuang React tidak meninggalkan handle)
+// Setelah gambar siap, gambar ulang kanvas 3D dulu (advance) baru lepaskan render, supaya tokoh tidak hilang di frame itu.
 const Tunggu: React.FC = () => {
+  const advance = useThree((st) => st.advance);
   useLayoutEffect(() => {
     const h = delayRender('pose tokoh');
-    return () => continueRender(h);
-  }, []);
+    return () => {
+      requestAnimationFrame(() => {
+        advance(performance.now());
+        requestAnimationFrame(() => continueRender(h));
+      });
+    };
+  }, [advance]);
   return null;
 };
 
-const Bidang: React.FC<{pose: string; warna: string; opacity: number; bayangan: boolean; urutan: number}> = ({pose, warna, opacity, bayangan, urutan}) => {
+// Bahan tokoh: warna asli gambar + tint hangat tipis (±8%) + rim light tipis dari arah matahari (kiri atas).
+// Rim hanya di piksel terang dekat tepi yang menghadap matahari, jadi garis tepi hitam & warna asli tetap jelas.
+const VERT = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+const FRAG = /* glsl */ `
+uniform sampler2D map;
+uniform vec3 warna;
+uniform vec3 hangat;
+uniform float opacity;
+uniform float alphaTest;
+uniform vec2 arahRim; // offset uv ke arah matahari
+uniform float kuatRim;
+varying vec2 vUv;
+void main() {
+  vec4 c = texture2D(map, vUv);
+  if (c.a * opacity < alphaTest) discard;
+  vec3 col = c.rgb * warna;
+  col = mix(col, col * hangat, 0.08);
+  // rim: piksel di dalam, tetangga ke arah matahari di luar gambar
+  float luar = 0.0;
+  for (int i = 1; i <= 3; i++) {
+    luar = max(luar, 1.0 - texture2D(map, vUv + arahRim * float(i) / 3.0).a);
+  }
+  float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+  float rim = luar * smoothstep(0.12, 0.3, lum) * c.a * kuatRim;
+  col += vec3(1.0, 0.86, 0.62) * rim;
+  gl_FragColor = vec4(col, c.a * opacity);
+  #include <colorspace_fragment>
+}`;
+
+type Bingkai = {vx: number; vy: number; vw: number; vh: number; kaki: number; skala: number};
+const BINGKAI_TOKOH: Bingkai = {vx: VX, vy: VY, vw: VW, vh: VH, kaki: KAKI, skala: SKALA};
+export const BINGKAI_KUCING: Bingkai = {vx: 0, vy: 0, vw: 220, vh: 200, kaki: 193, skala: 0.0019};
+
+const Bidang: React.FC<{pose: string; warna: string; opacity: number; bayangan: boolean; urutan: number; bingkai: Bingkai}> = ({pose, warna, opacity, bayangan, urutan, bingkai}) => {
   const tex = useLoader(THREE.TextureLoader, staticFile(`karakter/${pose}.svg`));
-  const depth = useMemo(() => {
+  const {depth, mat} = useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     tex.needsUpdate = true;
-    return new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5});
+    const w = (tex.image as HTMLImageElement)?.width || 900;
+    const h = (tex.image as HTMLImageElement)?.height || 1230;
+    const px = 7; // lebar rim dalam piksel tekstur
+    const m = new THREE.ShaderMaterial({
+      uniforms: {
+        map: {value: tex},
+        warna: {value: new THREE.Color('#ffffff')},
+        hangat: {value: new THREE.Color(1.0, 0.93, 0.8)},
+        opacity: {value: 1},
+        alphaTest: {value: 0.35},
+        arahRim: {value: new THREE.Vector2((-px * 0.8) / w, (px * 0.6) / h)},
+        kuatRim: {value: 0.32},
+      },
+      vertexShader: VERT,
+      fragmentShader: FRAG,
+      transparent: true,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    });
+    return {depth: new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5}), mat: m};
   }, [tex]);
+  mat.uniforms.warna.value.set(warna);
+  mat.uniforms.opacity.value = opacity;
+  mat.uniforms.alphaTest.value = opacity < 1 ? 0.02 : 0.35;
+  mat.depthWrite = opacity >= 1;
+  const pw = bingkai.vw * bingkai.skala;
+  const ph = bingkai.vh * bingkai.skala;
   return (
-    <mesh position={[0, PH / 2 - (VY + VH - KAKI) * SKALA, 0]} castShadow={bayangan} customDepthMaterial={depth} renderOrder={urutan}>
-      <planeGeometry args={[PW, PH]} />
-      <meshBasicMaterial map={tex} color={warna} transparent alphaTest={opacity < 1 ? 0.02 : 0.35} opacity={opacity} toneMapped={false} side={THREE.DoubleSide} depthWrite={opacity >= 1} />
+    <mesh position={[0, ph / 2 - (bingkai.vy + bingkai.vh - bingkai.kaki) * bingkai.skala, 0]} castShadow={bayangan} customDepthMaterial={depth} renderOrder={urutan} material={mat}>
+      <planeGeometry args={[pw, ph]} />
     </mesh>
   );
 };
@@ -58,14 +127,16 @@ export const TokohSVG: React.FC<{
   urutan?: number;
   napas?: number; // besar gerak bernapas
   miring?: number;
-}> = ({pose, posisi, kamera, t, skala = 1, warna = '#ffffff', opacity = 1, bayangan = true, urutan = 0, napas = 1, miring = 0}) => {
+  bingkai?: Bingkai;
+  cermin?: boolean; // balik kiri-kanan
+}> = ({pose, posisi, kamera, t, skala = 1, warna = '#ffffff', opacity = 1, bayangan = true, urutan = 0, napas = 1, miring = 0, bingkai = BINGKAI_TOKOH, cermin = false}) => {
   const sudut = Math.atan2(kamera[0] - posisi[0], kamera[2] - posisi[2]);
   const n = 1 + Math.sin(t * 2.3 + posisi[0] * 3) * 0.009 * napas;
   return (
     <group position={posisi} rotation={[0, sudut, 0]}>
-      <group scale={[skala * (2 - n), skala * n, skala]} rotation={[0, 0, miring]}>
+      <group scale={[skala * (2 - n) * (cermin ? -1 : 1), skala * n, skala]} rotation={[0, 0, miring]}>
         <Suspense fallback={<Tunggu />}>
-          <Bidang pose={pose} warna={warna} opacity={opacity} bayangan={bayangan} urutan={urutan} />
+          <Bidang pose={pose} warna={warna} opacity={opacity} bayangan={bayangan} urutan={urutan} bingkai={bingkai} />
         </Suspense>
       </group>
     </group>
@@ -89,8 +160,10 @@ const teksturBlob = () => {
   return _blob;
 };
 
-export const BayanganKaki: React.FC<{posisi: V3; lebar?: number; dalam?: number}> = ({posisi, lebar = 0.6, dalam = 0.35}) => (
-  <mesh position={[posisi[0], posisi[1] + 0.004, posisi[2]]} rotation={[-Math.PI / 2, 0, 0]}>
+// matahari di [-8, 10, 9]: bayangan jatuh sedikit ke kanan-belakang
+const ARAH_BAYANG: [number, number] = [0.8 / Math.hypot(0.8, 0.9), -0.9 / Math.hypot(0.8, 0.9)];
+export const BayanganKaki: React.FC<{posisi: V3; lebar?: number; dalam?: number; geser?: number}> = ({posisi, lebar = 0.6, dalam = 0.35, geser = 0}) => (
+  <mesh position={[posisi[0] + ARAH_BAYANG[0] * geser, posisi[1] + 0.004, posisi[2] + ARAH_BAYANG[1] * geser]} rotation={[-Math.PI / 2, 0, Math.atan2(-ARAH_BAYANG[1], ARAH_BAYANG[0])]}>
     <planeGeometry args={[lebar, dalam]} />
     <meshBasicMaterial map={teksturBlob()} transparent depthWrite={false} toneMapped={false} />
   </mesh>

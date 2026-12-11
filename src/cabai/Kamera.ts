@@ -5,7 +5,7 @@ type V3 = [number, number, number];
 export type Bidikan = {pos: V3; lihat: V3; fov: number; guncang: number; fokus: V3; blur: number};
 
 export const KUMIS: V3 = [-0.75, 0, -1.4]; // Bang Kumis duduk di bangku, meja di kanannya
-export const IBU: V3 = [0.05, 0, -3.35]; // Ibu Sri berdiri di balik etalase
+export const IBU: V3 = [0.0, 0, -3.35]; // Ibu Sri berdiri di balik etalase
 export const KEPALA_KUMIS: V3 = [KUMIS[0], 1.23, KUMIS[2]];
 
 const L = (a: V3, b: V3, p: number): V3 => [lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
@@ -50,9 +50,9 @@ const hentak = (t: number) => {
 
 // Shot lebar: kamera rendah (±1,85 m) di seberang, warung memenuhi layar, kucing & kursi plastik di latar depan
 const LEBAR = (k: number): Kunci => ({
-  pos: [-0.45 + (k % 2 ? 0.2 : -0.2), 1.55, 6.8],
-  lihat: [-0.35, 1.2, -1.8],
-  fov: 50,
+  pos: [k % 2 ? -0.65 : -0.8, 1.55, 7.0],
+  lihat: [k % 2 ? -0.45 : -0.6, 1.2, -1.8],
+  fov: 56,
   blur: 0,
   fokus: [-0.4, 1.0, -1.6],
 });
@@ -67,7 +67,7 @@ const level = (t: number, m: number, akhir: number, k: number, A: Kunci, B: Kunc
 const dasar = (t: number): Bidikan => {
   const K: V3 = [KUMIS[0], 1.0, KUMIS[2]];
   const duo: V3 = [-0.3, 1.02, -2.0];
-  const dekat: V3 = [KUMIS[0] + 0.2, 1.0, KUMIS[2]];
+  const dekat: V3 = [KUMIS[0] + 0.2, 0.82, KUMIS[2]]; // tokoh agak tinggi di layar: pinggang di atas y 68% (teks besar di y 70-76%)
   // 0-3 HOOK: shot lebar warung, lalu dolly masuk
   if (t < 3) return gerak(t, 0.9, 3, LEBAR(0), {pos: [-0.2, 1.55, 3.6], lihat: duo, fov: 42, blur: 0.1, fokus: duo}, halusSekali);
   // 3-7 LV1 (dua tokoh utuh di frame)
@@ -75,15 +75,15 @@ const dasar = (t: number): Bidikan => {
   // 7-11 LV2: dari sisi kanan
   if (t < 11) return level(t, 7, 11, 2, {pos: [0.35, 1.6, 3.3], lihat: duo, fov: 42, blur: 0.12, fokus: duo}, {pos: [0.15, 1.55, 3.0], lihat: duo, fov: 42, blur: 0.12, fokus: duo});
   // 11-16 LV3: push-in ke Bang Kumis dari kiri (Ibu Sri tersembunyi di belakangnya), cabai rawit dipegang di tangkainya
-  if (t < 16) return level(t, 11, 16, 3, {pos: [-2.02, 1.28, 1.6], lihat: dekat, fov: 40, blur: 0.15}, {pos: [-1.92, 1.22, 1.25], lihat: dekat, fov: 40, blur: 0.18});
+  if (t < 16) return level(t, 11, 16, 3, {pos: [-1.95, 1.2, 1.6], lihat: dekat, fov: 40, blur: 0.15}, {pos: [-1.85, 1.15, 1.25], lihat: dekat, fov: 40, blur: 0.18});
   // 16-21 LV4: dari kanan, sudut rendah
   if (t < 21) return level(t, 16, 21, 4, {pos: [0.6, 1.2, 1.4], lihat: dekat, fov: 42, blur: 0.15}, {pos: [0.45, 1.15, 1.1], lihat: dekat, fov: 42, blur: 0.18});
   // 21-27 LV5 KLIMAKS: push-in sampai Bang Kumis ±45% lebar layar, api ke kiri atas, Ibu Sri kaget di kanan
   if (t < 27)
     return level(
       t, 21, 27, 5,
-      {pos: [-0.6, 1.3, 2.25], lihat: [-0.6, 1.02, -1.4], fov: 40, blur: 0.1, guncang: 0.4, fokus: [KUMIS[0], 1.05, KUMIS[2]]},
-      {pos: [-0.59, 1.28, 1.92], lihat: [-0.59, 1.0, -1.4], fov: 40, blur: 0.12, guncang: 1, fokus: [KUMIS[0], 1.05, KUMIS[2]]},
+      {pos: [-0.68, 1.25, 2.85], lihat: [-0.68, 0.88, -1.4], fov: 40, blur: 0.1, guncang: 0.4, fokus: [KUMIS[0], 1.05, KUMIS[2]]},
+      {pos: [-0.68, 1.22, 2.5], lihat: [-0.68, 0.85, -1.4], fov: 40, blur: 0.12, guncang: 1, fokus: [KUMIS[0], 1.05, KUMIS[2]]},
     );
   // 27-34 PENJELASAN: Bang Kumis di kiri layar (lup di kanan atas), Ibu sudah pergi
   if (t < 34) return orbit(t, 27, 34, [KUMIS[0], 0, KUMIS[2]], [3.4, 3.2], [0.12, -0.06], [1.42, 1.38], [K[0] + 0.4, 1.12, K[2]], [42, 41], {blur: 0.15});
