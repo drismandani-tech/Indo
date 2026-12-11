@@ -1,0 +1,36 @@
+# Cari kandidat klip stok Pixabay untuk Shorts "Kamu Tidak Sendirian" (tungau wajah)
+# dan buat lembar kontak. Key Pixabay hanya dari secrets.PIXABAY_API_KEY.
+name: cari-klip
+
+on:
+  # workflow_dispatch hanya bisa dipicu dari branch utama, jadi push file pemicu ini juga menjalankannya
+  push:
+    paths:
+      - 'src/tungau/CARI.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cari:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Cari klip + buat lembar kontak
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python3 scripts/cari-klip.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lembar-kontak-tungau
+          path: out/klip/
+      - name: Pra-rilis (mudah dibuka dari HP)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "klip-tungau-${{ github.run_number }}" out/klip/lembar-kontak.jpg out/klip/kandidat.json \
+            --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
+            --title "Lembar kontak klip: Kamu Tidak Sendirian" \
+            --notes "Kandidat klip Pixabay. Pilih kodenya (A1, B2, ...)."
