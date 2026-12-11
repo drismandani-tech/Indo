@@ -3,3 +3,6 @@ out/
 public/_build/
 .whisper/
 *.log
+
+# Klip stok (diunduh workflow dari stock-manifest.json, tidak di-commit)
+public/stock/

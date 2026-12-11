@@ -1,0 +1,9 @@
+{
+  "keterangan": "Klip stok Pixabay untuk Shorts 'Kamu Tidak Sendirian'. File video TIDAK di-commit; workflow mengunduhnya ke public/stock/<id>.mp4 sebelum render. potong = detik awal dan akhir yang dipakai dari klip asli.",
+  "klip": [
+    {"kode": "A3", "adegan": "mata macro (0-2,5 dtk & 17,5-20 dtk)", "id": 6336, "halaman": "https://pixabay.com/videos/id-6336/", "pembuat": "Pixabay user 3444753", "unduh": "https://cdn.pixabay.com/video/2016/11/12/6336-865412818_large.mp4", "potong": [[4, 6.5], [30, 32.5]]},
+    {"kode": "B1", "adegan": "wajah di cermin (2,5-6,5 dtk)", "id": 42963, "halaman": "https://pixabay.com/videos/id-42963/", "pembuat": "MaxMedyk", "unduh": "https://cdn.pixabay.com/video/2020/06/23/42963-434316724_large.mp4", "potong": [[2, 6]]},
+    {"kode": "C1", "adegan": "kulit wajah close-up (6,5-9 dtk)", "id": 43631, "halaman": "https://pixabay.com/videos/id-43631/", "pembuat": "GreenCardShow", "unduh": "https://cdn.pixabay.com/video/2020/07/02/43631-436237640_large.mp4", "potong": [[3, 5.5]]},
+    {"kode": "D3", "adegan": "lensa mikroskop, jembatan ke tampilan mikroskop (9-10 dtk)", "id": 74254, "halaman": "https://pixabay.com/videos/id-74254/", "pembuat": "PolishSights", "unduh": "https://cdn.pixabay.com/video/2021/05/16/74254-551669383_large.mp4", "potong": [[2, 3]]}
+  ]
+}

@@ -12,6 +12,8 @@ import {Katalog} from './minimarket/Katalog';
 import {MinimarketShort} from './minimarket/MinimarketShort';
 import {ThumbnailMinimarket} from './minimarket/Thumbnail';
 import {DURASI as DURASI_MM, FPS as FPS_MM} from './minimarket/waktu';
+import {TungauShort} from './tungau/TungauShort';
+import {DURASI as DURASI_TG, FPS as FPS_TG} from './tungau/waktu';
 import {CabaiShort} from './cabai/CabaiShort';
 import {DURASI as DURASI_CB, FPS as FPS_CB} from './cabai/waktu';
 
@@ -60,5 +62,7 @@ export const Root: React.FC = () => (
     {/* Shorts "Level Kepedasan Cabai" (50 detik x 60 fps = 3000 frame) */}
     <Composition id="CabaiShort" component={CabaiShort} width={1080} height={1920} fps={FPS_CB} durationInFrames={DURASI_CB * FPS_CB} defaultProps={{dpr: 1}} />
     <Still id="Katalog" component={Katalog} width={1920} height={1440} defaultProps={{grup: 'kota'}} />
+    {/* Shorts "Kamu Tidak Sendirian" (22 detik x 60 fps = 1320 frame) */}
+    <Composition id="TungauShort" component={TungauShort} width={1080} height={1920} fps={FPS_TG} durationInFrames={DURASI_TG} />
   </>
 );
