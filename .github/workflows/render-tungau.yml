@@ -38,7 +38,8 @@ jobs:
           K=$(grep -oE '^komposisi=[A-Za-z]+' src/tungau/RENDER.txt | cut -d= -f2)
           K=${K:-TungauShort}
           echo "KOMP=$K" >> $GITHUB_ENV
-          if [ "$K" = TungauFull ]; then echo "NAMA=tungau-full" >> $GITHUB_ENV; else echo "NAMA=tungau-short" >> $GITHUB_ENV; fi
+          case "$K" in TungauFull) N=tungau-full;; TungauTegak) N=tungau-tegak;; *) N=tungau-short;; esac
+          echo "NAMA=$N" >> $GITHUB_ENV
       - name: Render 3 gambar diam (detik 1, 8, 13)
         if: env.MODE == 'diam'
         run: |
@@ -48,7 +49,7 @@ jobs:
           done
       - name: Lembar sampel klip (1 bingkai per detik)
         if: env.MODE == 'sampel'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q pillow && python3 scripts/sampel-stok.py && mkdir -p out/diam && cp out/sampel/*.jpg out/diam/
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q pillow && SET=$(grep -oE '^set=[a-z]+' src/tungau/RENDER.txt | cut -d= -f2) python3 scripts/sampel-stok.py && mkdir -p out/diam && cp out/sampel/*.jpg out/diam/
       - name: Render video penuh
         if: env.MODE == 'video'
         run: |

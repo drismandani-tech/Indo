@@ -1,5 +1,5 @@
 {
-  "keterangan": "Klip stok Pixabay untuk Shorts 'Kamu Tidak Sendirian'. File video TIDAK di-commit; workflow mengunduhnya ke public/stock/<id>.mp4 sebelum render. potong = detik awal dan akhir yang dipakai dari klip asli.",
+  "keterangan": "Klip stok Pixabay untuk Shorts 'Kamu Tidak Sendirian'. File video TIDAK di-commit; workflow mengunduhnya ke public/stock/<id>.mp4 sebelum render. potong = detik awal dan akhir yang dipakai dari klip asli. set=datar untuk TungauShort/TungauFull, set=tegak untuk TungauTegak.",
   "klip": [
     {
       "kode": "A3",
@@ -17,7 +17,8 @@
           54,
           56.5
         ]
-      ]
+      ],
+      "set": "datar"
     },
     {
       "kode": "B1",
@@ -31,7 +32,8 @@
           13,
           17
         ]
-      ]
+      ],
+      "set": "datar"
     },
     {
       "kode": "C1",
@@ -45,7 +47,8 @@
           13,
           15.5
         ]
-      ]
+      ],
+      "set": "datar"
     },
     {
       "kode": "D3",
@@ -58,6 +61,71 @@
         [
           0,
           1
+        ]
+      ],
+      "set": "datar"
+    },
+    {
+      "set": "tegak",
+      "kode": "A1",
+      "adegan": "wajah/mata close-up (awal & akhir)",
+      "id": 178472,
+      "halaman": "https://pixabay.com/videos/id-178472/",
+      "pembuat": "Acatroxen",
+      "unduh": "https://cdn.pixabay.com/video/2023/08/31/178472-859955927_large.mp4",
+      "potong": [
+        [
+          0.5,
+          3
+        ],
+        [
+          4.5,
+          7
+        ]
+      ]
+    },
+    {
+      "set": "tegak",
+      "kode": "C3",
+      "adegan": "wajah menatap kamera (adegan cermin)",
+      "id": 203733,
+      "halaman": "https://pixabay.com/videos/id-203733/",
+      "pembuat": "mehranbiabani",
+      "unduh": "https://cdn.pixabay.com/video/2024/03/11/203733-922186814_large.mp4",
+      "potong": [
+        [
+          0.5,
+          4.5
+        ]
+      ]
+    },
+    {
+      "set": "tegak",
+      "kode": "C2",
+      "adegan": "perawatan kulit wajah",
+      "id": 204214,
+      "halaman": "https://pixabay.com/videos/id-204214/",
+      "pembuat": "lhernandezph502",
+      "unduh": "https://cdn.pixabay.com/video/2024/03/14/204214-923594173_large.mp4",
+      "potong": [
+        [
+          2,
+          4.5
+        ]
+      ]
+    },
+    {
+      "set": "tegak",
+      "kode": "D1",
+      "adegan": "animasi mikroba (jembatan ke mikroskop)",
+      "id": 321183,
+      "halaman": "https://pixabay.com/videos/id-321183/",
+      "pembuat": "ScienceStuff",
+      "unduh": "https://cdn.pixabay.com/video/2025/12/11/321183_large.mp4",
+      "potong": [
+        [
+          1,
+          2
         ]
       ]
     }

@@ -5,7 +5,10 @@ from PIL import Image, ImageDraw, ImageFont
 m = json.load(open("stock-manifest.json"))
 os.makedirs("out/sampel", exist_ok=True)
 F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+SET = os.environ.get("SET")
 for k in m["klip"]:
+    if SET and k.get("set") != SET:
+        continue
     d = f"out/sampel/{k['id']}"; os.makedirs(d, exist_ok=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"public/stock/{k['id']}.mp4",
                     "-vf", "fps=1,scale=384:216", f"{d}/%03d.png"], check=True)

@@ -1,2 +1,2 @@
-mode=video
-komposisi=TungauFull
+mode=sampel
+set=tegak
