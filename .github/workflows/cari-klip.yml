@@ -21,7 +21,9 @@ jobs:
       - name: Cari klip + buat lembar kontak
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: python3 scripts/cari-klip.py
+        run: |
+          grep -q '^orientasi=potret' src/tungau/CARI.txt && export ORIENTASI=potret
+          python3 scripts/cari-klip.py
       - uses: actions/upload-artifact@v4
         with:
           name: lembar-kontak-tungau

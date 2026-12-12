@@ -13,13 +13,13 @@ if not KEY:
 
 # (kode, nama, kata kunci, tag wajib salah satu)
 ADEGAN = [
-    ("A", "Mata macro", ["eye macro", "eye close up", "human eye", "woman eye close up", "iris eye"],
+    ("A", "Mata macro", ["eye macro", "eye close up", "human eye", "woman eye close up", "iris eye", "eye vertical", "eye"],
      ["eye", "iris", "pupil", "eyes"]),
-    ("B", "Cermin / wajah", ["mirror reflection face", "woman mirror", "man looking mirror", "bathroom mirror face"],
+    ("B", "Cermin / wajah", ["mirror reflection face", "woman mirror", "man looking mirror", "bathroom mirror face", "mirror", "mirror selfie"],
      ["mirror", "reflection"]),
-    ("C", "Pori kulit", ["skin pores macro", "face skin close up", "skin texture macro", "facial skin"],
+    ("C", "Pori kulit", ["skin pores macro", "face skin close up", "skin texture macro", "facial skin", "skin care face", "face close up"],
      ["skin", "pores", "face", "facial", "complexion"]),
-    ("D", "Mikroskop", ["microscope"], ["microscope", "microscopic", "laboratory"]),
+    ("D", "Mikroskop", ["microscope", "laboratory microscope"], ["microscope", "microscopic", "laboratory"]),
 ]
 HEWAN = {"dog", "cat", "frog", "animal", "bird", "snail", "insect", "fish", "horse", "lizard",
          "reptile", "amphibian", "canine", "puppy", "kitten", "cow", "goat", "chameleon", "owl",
@@ -27,6 +27,7 @@ HEWAN = {"dog", "cat", "frog", "animal", "bird", "snail", "insect", "fish", "hor
          "eagle", "monkey", "cattle", "sheep", "snake", "crocodile", "wildlife", "feline"}
 MANUSIA = {"woman", "man", "girl", "boy", "human", "person", "people", "face", "model", "lady"}
 PER_ADEGAN = int(os.environ.get("PER_ADEGAN", "3"))
+POTRET = os.environ.get("ORIENTASI", "") == "potret"  # hanya klip tegak asli (tinggi > lebar)
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) indo-video-bot"}
 
 
@@ -38,7 +39,7 @@ def ambil(url):
 
 def cari(q):
     p = urllib.parse.urlencode({"key": KEY, "q": q, "video_type": "film",
-                                "per_page": 20, "safesearch": "true"})
+                                "per_page": 200 if POTRET else 20, "safesearch": "true"})
     try:
         return json.loads(ambil("https://pixabay.com/api/videos/?" + p)).get("hits", [])
     except Exception as e:  # jangan cetak URL (berisi key)
@@ -54,6 +55,10 @@ def cocok(h, wajib, kode):
     t = tagset(h)
     if t & HEWAN or not (t & set(wajib)):
         return False
+    if POTRET:
+        v = h["videos"].get("large") or h["videos"].get("medium") or {}
+        if not v.get("width") or v.get("height", 0) <= v["width"]:
+            return False
     return kode == "D" or bool(t & MANUSIA)
 
 
@@ -77,7 +82,7 @@ for kode, nama, kata, wajib in ADEGAN:
     hasil[kode] = (nama, daftar[:PER_ADEGAN])
 
 # ---------- lembar kontak ----------
-TW, TH, PAD, LBL, KIRI = 480, 270, 24, 70, 230
+TW, TH, PAD, LBL, KIRI = (300, 533, 24, 70, 230) if POTRET else (480, 270, 24, 70, 230)
 baris = [k for k in hasil if hasil[k][1]]
 W = KIRI + PER_ADEGAN * (TW + PAD) + PAD
 H = 110 + len(baris) * (TH + LBL + PAD) + PAD
@@ -93,7 +98,7 @@ def font(size, bold=True):
     return ImageFont.load_default()
 
 
-d.text((PAD, 30), "KAMU TIDAK SENDIRIAN - pilih kode klip (contoh: A2, B1, C3, D1)",
+d.text((PAD, 30), "KLIP TEGAK - pilih kode (contoh: A2, B1, C3, D1)" if POTRET else "KAMU TIDAK SENDIRIAN - pilih kode klip (contoh: A2, B1, C3, D1)",
        font=font(40), fill=(255, 215, 0))
 kandidat = []
 y = 110
@@ -115,9 +120,9 @@ for kode in baris:
         L = v.get("large") or v.get("medium") or {}
         d.rectangle([x, y, x + 110, y + 60], fill=(255, 215, 0))
         d.text((x + 12, y + 6), k, font=font(44), fill=(0, 0, 0))
-        info = f"id {h['id']}  |  {h.get('duration', 0)} dtk  |  {L.get('width', '?')}x{L.get('height', '?')}"
+        info = (f"id {h['id']} | {h.get('duration', 0)} dtk" if POTRET else f"id {h['id']}  |  {h.get('duration', 0)} dtk  |  {L.get('width', '?')}x{L.get('height', '?')}")
         d.text((x, y + TH + 10), info, font=font(24, False), fill=(230, 230, 230))
-        d.text((x, y + TH + 40), (h.get("tags") or "")[:42], font=font(20, False), fill=(140, 140, 140))
+        d.text((x, y + TH + 40), (h.get("tags") or "")[:26 if POTRET else 42], font=font(20, False), fill=(140, 140, 140))
         kandidat.append({
             "kode": k, "adegan": kode, "id": h["id"], "halaman": h.get("pageURL"),
             "durasi": h.get("duration"), "pembuat": h.get("user"), "tags": h.get("tags"),
