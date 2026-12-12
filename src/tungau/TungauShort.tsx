@@ -10,7 +10,7 @@ import {BATAS_GLITCH, H, NAMA_CHANNEL, PITA_ATAS, PITA_TINGGI as P, POTONG, TEKS
 const FONT = "'Montserrat', sans-serif";
 const KUNING = '#FFD21F';
 
-export const Tata = React.createContext({penuh: false, tinggi: P});
+export const Tata = React.createContext({penuh: false, tinggi: P, tegak: false});
 
 const adaFile = (nama: string) => getStaticFiles().some((s) => s.name === nama);
 
@@ -84,30 +84,31 @@ const CTA: React.FC = () => {
 // ---------- isi pita ----------
 const IsiPita: React.FC = () => {
   const f = useCurrentFrame();
+  const {tegak} = React.useContext(Tata);
+  // tegak = klip portrait asli (TungauTegak)
+  const T = (datar: {id: number; detik: number; asal: string; posisiPenuh: string}, tg: {id: number; detik: number; asal: string}) =>
+    tegak ? {...tg, posisiPenuh: '50% 50%'} : datar;
   const kedip = clamp(1 - Math.abs(f - 1103) / 4) + clamp(1 - Math.abs(f - 1163) / 3); // kelopak "kedip"
   const irisMikro = halus(fase(f, 578, 600));
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Potong r={POTONG.mataA}>
-        <Klip id={6336} detik={48} asal="50% 62%" posisiPenuh="9% 50%" zoom={(t) => lerp(1.08, 1.3, t / 150)} />
+        <Klip {...T({id: 6336, detik: 48, asal: '50% 62%', posisiPenuh: '9% 50%'}, {id: 178472, detik: 0.5, asal: '63% 27%'})} zoom={(t) => lerp(1.08, 1.3, t / 150)} />
       </Potong>
       <Potong r={[POTONG.cermin[0], POTONG.salah[1]]}>
-        <Klip id={42963} detik={13} posisiPenuh="55% 50%" zoom={(t) => lerp(1.0, 1.12, t / 240)} asal="45% 35%" />
+        <Klip {...T({id: 42963, detik: 13, asal: '45% 35%', posisiPenuh: '55% 50%'}, {id: 203733, detik: 0.5, asal: '55% 40%'})} zoom={(t) => lerp(1.0, 1.12, t / 240)} />
         {/* "SALAH." : warna dicabut, gelap */}
         <AbsoluteFill style={{background: '#000', opacity: f >= 330 ? 0.25 + 0.2 * acak(f) : 0}} />
       </Potong>
       <Potong r={POTONG.kulit}>
         <Klip
-          id={43631}
-          detik={13}
-          posisiPenuh="62% 50%"
-          asal="64% 42%"
+          {...T({id: 43631, detik: 13, asal: '64% 42%', posisiPenuh: '62% 50%'}, {id: 204214, detik: 2, asal: '62% 47%'})}
           zoom={(t) => lerp(1.4, 2.0, t / 150) + Math.pow(fase(t, 120, 150), 2) * 0.9}
           blur={(t) => Math.pow(fase(t, 118, 150), 2) * 10}
         />
       </Potong>
       <Potong r={[POTONG.lensa[0], POTONG.lensa[1]]}>
-        <Klip id={74254} detik={0} asal="38% 30%" posisiPenuh="24% 40%" zoom={(t) => lerp(1.1, 2.6, Math.pow(t / 60, 1.6))} />
+        <Klip {...T({id: 74254, detik: 0, asal: '38% 30%', posisiPenuh: '24% 40%'}, {id: 321183, detik: 1, asal: '45% 55%'})} zoom={(t) => lerp(1.1, 2.6, Math.pow(t / 60, 1.6))} />
       </Potong>
       <Sequence from={578} durationInFrames={POTONG.mikro[1] - 578} layout="none">
         <AbsoluteFill style={{clipPath: f < 600 ? `circle(${irisMikro * 75}% at 50% 47%)` : undefined}}>
@@ -115,7 +116,7 @@ const IsiPita: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
       <Potong r={POTONG.mataB}>
-        <Klip id={6336} detik={54} asal="50% 62%" posisiPenuh="91% 50%" zoom={(t) => lerp(1.3, 1.5, t / 150)} />
+        <Klip {...T({id: 6336, detik: 54, asal: '50% 62%', posisiPenuh: '91% 50%'}, {id: 178472, detik: 4.5, asal: '63% 27%'})} zoom={(t) => lerp(1.3, 1.5, t / 150)} />
         <AbsoluteFill style={{background: '#000', clipPath: `inset(0 0 ${100 - kedip * 50}% 0)`}} />
         <AbsoluteFill style={{background: '#000', clipPath: `inset(${100 - kedip * 50}% 0 0 0)`}} />
       </Potong>
@@ -249,7 +250,7 @@ const TeksAtas: React.FC<{f: number}> = ({f}) => {
 };
 
 // ---------- komposisi utama ----------
-export const TungauShort: React.FC<{penuh?: boolean}> = ({penuh = false}) => {
+export const TungauShort: React.FC<{penuh?: boolean; tegak?: boolean}> = ({penuh = false, tegak = false}) => {
   const f = useCurrentFrame();
   const tinggi = penuh ? H : P;
   const k = kekuatanGlitch(f);
@@ -258,7 +259,7 @@ export const TungauShort: React.FC<{penuh?: boolean}> = ({penuh = false}) => {
   const sfxGlitch = getStaticFiles().find((s) => s.name.startsWith('audio/') && /glitch/i.test(s.name));
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <Tata.Provider value={{penuh, tinggi}}>
+      <Tata.Provider value={{penuh, tinggi, tegak}}>
         <div style={{position: 'absolute', left: 0, top: penuh ? 0 : PITA_ATAS, width: W, height: tinggi, overflow: 'hidden'}}>
           <Glitch k={k} f={f}>
             <IsiPita />

@@ -20,3 +20,12 @@ Lisensi: https://pixabay.com/service/license-summary/ — bebas dipakai komersia
 ## Dibuat sendiri
 
 - Tampilan mikroskop, siluet tungau Demodex, efek glitch, dan CTA akhir: dibuat dengan kode (`src/tungau/`).
+
+## Klip tegak (versi TungauTegak) — Pixabay Content License
+
+| Kode | Dipakai untuk | Pembuat | Halaman Pixabay | Detik dipakai |
+|---|---|---|---|---|
+| A1 | Wajah/mata close-up (awal & akhir) | Acatroxen | https://pixabay.com/videos/id-178472/ | 0,5–3 dan 4,5–7 |
+| C3 | Wajah menatap kamera (adegan cermin) | mehranbiabani | https://pixabay.com/videos/id-203733/ | 0,5–4,5 |
+| C2 | Perawatan kulit wajah | lhernandezph502 | https://pixabay.com/videos/id-204214/ | 2–4,5 |
+| D1 | Animasi mikroba | ScienceStuff | https://pixabay.com/videos/id-321183/ | 1–2 |

@@ -65,5 +65,6 @@ export const Root: React.FC = () => (
     {/* Shorts "Kamu Tidak Sendirian" (22 detik x 60 fps = 1320 frame) */}
     <Composition id="TungauShort" component={TungauShort} width={1080} height={1920} fps={FPS_TG} durationInFrames={DURASI_TG} />
     <Composition id="TungauFull" component={TungauShort} width={1080} height={1920} fps={FPS_TG} durationInFrames={DURASI_TG} defaultProps={{penuh: true}} />
+    <Composition id="TungauTegak" component={TungauShort} width={1080} height={1920} fps={FPS_TG} durationInFrames={DURASI_TG} defaultProps={{penuh: true, tegak: true}} />
   </>
 );

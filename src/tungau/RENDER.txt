@@ -1,2 +1,2 @@
-mode=sampel
-set=tegak
+mode=diam
+komposisi=TungauTegak
