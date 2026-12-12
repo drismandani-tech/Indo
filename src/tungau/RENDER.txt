@@ -1,2 +1,2 @@
-mode=diam
+mode=video
 komposisi=TungauTegak
