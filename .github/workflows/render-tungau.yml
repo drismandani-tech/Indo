@@ -35,12 +35,16 @@ jobs:
           M="${{ github.event.inputs.mode }}"
           [ -z "$M" ] && M=$(grep -oE '^mode=[a-z]+' src/tungau/RENDER.txt | cut -d= -f2)
           echo "MODE=${M:-diam}" >> $GITHUB_ENV
+          K=$(grep -oE '^komposisi=[A-Za-z]+' src/tungau/RENDER.txt | cut -d= -f2)
+          K=${K:-TungauShort}
+          echo "KOMP=$K" >> $GITHUB_ENV
+          if [ "$K" = TungauFull ]; then echo "NAMA=tungau-full" >> $GITHUB_ENV; else echo "NAMA=tungau-short" >> $GITHUB_ENV; fi
       - name: Render 3 gambar diam (detik 1, 8, 13)
         if: env.MODE == 'diam'
         run: |
           mkdir -p out/diam
           for d in 1 8 13; do
-            npx remotion still src/index.ts TungauShort out/diam/detik-$d.png --frame=$((d * 60)) --log=error
+            npx remotion still src/index.ts $KOMP out/diam/detik-$d.png --frame=$((d * 60)) --log=error
           done
       - name: Lembar sampel klip (1 bingkai per detik)
         if: env.MODE == 'sampel'
@@ -48,17 +52,18 @@ jobs:
       - name: Render video penuh
         if: env.MODE == 'video'
         run: |
-          npx remotion render src/index.ts TungauShort out/tungau-short.mp4 --codec=h264 --crf=17 --concurrency=2 --log=error
+          npx remotion render src/index.ts $KOMP out/$NAMA.mp4 --codec=h264 --crf=17 --concurrency=2 --log=error
           node --experimental-strip-types scripts/tungau-srt.mjs
+          [ "$NAMA" != tungau-short ] && cp out/tungau-short.srt out/$NAMA.srt
           cp src/tungau/CREDITS.md out/CREDITS.md
-          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate -show_entries format=duration -of compact out/tungau-short.mp4 || true
+          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate -show_entries format=duration -of compact out/$NAMA.mp4 || true
       - uses: actions/upload-artifact@v4
         with:
           name: tungau-${{ env.MODE }}
           path: |
             out/diam/
-            out/tungau-short.mp4
-            out/tungau-short.srt
+            out/tungau-*.mp4
+            out/tungau-*.srt
           if-no-files-found: ignore
       - name: Release (download langsung dari HP)
         env:
@@ -73,7 +78,7 @@ jobs:
               --repo "${{ github.repository }}" --target "${{ github.sha }}" --prerelease \
               --title "Gambar diam: Kamu Tidak Sendirian" --notes "Detik 1, 8, dan 13 untuk dicek sebelum render penuh."
           else
-            gh release create "tungau-short-${{ github.run_number }}" out/tungau-short.mp4 out/tungau-short.srt out/CREDITS.md \
+            gh release create "$NAMA-${{ github.run_number }}" out/$NAMA.mp4 out/$NAMA.srt out/CREDITS.md \
               --repo "${{ github.repository }}" --target "${{ github.sha }}" \
               --title "Shorts: Kamu Tidak Sendirian" --notes "Video final 1080x1920, 60 fps. Tekan file untuk download."
           fi

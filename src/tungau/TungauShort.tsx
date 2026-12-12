@@ -10,13 +10,17 @@ import {BATAS_GLITCH, H, NAMA_CHANNEL, PITA_ATAS, PITA_TINGGI as P, POTONG, TEKS
 const FONT = "'Montserrat', sans-serif";
 const KUNING = '#FFD21F';
 
+export const Tata = React.createContext({penuh: false, tinggi: P});
+
 const adaFile = (nama: string) => getStaticFiles().some((s) => s.name === nama);
 
 // ---------- klip stok ----------
-const Klip: React.FC<{id: number; detik: number; zoom: (f: number) => number; blur?: (f: number) => number; asal?: string}> = ({id, detik, zoom, blur, asal = '50% 50%'}) => {
+const Klip: React.FC<{id: number; detik: number; zoom: (f: number) => number; blur?: (f: number) => number; asal?: string; posisiPenuh?: string}> = ({id, detik, zoom, blur, asal = '50% 50%', posisiPenuh = '50% 50%'}) => {
   const f = useCurrentFrame();
+  const {penuh} = React.useContext(Tata);
+  if (penuh) asal = posisiPenuh;
   const nama = `stock/${id}.mp4`;
-  const gaya: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom(f)})`, transformOrigin: asal, filter: blur ? `blur(${blur(f)}px)` : undefined};
+  const gaya: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: penuh ? posisiPenuh : '50% 50%', transform: `scale(${zoom(f)})`, transformOrigin: asal, filter: blur ? `blur(${blur(f)}px)` : undefined};
   if (!adaFile(nama)) {
     return <div style={{...gaya, background: '#333', color: '#aaa', fontFamily: FONT, fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>klip {id} belum diunduh</div>;
   }
@@ -32,6 +36,7 @@ const Potong: React.FC<{r: readonly [number, number]; children: React.ReactNode}
 // ---------- CTA akhir (desain sendiri) ----------
 const CTA: React.FC = () => {
   const f = useCurrentFrame(); // 0..120
+  const {tinggi} = React.useContext(Tata);
   const masuk = halusSekali(fase(f, 0, 18));
   const tombol = fase(f, 14, 30);
   const pop = tombol < 1 ? 1 - Math.pow(1 - tombol, 3) * Math.cos(tombol * 8) : 1;
@@ -41,7 +46,7 @@ const CTA: React.FC = () => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, #26231c 0%, #0d0d0d 75%)', alignItems: 'center', justifyContent: 'center'}}>
       {/* tungau kecil merayap di pinggir */}
       {[0, 1, 2, 3].map((i) => (
-        <div key={i} style={{position: 'absolute', left: ((i * 290 + f * (1.2 + i * 0.3)) % (W + 200)) - 100, top: i % 2 ? 40 : P - 90, transform: `rotate(${i % 2 ? 180 : 0}deg) scale(0.45)`, opacity: 0.35}}>
+        <div key={i} style={{position: 'absolute', left: ((i * 290 + f * (1.2 + i * 0.3)) % (W + 200)) - 100, top: i % 2 ? 40 + (tinggi - P) * 0.25 : tinggi - 90 - (tinggi - P) * 0.25, transform: `rotate(${i % 2 ? 180 : 0}deg) scale(0.45)`, opacity: 0.35}}>
           <Tungau f={f + i * 20} seed={i + 3} />
         </div>
       ))}
@@ -84,10 +89,10 @@ const IsiPita: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Potong r={POTONG.mataA}>
-        <Klip id={6336} detik={48} asal="50% 62%" zoom={(t) => lerp(1.08, 1.3, t / 150)} />
+        <Klip id={6336} detik={48} asal="50% 62%" posisiPenuh="9% 50%" zoom={(t) => lerp(1.08, 1.3, t / 150)} />
       </Potong>
       <Potong r={[POTONG.cermin[0], POTONG.salah[1]]}>
-        <Klip id={42963} detik={13} zoom={(t) => lerp(1.0, 1.12, t / 240)} asal="45% 35%" />
+        <Klip id={42963} detik={13} posisiPenuh="55% 50%" zoom={(t) => lerp(1.0, 1.12, t / 240)} asal="45% 35%" />
         {/* "SALAH." : warna dicabut, gelap */}
         <AbsoluteFill style={{background: '#000', opacity: f >= 330 ? 0.25 + 0.2 * acak(f) : 0}} />
       </Potong>
@@ -95,13 +100,14 @@ const IsiPita: React.FC = () => {
         <Klip
           id={43631}
           detik={13}
+          posisiPenuh="62% 50%"
           asal="64% 42%"
           zoom={(t) => lerp(1.4, 2.0, t / 150) + Math.pow(fase(t, 120, 150), 2) * 0.9}
           blur={(t) => Math.pow(fase(t, 118, 150), 2) * 10}
         />
       </Potong>
       <Potong r={[POTONG.lensa[0], POTONG.lensa[1]]}>
-        <Klip id={74254} detik={0} asal="38% 30%" zoom={(t) => lerp(1.1, 2.6, Math.pow(t / 60, 1.6))} />
+        <Klip id={74254} detik={0} asal="38% 30%" posisiPenuh="24% 40%" zoom={(t) => lerp(1.1, 2.6, Math.pow(t / 60, 1.6))} />
       </Potong>
       <Sequence from={578} durationInFrames={POTONG.mikro[1] - 578} layout="none">
         <AbsoluteFill style={{clipPath: f < 600 ? `circle(${irisMikro * 75}% at 50% 47%)` : undefined}}>
@@ -109,7 +115,7 @@ const IsiPita: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
       <Potong r={POTONG.mataB}>
-        <Klip id={6336} detik={54} asal="50% 62%" zoom={(t) => lerp(1.3, 1.5, t / 150)} />
+        <Klip id={6336} detik={54} asal="50% 62%" posisiPenuh="91% 50%" zoom={(t) => lerp(1.3, 1.5, t / 150)} />
         <AbsoluteFill style={{background: '#000', clipPath: `inset(0 0 ${100 - kedip * 50}% 0)`}} />
         <AbsoluteFill style={{background: '#000', clipPath: `inset(${100 - kedip * 50}% 0 0 0)`}} />
       </Potong>
@@ -122,7 +128,8 @@ const IsiPita: React.FC = () => {
 // Mikroskop memakai frame global (Sequence mulai di 578)
 const MikroWrap: React.FC = () => {
   const f = useCurrentFrame();
-  return <Mikroskop f={f + 578} />;
+  const {tinggi} = React.useContext(Tata);
+  return <Mikroskop f={f + 578} tinggi={tinggi} />;
 };
 
 // ---------- glitch garis horizontal + RGB split ----------
@@ -217,7 +224,7 @@ const TeksAtas: React.FC<{f: number}> = ({f}) => {
           color: '#fff',
           textAlign: 'center',
           letterSpacing: 1,
-          textShadow: '0 6px 24px rgba(0,0,0,0.6)',
+          textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 6px 24px rgba(0,0,0,0.8)',
         }}
       >
         {baris.map((b, bi) => (
@@ -242,21 +249,30 @@ const TeksAtas: React.FC<{f: number}> = ({f}) => {
 };
 
 // ---------- komposisi utama ----------
-export const TungauShort: React.FC = () => {
+export const TungauShort: React.FC<{penuh?: boolean}> = ({penuh = false}) => {
   const f = useCurrentFrame();
+  const tinggi = penuh ? H : P;
   const k = kekuatanGlitch(f);
   const suara = ['tungau/voice.mp3', 'voice.mp3'].find(adaFile);
   const musik = getStaticFiles().find((s) => s.name.startsWith('audio/') && /musik|music/i.test(s.name));
   const sfxGlitch = getStaticFiles().find((s) => s.name.startsWith('audio/') && /glitch/i.test(s.name));
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <div style={{position: 'absolute', left: 0, top: PITA_ATAS, width: W, height: P, overflow: 'hidden'}}>
-        <Glitch k={k} f={f}>
-          <IsiPita />
-        </Glitch>
-      </div>
+      <Tata.Provider value={{penuh, tinggi}}>
+        <div style={{position: 'absolute', left: 0, top: penuh ? 0 : PITA_ATAS, width: W, height: tinggi, overflow: 'hidden'}}>
+          <Glitch k={k} f={f}>
+            <IsiPita />
+          </Glitch>
+        </div>
+      </Tata.Provider>
+      {penuh ? (
+        <>
+          {/* gelap di atas & bawah supaya teks dan nama channel terbaca */}
+          <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.55) 100%)'}} />
+        </>
+      ) : null}
       <TeksAtas f={f} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: H * 0.9 - 20, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 30, color: '#7a7a7a', letterSpacing: 2}}>{NAMA_CHANNEL}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: H * 0.9 - 20, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 30, color: penuh ? 'rgba(255,255,255,0.7)' : '#7a7a7a', letterSpacing: 2}}>{NAMA_CHANNEL}</div>
       {suara ? <Audio src={staticFile(suara)} /> : null}
       {musik ? <Audio src={musik.src} volume={suara ? 0.126 : 0.35} loop /> : null}
       {sfxGlitch

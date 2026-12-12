@@ -69,9 +69,9 @@ const posMite = (m: Mite, f: number, i: number) => {
   };
 };
 
-const BINTIK = Array.from({length: 46}).map((_, i) => ({
+const BINTIK = Array.from({length: 150}).map((_, i) => ({
   x: acak(i * 3.1) * W,
-  y: acak(i * 5.7 + 2) * P,
+  y: acak(i * 5.7 + 2),
   r: 5 + Math.pow(acak(i * 7.3 + 1), 2) * 55,
   z: acak(i * 2.3 + 9),
   vx: (acak(i * 4.4) - 0.5) * 0.35,
@@ -89,23 +89,26 @@ const fokus = (f: number) => {
 };
 const blurDari = (z: number, f: number) => Math.abs(z - fokus(f)) * 16 + 0.6;
 
-export const Mikroskop: React.FC<{f: number}> = ({f}) => {
+export const Mikroskop: React.FC<{f: number; tinggi?: number}> = ({f, tinggi = P}) => {
+  const ry = tinggi / P;
+  const nBintik = Math.round(46 * ry);
   // zoom ke satu tungau (14,5–17,5 dtk)
   const pz = halusSekali(fase(f, 870, 940));
   const s = lerp(1, 3.6, pz);
-  const m0 = posMite(MITES[0], f, 0);
+  const m0r = posMite(MITES[0], f, 0);
+  const m0 = {...m0r, y: m0r.y * ry};
   const cx = lerp(W / 2, m0.x, pz);
-  const cy = lerp(P / 2, m0.y, pz);
+  const cy = lerp(tinggi / 2, m0.y, pz);
   const label = clamp(fase(f, 935, 960));
   const panjangBar = L * s;
 
   return (
     <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#f4f2ee'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: P, transformOrigin: '0 0', transform: `translate(${W / 2}px, ${P / 2}px) scale(${s}) translate(${-cx}px, ${-cy}px)`}}>
-        {BINTIK.map((b, i) => {
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: tinggi, transformOrigin: '0 0', transform: `translate(${W / 2}px, ${tinggi / 2}px) scale(${s}) translate(${-cx}px, ${-cy}px)`}}>
+        {BINTIK.slice(0, nBintik).map((b, i) => {
           const t = f - 600;
           const x = ((b.x + b.vx * t) % W + W) % W;
-          const y = ((b.y + b.vy * t) % P + P) % P;
+          const y = ((b.y * tinggi + b.vy * t) % tinggi + tinggi) % tinggi;
           return (
             <div
               key={i}
@@ -123,7 +126,8 @@ export const Mikroskop: React.FC<{f: number}> = ({f}) => {
           );
         })}
         {MITES.map((m, i) => {
-          const p = posMite(m, f, i);
+          const p0 = posMite(m, f, i);
+          const p = {...p0, y: p0.y * ry};
           const muncul = clamp(fase(f, 600 + i * 25, 640 + i * 25));
           return (
             <div
@@ -148,7 +152,7 @@ export const Mikroskop: React.FC<{f: number}> = ({f}) => {
       <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 75% 85% at 50% 50%, rgba(255,255,255,0) 55%, rgba(120,112,100,0.35) 85%, rgba(60,55,50,0.6) 100%)'}} />
       {/* label 0,3 mm dengan garis skala */}
       {label > 0 ? (
-        <div style={{position: 'absolute', left: W / 2 - panjangBar / 2, top: P / 2 + 0.13 * L * s + 18, width: panjangBar, opacity: label, transform: `translateY(${(1 - label) * 20}px)`}}>
+        <div style={{position: 'absolute', left: W / 2 - panjangBar / 2, top: tinggi / 2 + 0.13 * L * s + 18, width: panjangBar, opacity: label, transform: `translateY(${(1 - label) * 20}px)`}}>
           <div style={{height: 6, background: '#111', position: 'relative', clipPath: `inset(0 ${(1 - label) * 50}% 0 ${(1 - label) * 50}%)`}}>
             <div style={{position: 'absolute', left: 0, top: -12, width: 6, height: 30, background: '#111'}} />
             <div style={{position: 'absolute', right: 0, top: -12, width: 6, height: 30, background: '#111'}} />
