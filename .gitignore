@@ -1,0 +1,18 @@
+# Rahasia — jangan pernah di-commit
+.env
+.env.*
+*.pem
+*.key
+
+# File stok (footage/audio unduhan) — commit manifest-nya saja
+public/stock/
+stok/
+cache/
+.cache/
+
+# Hasil build/render
+node_modules/
+out/
+dist/
+build/
+*.log
