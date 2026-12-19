@@ -3,16 +3,16 @@
 # Beri jeda kira-kira 1 detik antar kalimat. Simpan hasilnya sebagai kang-ulik.mp3
 # ----------------------------------------
 
-[kaget, cepat] Delapan puluh kilometer. Jalan kaki. Tanpa sandal.
-[ramah] Ini beneran terjadi tiap tahun di Banten.
-[serius] Warga Baduy Dalam pantang naik kendaraan apa pun.
-[heran] Motor, mobil, kereta. Semuanya nggak.
-[kagum] Tiap upacara Seba, mereka jalan ke Rangkasbitung sampai Serang.
-[penasaran] Mbah, kenapa sih?
-[ragu] Kalau dilanggar?
-[berbisik, semangat] Nah, ini yang jarang dibahas.
-[bercerita] Waktu jual madu ke Jakarta, madunya dititip ke Baduy Luar.
-[ramah] Baduy Luar memang boleh naik kendaraan.
-[kagum] Orangnya? Tetap jalan kaki. Seratus tiga puluh lima kilometer.
-[tertawa kecil] Kita lima ratus meter aja udah pesan ojek.
-[mengajak] Kamu kuat jalan kaki berapa kilometer? Tulis di komentar!
+[surprised, fast] Delapan puluh kilometer. Jalan kaki. Tanpa sandal.
+[friendly] Ini beneran terjadi tiap tahun di Banten.
+[serious] Warga Baduy Dalam pantang naik kendaraan apa pun.
+[puzzled] Motor, mobil, kereta. Semuanya nggak.
+[amazed] Tiap upacara Seba, mereka jalan ke Rangkasbitung sampai Serang.
+[curious] Mbah, kenapa sih?
+[hesitant] Kalau dilanggar?
+[whispers, excited] Nah, ini yang jarang dibahas.
+[storytelling] Waktu jual madu ke Jakarta, madunya dititip ke Baduy Luar.
+[friendly] Baduy Luar memang boleh naik kendaraan.
+[amazed] Orangnya? Tetap jalan kaki. Seratus tiga puluh lima kilometer.
+[chuckles] Kita lima ratus meter aja udah pesan ojek.
+[inviting] Kamu kuat jalan kaki berapa kilometer? Tulis di komentar!

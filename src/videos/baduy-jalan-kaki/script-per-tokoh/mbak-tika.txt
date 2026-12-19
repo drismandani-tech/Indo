@@ -3,6 +3,6 @@
 # Beri jeda kira-kira 1 detik antar kalimat. Simpan hasilnya sebagai mbak-tika.mp3
 # ----------------------------------------
 
-[tegas, ramah] Ini bukan mitos, ya.
-[jelas] Sumbernya jurnal Unpad dan UPI, plus liputan ANTARA dan Tirto.
-[ramah] Daftar lengkapnya ada di deskripsi.
+[firm, friendly] Ini bukan mitos, ya.
+[clear] Sumbernya jurnal Unpad dan UPI, plus liputan ANTARA dan Tirto.
+[friendly] Daftar lengkapnya ada di deskripsi.

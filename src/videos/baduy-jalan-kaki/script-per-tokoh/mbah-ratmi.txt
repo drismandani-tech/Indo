@@ -3,8 +3,8 @@
 # Beri jeda kira-kira 1 detik antar kalimat. Simpan hasilnya sebagai mbah-ratmi.mp3
 # ----------------------------------------
 
-[pelan, hangat] Itu pikukuh, Nak. Amanat leluhur.
-[lembut] Isinya hidup sederhana dan menjaga alam.
-[bijak, pelan] Yang panjang jangan dipotong, yang pendek jangan disambung.
-[tenang] Artinya, yang sudah ada jangan diubah-ubah.
-[serius] Bisa dikeluarkan dari Baduy Dalam.
+[slow, warm] Itu pikukuh, Nak. Amanat leluhur.
+[gentle] Isinya hidup sederhana dan menjaga alam.
+[wise, slow] Yang panjang jangan dipotong, yang pendek jangan disambung.
+[calm] Artinya, yang sudah ada jangan diubah-ubah.
+[serious] Bisa dikeluarkan dari Baduy Dalam.
