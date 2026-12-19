@@ -1,0 +1,9 @@
+# MBAH RATMI — 5 kalimat. Nomor = urutan di video (jangan dibacakan).
+# Salin semua kalimat di bawah ke ElevenLabs. Beri jeda kira-kira 1 detik antar kalimat.
+# Simpan hasilnya sebagai mbah-ratmi.mp3
+
+07. [pelan, hangat] Itu pikukuh, Nak. Amanat leluhur.
+08. [lembut] Isinya hidup sederhana dan menjaga alam.
+09. [bijak, pelan] Yang panjang jangan dipotong, yang pendek jangan disambung.
+10. [tenang] Artinya, yang sudah ada jangan diubah-ubah.
+12. [serius] Bisa dikeluarkan dari Baduy Dalam.

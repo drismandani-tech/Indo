@@ -1,0 +1,7 @@
+# MBAK TIKA — 3 kalimat. Nomor = urutan di video (jangan dibacakan).
+# Salin semua kalimat di bawah ke ElevenLabs. Beri jeda kira-kira 1 detik antar kalimat.
+# Simpan hasilnya sebagai mbak-tika.mp3
+
+17. [tegas, ramah] Ini bukan mitos, ya.
+18. [jelas] Sumbernya jurnal Unpad dan UPI, plus liputan ANTARA dan Tirto.
+19. [ramah] Daftar lengkapnya ada di deskripsi.
