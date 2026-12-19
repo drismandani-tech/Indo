@@ -1,0 +1,26 @@
+name: Baduy - timestamp suara (whisper)
+on:
+  push:
+    branches: [claude/project-thread-wiegep]
+    paths: [public/baduy/audio/voiceover.mp3]
+permissions:
+  contents: write
+concurrency: {group: baduy-whisper, cancel-in-progress: true}
+jobs:
+  whisper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+      - run: node scripts/baduy/whisper.mjs
+      - name: Simpan hasil ke branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/videos/baduy-jalan-kaki/whisper-mentah.json
+          git commit -m "Whisper: timestamp per kata voiceover Baduy" || exit 0
+          git push

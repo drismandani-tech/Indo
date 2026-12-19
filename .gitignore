@@ -16,3 +16,4 @@ out/
 dist/
 build/
 *.log
+whisper.cpp/

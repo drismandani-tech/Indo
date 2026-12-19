@@ -9,6 +9,7 @@ import {Angkutan, Daun, GelembungKomentar, Gunting, Hati, HpCentang, JejakKaki, 
 import {PetaIndonesia} from './Peta';
 import {Caption} from './Caption';
 import jangkar from './shot.json';
+import {NamaSfx, Sfx} from './Sfx';
 
 // Baloo 2 (SIL OFL 1.1), disimpan lokal di public/fonts.
 loadFont({family: 'Baloo2', url: staticFile('fonts/Baloo2-ExtraBold.woff2'), weight: '800'});
@@ -100,12 +101,15 @@ type Shot = {
 	baris: number;
 	kata?: number;
 	isi: (d: number) => React.ReactNode;
+	/** SFX tambahan: [nama, frame sejak awal shot] */
+	sfx?: (d: number) => [NamaSfx, number][];
 };
 
 // Jangkar waktu tiap shot ada di shot.json (baris naskah + indeks kata). Isi visualnya di sini.
 const ISI: Shot[] = [
 	{
 		nama: '1a-80km',
+		sfx: () => [['pop-medium-in', 4]],
 		baris: 1,
 		isi: (d) => (
 			<>
@@ -149,6 +153,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '2a-peta-banten',
+		sfx: () => [['pop-medium-in', 30]],
 		baris: 2,
 		kata: 3,
 		isi: () => (
@@ -161,6 +166,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '2b-pantang',
+		sfx: () => [['pop-medium-in', 6]],
 		baris: 3,
 		isi: (d) => (
 			<>
@@ -174,6 +180,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '2c-motor-mobil-kereta',
+		sfx: () => [['notification-error-soft', 6], ['notification-error-soft', 14], ['notification-error-soft', 22]],
 		baris: 4,
 		isi: () => (
 			<>
@@ -210,6 +217,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '3a-seba-rombongan',
+		sfx: () => [['pop-medium-in', 4]],
 		baris: 5,
 		isi: (d) => (
 			<>
@@ -254,6 +262,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '4b-pikukuh',
+		sfx: () => [['pop-medium-in', 4]],
 		baris: 7,
 		isi: (d) => (
 			<>
@@ -267,6 +276,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '4c-sederhana-alam',
+		sfx: (d) => [['pop-medium-in', 6], ['pop-medium-in', Math.round(d * 0.5)]],
 		baris: 8,
 		isi: (d) => (
 			<>
@@ -287,6 +297,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '4d-pepatah-tali',
+		sfx: (d) => [['notification-error-soft', 10], ['notification-error-soft', Math.round(d * 0.45) + 10]],
 		baris: 9,
 		isi: (d) => (
 			<>
@@ -351,6 +362,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '5a-jarang-dibahas',
+		sfx: () => [['pop-medium-in', 4]],
 		baris: 13,
 		isi: (d) => (
 			<>
@@ -408,6 +420,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '6a-bukan-mitos',
+		sfx: () => [['pop-medium-in', 6]],
 		baris: 17,
 		isi: (d) => (
 			<>
@@ -421,6 +434,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '6b-sumber',
+		sfx: (d) => [2, 0.25, 0.5, 0.7].map((p) => ['notification-success-soft', p < 1 ? Math.round(d * p) : p] as [NamaSfx, number]),
 		baris: 18,
 		isi: (d) => (
 			<>
@@ -435,6 +449,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '6c-cek-deskripsi',
+		sfx: () => [['pop-medium-in', 6]],
 		baris: 19,
 		isi: (d) => (
 			<>
@@ -472,6 +487,7 @@ const ISI: Shot[] = [
 	},
 	{
 		nama: '7b-tulis-komentar',
+		sfx: (d) => [['pop-medium-in', Math.round(d * 0.35)]],
 		baris: 21,
 		isi: (d) => (
 			<>
@@ -535,6 +551,10 @@ export const BaduyShort: React.FC<BaduyProps> = ({voiceover, musik}) => {
 					<AwalShot.Provider value={s.from}>
 						<AbsoluteFill style={{overflow: 'hidden'}}>{s.isi(s.durasi)}</AbsoluteFill>
 						<Transisi />
+						{s.from > 0 ? <Sfx nama="whoosh-fast-soft" volume={0.22} /> : null}
+						{(s.sfx?.(s.durasi) ?? []).map(([n, f], i) => (
+							<Sfx key={i} nama={n} mulai={f} volume={0.3} />
+						))}
 					</AwalShot.Provider>
 				</Sequence>
 			))}
