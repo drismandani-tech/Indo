@@ -386,8 +386,8 @@ const ISI: Shot[] = [
 				</Kamera>
 				<FiguranJalan jenis="baduy-dalam-madu-diam" jalan={false} x={330} y={KAKI} tinggi={720} />
 				<FiguranJalan jenis="baduy-luar-diam" jalan={false} x={760} y={KAKI} tinggi={720} balik />
-				<Label teks="Baduy Dalam" y={300} mulai={4} ukuran={60} latar="#F4F1EA" warna={O} />
-				<Label teks="→ titip ke Baduy Luar" y={410} mulai={Math.round(d * 0.4)} ukuran={60} latar="#26232A" />
+				<Label teks="Baduy Dalam" y={230} mulai={4} ukuran={70} latar="#F4F1EA" warna={O} />
+				<Label teks="titip ke Baduy Luar →" y={350} mulai={Math.round(d * 0.4)} ukuran={70} latar="#26232A" />
 			</>
 		),
 	},
@@ -399,7 +399,7 @@ const ISI: Shot[] = [
 				<>
 					<LatarPinggirDesa />
 					<AngkutanJalan durasi={d} />
-					<Label teks="Baduy Luar boleh naik kendaraan" y={240} mulai={4} ukuran={70} latar="#F4F1EA" warna={O} />
+					<Label teks="Baduy Luar: boleh ✓" y={240} mulai={4} ukuran={84} latar="#F4F1EA" warna={O} />
 				</>
 			);
 		},
@@ -428,7 +428,7 @@ const ISI: Shot[] = [
 					<LatarMeja />
 				</Kamera>
 				<Tokoh nama="mbak-tika" wajah="skeptis" x={540} y={KAKI} tinggi={900} masuk />
-				<Label teks="BUKAN MITOS" y={620} mulai={6} ukuran={110} warna="#FFD23F" />
+				<Label teks="BUKAN MITOS" y={230} mulai={6} ukuran={110} warna="#FFD23F" />
 			</>
 		),
 	},
@@ -462,7 +462,7 @@ const ISI: Shot[] = [
 						<HpCentang />
 					</Pop>
 				</SvgPenuh>
-				<Label teks="Sumber lengkap di deskripsi ↓" y={240} mulai={4} ukuran={64} latar="#FFFFFF" warna={O} />
+				<Label teks="Cek deskripsi ↓" y={240} mulai={4} ukuran={84} latar="#FFFFFF" warna={O} />
 			</>
 		),
 	},
@@ -481,7 +481,7 @@ const ISI: Shot[] = [
 						<Motor warna="#3E8E6B" />
 					</Pop>
 				</SvgPenuh>
-				<Label teks="500 m = pesan ojek 😅" y={230} mulai={4} ukuran={72} latar="#FFFFFF" warna={O} />
+				<Label teks="500 m = ojek 😅" y={230} mulai={4} ukuran={84} latar="#FFFFFF" warna={O} />
 			</>
 		),
 	},
@@ -523,6 +523,17 @@ const AngkutanJalan: React.FC<{durasi: number}> = ({durasi}) => {
 	);
 };
 
+/** Shot yang lebih dari 2,8 detik diberi "punch-in" (zoom mendadak) di tengah,
+ * supaya visual tetap berubah tiap 1,5-2,5 detik. */
+const PotongTengah: React.FC<{durasi: number; children: React.ReactNode}> = ({durasi, children}) => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const panjang = durasi > 2.8 * fps;
+	const tengah = Math.round(durasi / 2);
+	const z = panjang && frame >= tengah ? 1.1 : 1;
+	return <AbsoluteFill style={{overflow: 'hidden', scale: String(z), transformOrigin: '50% 40%'}}>{children}</AbsoluteFill>;
+};
+
 /** Kilatan putih singkat + sedikit zoom di awal tiap shot (transisi). */
 const Transisi: React.FC = () => {
 	const frame = useCurrentFrame();
@@ -549,7 +560,7 @@ export const BaduyShort: React.FC<BaduyProps> = ({voiceover, musik}) => {
 			{daftar.map((s) => (
 				<Sequence key={s.nama} name={s.nama} from={s.from} durationInFrames={s.durasi}>
 					<AwalShot.Provider value={s.from}>
-						<AbsoluteFill style={{overflow: 'hidden'}}>{s.isi(s.durasi)}</AbsoluteFill>
+						<PotongTengah durasi={s.durasi}>{s.isi(s.durasi)}</PotongTengah>
 						<Transisi />
 						{s.from > 0 ? <Sfx nama="whoosh-fast-soft" volume={0.22} /> : null}
 						{(s.sfx?.(s.durasi) ?? []).map(([n, f], i) => (

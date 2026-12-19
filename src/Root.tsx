@@ -11,7 +11,7 @@ export const RemotionRoot: React.FC = () => {
 				fps={30}
 				width={1080}
 				height={1920}
-				defaultProps={{voiceover: false, musik: false}}
+				defaultProps={{voiceover: true, musik: false}}
 			/>
 		</Folder>
 	);

@@ -1,4 +1,4 @@
-// Render still di awal setiap adegan (frame awal shot + 10).
+// Render still di awal setiap adegan (frame awal shot + 15).
 // node scripts/baduy/stills.mjs <folder keluaran> [nama-shot,...]
 import {bundle} from '@remotion/bundler';
 import {renderStill, selectComposition} from '@remotion/renderer';
@@ -20,7 +20,7 @@ const comp = await selectComposition({serveUrl, id: 'BaduyJalanKaki', inputProps
 for (const [i, s] of shot.entries()) {
 	if (pilih && !pilih.includes(s.nama)) continue;
 	const from = i === 0 ? 0 : Math.round(mulai(s.baris, s.kata) * fps) - 2;
-	const frame = Math.min(comp.durationInFrames - 1, from + 10);
+	const frame = Math.min(comp.durationInFrames - 1, from + 15);
 	const file = `${out}/${String(i + 1).padStart(2, '0')}-${s.nama}.png`;
 	await renderStill({composition: comp, serveUrl, output: file, frame, inputProps, browserExecutable, chromiumOptions: {gl: 'swangle'}});
 	console.log(file, 'frame', frame);
