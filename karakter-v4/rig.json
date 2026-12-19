@@ -1,0 +1,248 @@
+{
+ "catatan": "Semua file memakai viewBox 0 0 400 640, jadi lapisan dan wajah bisa ditumpuk tepat di posisi yang sama. Titik putar dalam satuan viewBox.",
+ "tokoh": {
+  "kang-ulik": {
+   "lapisan": [
+    "kaki",
+    "ransel",
+    "badan",
+    "lengan-kiri",
+    "lengan-kanan",
+    "kepala",
+    "wajah",
+    "topi"
+   ],
+   "wajah_ditukar": "wajah",
+   "ekspresi": [
+    "senyum",
+    "bicara",
+    "kedip",
+    "kaget",
+    "ketawa",
+    "mikir",
+    "kesal",
+    "sedih",
+    "serius",
+    "skeptis",
+    "ngantuk"
+   ],
+   "titik_putar": {
+    "lengan-kiri": [
+     146,
+     372
+    ],
+    "lengan-kanan": [
+     254,
+     372
+    ],
+    "kepala": [
+     200,
+     326
+    ],
+    "badan": [
+     200,
+     490
+    ],
+    "kaki": [
+     200,
+     478
+    ]
+   }
+  },
+  "mbah-ratmi": {
+   "lapisan": [
+    "kaki",
+    "badan",
+    "lengan-kiri",
+    "lengan-kanan",
+    "kepala",
+    "wajah"
+   ],
+   "wajah_ditukar": "wajah",
+   "ekspresi": [
+    "senyum",
+    "bicara",
+    "kedip",
+    "kaget",
+    "ketawa",
+    "mikir",
+    "kesal",
+    "sedih",
+    "serius",
+    "skeptis",
+    "ngantuk"
+   ],
+   "titik_putar": {
+    "lengan-kiri": [
+     146,
+     372
+    ],
+    "lengan-kanan": [
+     254,
+     372
+    ],
+    "kepala": [
+     200,
+     326
+    ],
+    "badan": [
+     200,
+     490
+    ],
+    "kaki": [
+     200,
+     478
+    ]
+   }
+  },
+  "pak-darto": {
+   "lapisan": [
+    "kaki",
+    "badan",
+    "lengan-kiri",
+    "lengan-kanan",
+    "kepala",
+    "wajah",
+    "topi"
+   ],
+   "wajah_ditukar": "wajah",
+   "ekspresi": [
+    "senyum",
+    "bicara",
+    "kedip",
+    "kaget",
+    "ketawa",
+    "mikir",
+    "kesal",
+    "sedih",
+    "serius",
+    "skeptis",
+    "ngantuk"
+   ],
+   "titik_putar": {
+    "lengan-kiri": [
+     146,
+     372
+    ],
+    "lengan-kanan": [
+     254,
+     372
+    ],
+    "kepala": [
+     200,
+     326
+    ],
+    "badan": [
+     200,
+     490
+    ],
+    "kaki": [
+     200,
+     478
+    ]
+   }
+  },
+  "mbak-tika": {
+   "lapisan": [
+    "kaki",
+    "badan",
+    "lengan-kiri",
+    "lengan-kanan",
+    "kepala",
+    "wajah"
+   ],
+   "wajah_ditukar": "wajah",
+   "ekspresi": [
+    "skeptis",
+    "senyum",
+    "bicara",
+    "kedip",
+    "kaget",
+    "ketawa",
+    "mikir",
+    "kesal",
+    "sedih",
+    "serius",
+    "ngantuk"
+   ],
+   "titik_putar": {
+    "lengan-kiri": [
+     146,
+     372
+    ],
+    "lengan-kanan": [
+     254,
+     372
+    ],
+    "kepala": [
+     200,
+     326
+    ],
+    "badan": [
+     200,
+     490
+    ],
+    "kaki": [
+     200,
+     478
+    ]
+   }
+  },
+  "si-oyen": {
+   "lapisan": [
+    "ekor",
+    "badan",
+    "kaki",
+    "kepala",
+    "wajah",
+    "aksesori"
+   ],
+   "wajah_ditukar": "kepala + wajah (telinga ikut berubah per ekspresi)",
+   "ekspresi": [
+    "senang",
+    "bicara",
+    "kedip",
+    "sok-tahu",
+    "kaget",
+    "ngakak",
+    "ngantuk",
+    "curiga",
+    "kesal"
+   ],
+   "titik_putar": {
+    "kepala": [
+     200,
+     442
+    ],
+    "ekor": [
+     282,
+     558
+    ],
+    "badan": [
+     200,
+     588
+    ]
+   }
+  }
+ },
+ "figuran": [
+  "petani",
+  "ibu-warung",
+  "pekerja",
+  "pemuda",
+  "bapak-sarung"
+ ],
+ "urutan_tumpuk_umum": [
+  "bayangan",
+  "ekor",
+  "kaki",
+  "ransel",
+  "badan",
+  "lengan-kiri",
+  "lengan-kanan",
+  "kepala",
+  "wajah",
+  "topi",
+  "aksesori"
+ ]
+}
