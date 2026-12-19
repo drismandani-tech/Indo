@@ -33,36 +33,42 @@ Penonton harus **melihat** ceritanya, bukan membacanya.
 
 ## 3. Tokoh
 
-- Pakai **hanya** paket `karakter-v4` (gaya Bulat Lidi). Jangan menggambar ulang tokoh, jangan memakai paket v2/v3, dan jangan memakai gambar dari internet.
+- Pakai **hanya** paket `karakter-v5` (gaya Bulat Lidi) dengan komponen `Tokoh.tsx`. Jangan menggambar ulang tokoh, jangan memakai paket v2–v4, dan jangan memakai gambar dari internet.
 - Tokoh mengisi minimal 40% tinggi layar di shot sedang, dan 70% di close-up.
 - **Animasi wajib:**
   - Bernapas: badan naik-turun sekitar 1,5%, siklus 2 detik.
   - Berkedip: setiap 3–5 detik secara acak, selama 3 frame.
-  - Bicara: ganti `senyum`/`bicara` per suku kata sesuai waktu kata.
-  - Ekspresi berubah di kata kunci, minimal satu kali per shot.
+  - Bicara: **hanya lapisan mulut** yang bergerak per suku kata (`levelMulut()`). Mata tidak pernah ikut berganti saat bicara.
+  - Ekspresi mata berubah hanya di kata kunci dan ditahan minimal 0,8 detik, minimal satu kali per shot.
+  - Tokoh yang tidak bicara memakai mulut `diam-<ekspresi>`.
   - Lengan bergerak saat menjelaskan.
 - **Jalan:** tokoh bergeser, badan memantul naik-turun 6 px setiap langkah, dengan sedikit miring ±2°. Kaki tidak perlu dianimasikan terpisah.
 - **Masuk dan keluar frame:** muncul dengan pop atau geser cepat, 6–8 frame, dengan easing.
 
-## 4. Latar 3D
+## 4. Dunia 3D
 
-Latar dibuat 3D sederhana supaya punya kedalaman, cahaya, dan bayangan, sementara tokoh tetap 2D.
+Dunia harus terasa seperti adegan game: tempatnya bisa dikenali, permukaannya bertekstur, dan setiap sudut penuh isi. Tokoh tetap 2D, tapi berdiri **di dalam** dunia itu.
 
-- Pakai `@remotion/three` (React Three Fiber). Bangun set dari bentuk dasar: kotak, silinder, bidang, dan kerucut. Pakai material warna lembut, tanpa tekstur foto.
-- **Pencahayaan:** satu cahaya matahari hangat dengan bayangan lembut, ditambah cahaya langit (hemisphere). Tambahkan kabut tipis supaya benda jauh memudar.
-- **Palet:** warna hangat dan agak pudar, misalnya tanah oranye, hijau zaitun, dan langit krem. Hindari warna neon.
-- **Depth of field:** latar di-blur 4–8 px di shot sedang dan close-up, supaya tokoh menonjol.
-- **Lapisan:**
-  1. Latar 3D.
-  2. Benda di belakang tokoh.
-  3. Tokoh SVG.
-  4. Benda latar depan, seperti daun, pagar, atau bingkai pintu, di-blur sedikit.
-  5. Caption.
-- **Hemat render (penting di laptop tanpa GPU):** setiap set dan sudut kamera di-render **sekali** menjadi gambar diam (`npx remotion still`) ke `public/sets/`. Setelah itu disusun di komposisi 2D biasa. Gerak kamera dibuat dengan geser atau zoom gambar diam itu, dan tiap lapisan digeser beda kecepatan supaya ada efek parallax. Hanya pakai `ThreeCanvas` langsung di dalam video kalau memang butuh gerak kamera 3D sungguhan.
-- Satu set dipakai ulang di banyak shot dengan sudut berbeda. Targetnya 3–5 set per video.
+- **Tekstur PBR di semua permukaan,** dari sumber CC0: Poly Haven dan ambientCG.
+- **Model 3D sungguhan, bukan kotak polos,** dari sumber CC0: Poly Haven, Kenney, dan Quaternius. Model CC-BY boleh dipakai asal kreditnya dicatat. Semua sumber dicatat di `credits.md`.
+- **Cahaya siang alami:** HDRI langit cerah, matahari dengan bayangan cukup tegas, dan tone mapping ACES. Kabut hanya tipis di kejauhan. **Tidak boleh ada latar krem atau polos.** Adegan malam atau senja boleh, asal tetap bertekstur dan penuh isi.
+- **Tempatnya Indonesia yang bisa dikenali,** misalnya rumah genteng, pagar bambu, tiang listrik dan kabelnya, warung, motor, jalan tanah atau aspal, dan daun berserakan.
+- **Kepadatan:** setiap shot punya 3 lapis isi, yaitu depan (di-blur), tengah, dan belakang. Langit maksimal 30% frame, dan tidak boleh ada area kosong lebih dari 25% frame.
+- **Tokoh menyatu dengan dunia:**
+  - ukuran mengikuti perspektif dan kaki menempel di tanah;
+  - ada bayangan kontak searah matahari;
+  - tokoh boleh tertutup sebagian oleh benda di depannya;
+  - warna tokoh diberi tint 5–8% sesuai cahaya set.
+- **Hemat render:**
+  - Kalau Blender terpasang: set dibangun dengan skrip Python Blender dan di-render diam dengan EEVEE.
+  - Kalau tidak: pakai `@remotion/three` dengan glTF, PBR, dan HDRI.
+  - Setiap sudut kamera di-render **sekali** jadi gambar diam ke `public/sets/`. Setelah itu disusun di 2D dengan parallax.
+  - Satu set dipakai ulang di beberapa shot. Targetnya 3–5 set per video.
+- **Depth of field:** latar di-blur 4–8 px di shot sedang dan close-up.
 
 ## 5. Kamera
 
+- Kamera setinggi mata tokoh, lensa 28–40 mm, sudut 3/4 (tidak lurus dari depan). Hindari tampak atas.
 - Setiap shot punya gerak pelan, misalnya push-in 1,00 → 1,06 atau geser 3–5%.
 - **Shake kecil** (2–4 px, 6 frame) di momen kaget atau benturan.
 - **Whip pan** (geser cepat dengan motion blur, 5 frame) maksimal 2 kali per video.

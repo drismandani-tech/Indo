@@ -10,10 +10,10 @@ Kamu adalah tim produksi untuk channel cerita kartun berbahasa Indonesia. Buat s
 Sebelum mulai, baca dulu file-file ini dan ikuti aturannya:
 
 - `BULAT_LIDI_STYLE.md`: aturan tetap gaya visual, cerita, audio, dan monetisasi.
-- `karakter-v4/README.md` dan `karakter-v4/rig.json`: cara memakai tokoh.
+- `karakter-v5/README.md`, `public/karakter/rig.json`, dan `src/Tokoh.tsx`: cara memakai tokoh.
 - `riwayat-video.md`: daftar video yang sudah dibuat. Kalau belum ada, buat file ini.
 
-Gunakan semua alat dan skill yang tersedia. Jalankan `npx remotion skills add` kalau skill Remotion belum terpasang, lalu pakai `/remotion-best-practices`. Pastikan `@remotion/three`, `@remotion/install-whisper-cpp`, dan `ffmpeg` sudah siap. Jangan pakai paket karakter lama (v2/v3) atau gambar dari internet.
+Gunakan semua alat dan skill yang tersedia. Jalankan `npx remotion skills add` kalau skill Remotion belum terpasang, lalu pakai `/remotion-best-practices`. Pastikan `@remotion/three`, `@remotion/install-whisper-cpp`, dan `ffmpeg` sudah siap. Jangan pakai paket karakter lama (v2–v4) atau gambar dari internet.
 
 ## Langkah 1: Riset dan uji topik
 

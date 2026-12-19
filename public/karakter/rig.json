@@ -1,0 +1,498 @@
+{
+ "kang-ulik": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "mbah-ratmi": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "pak-darto": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "mbak-tika": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "figuran-petani": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "figuran-ibu-warung": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "figuran-pekerja": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "figuran-pemuda": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "figuran-bapak-sarung": {
+  "lapisan": [
+   "belakang",
+   "lengan-kiri",
+   "lengan-kanan",
+   "kepala",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "titik_putar_persen": {
+   "lengan-kiri": [
+    36.5,
+    58.1
+   ],
+   "lengan-kanan": [
+    63.5,
+    58.1
+   ],
+   "tubuh": [
+    50,
+    76.6
+   ]
+  },
+  "ekspresi": [
+   "senyum",
+   "bicara",
+   "kedip",
+   "kaget",
+   "ketawa",
+   "mikir",
+   "kesal",
+   "sedih",
+   "serius",
+   "skeptis",
+   "ngantuk"
+  ],
+  "suasana_mulut": {
+   "senyum": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "kaget": "kaget",
+   "ketawa": "ketawa",
+   "mikir": "netral",
+   "kesal": "kesal",
+   "sedih": "sedih",
+   "serius": "netral",
+   "skeptis": "netral",
+   "ngantuk": "netral"
+  }
+ },
+ "si-oyen": {
+  "lapisan": [
+   "belakang",
+   "mata",
+   "mulut",
+   "depan"
+  ],
+  "catatan": "Untuk Oyen, file mata/ sudah berisi kepala dan telinga (telinga ikut berubah per ekspresi).",
+  "titik_putar_persen": {
+   "tubuh": [
+    50,
+    93
+   ]
+  },
+  "ekspresi": [
+   "senang",
+   "bicara",
+   "kedip",
+   "sok-tahu",
+   "kaget",
+   "ngakak",
+   "ngantuk",
+   "curiga",
+   "kesal"
+  ],
+  "suasana_mulut": {
+   "senang": "senang",
+   "bicara": "senang",
+   "kedip": "senang",
+   "sok-tahu": "netral",
+   "kaget": "kaget",
+   "ngakak": "ketawa",
+   "ngantuk": "netral",
+   "curiga": "netral",
+   "kesal": "kesal"
+  }
+ }
+}
