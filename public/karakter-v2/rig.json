@@ -1,0 +1,275 @@
+{
+  "kang-ulik": {
+    "viewBox": "0 0 400 640",
+    "urutan_lapisan": [
+      "bayangan",
+      "ransel",
+      "kaki",
+      "badan",
+      "lengan-kiri",
+      "lengan-kanan-tunjuk | lengan-kanan-santai",
+      "kepala",
+      "wajah-*"
+    ],
+    "titik_putar": {
+      "lengan-kiri": {
+        "x": "33.5%",
+        "y": "48.4%",
+        "px": [
+          134,
+          310
+        ]
+      },
+      "lengan-kanan-tunjuk": {
+        "x": "66.0%",
+        "y": "47.8%",
+        "px": [
+          264,
+          306
+        ]
+      },
+      "lengan-kanan-santai": {
+        "x": "66.0%",
+        "y": "47.8%",
+        "px": [
+          264,
+          306
+        ]
+      },
+      "kepala": {
+        "x": "50.0%",
+        "y": "44.4%",
+        "px": [
+          200,
+          284
+        ]
+      },
+      "wajah-*": {
+        "x": "50.0%",
+        "y": "44.4%",
+        "px": [
+          200,
+          284
+        ]
+      }
+    },
+    "wajah": [
+      "senyum",
+      "kaget",
+      "mikir",
+      "heran",
+      "ketawa",
+      "serius"
+    ]
+  },
+  "mbah-ratmi": {
+    "viewBox": "0 0 400 640",
+    "urutan_lapisan": [
+      "bayangan",
+      "properti",
+      "kaki",
+      "badan",
+      "lengan-kiri",
+      "lengan-kanan",
+      "leher",
+      "kepala",
+      "wajah-*"
+    ],
+    "titik_putar": {
+      "lengan-kiri": {
+        "x": "38.0%",
+        "y": "49.7%",
+        "px": [
+          152,
+          318
+        ]
+      },
+      "lengan-kanan": {
+        "x": "62.5%",
+        "y": "49.7%",
+        "px": [
+          250,
+          318
+        ]
+      },
+      "kepala": {
+        "x": "50.0%",
+        "y": "47.8%",
+        "px": [
+          200,
+          306
+        ]
+      },
+      "wajah-*": {
+        "x": "50.0%",
+        "y": "47.8%",
+        "px": [
+          200,
+          306
+        ]
+      }
+    },
+    "wajah": [
+      "senyum",
+      "kaget",
+      "mikir",
+      "heran",
+      "ketawa",
+      "serius"
+    ]
+  },
+  "pak-kades-darto": {
+    "viewBox": "0 0 400 640",
+    "urutan_lapisan": [
+      "bayangan",
+      "kaki",
+      "badan",
+      "lengan-kiri",
+      "lengan-kanan",
+      "leher",
+      "kepala",
+      "wajah-*"
+    ],
+    "titik_putar": {
+      "lengan-kiri": {
+        "x": "35.0%",
+        "y": "48.8%",
+        "px": [
+          140,
+          312
+        ]
+      },
+      "lengan-kanan": {
+        "x": "65.0%",
+        "y": "48.8%",
+        "px": [
+          260,
+          312
+        ]
+      },
+      "kepala": {
+        "x": "50.0%",
+        "y": "45.3%",
+        "px": [
+          200,
+          290
+        ]
+      },
+      "wajah-*": {
+        "x": "50.0%",
+        "y": "45.3%",
+        "px": [
+          200,
+          290
+        ]
+      }
+    },
+    "wajah": [
+      "senyum",
+      "kaget",
+      "mikir",
+      "heran",
+      "ketawa",
+      "serius"
+    ]
+  },
+  "mbak-tika": {
+    "viewBox": "0 0 400 640",
+    "urutan_lapisan": [
+      "bayangan",
+      "kaki",
+      "badan",
+      "kepala",
+      "wajah-*",
+      "lengan-kiri",
+      "lengan-kanan"
+    ],
+    "titik_putar": {
+      "lengan-kiri": {
+        "x": "37.5%",
+        "y": "50.3%",
+        "px": [
+          150,
+          322
+        ]
+      },
+      "lengan-kanan": {
+        "x": "63.0%",
+        "y": "50.3%",
+        "px": [
+          252,
+          322
+        ]
+      },
+      "kepala": {
+        "x": "50.0%",
+        "y": "46.9%",
+        "px": [
+          200,
+          300
+        ]
+      },
+      "wajah-*": {
+        "x": "50.0%",
+        "y": "46.9%",
+        "px": [
+          200,
+          300
+        ]
+      }
+    },
+    "wajah": [
+      "skeptis",
+      "senyum",
+      "kaget",
+      "mikir",
+      "ketawa",
+      "serius"
+    ]
+  },
+  "si-oyen": {
+    "viewBox": "0 0 640 700",
+    "urutan_lapisan": [
+      "bayangan",
+      "ekor",
+      "badan",
+      "kepala",
+      "wajah-*",
+      "aksesori"
+    ],
+    "titik_putar": {
+      "ekor": {
+        "x": "65.6%",
+        "y": "87.4%",
+        "px": [
+          420,
+          612
+        ]
+      },
+      "kepala": {
+        "x": "50.0%",
+        "y": "62.9%",
+        "px": [
+          320,
+          440
+        ]
+      },
+      "wajah-*": {
+        "x": "50.0%",
+        "y": "62.9%",
+        "px": [
+          320,
+          440
+        ]
+      }
+    },
+    "wajah": [
+      "sok-tahu",
+      "kaget",
+      "ngakak",
+      "ngantuk",
+      "curiga",
+      "kesal"
+    ]
+  }
+}
