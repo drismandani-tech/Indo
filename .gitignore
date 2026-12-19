@@ -19,3 +19,4 @@ build/
 whisper.cpp/
 public/baduy/audio/sumber/
 public/baduy/audio/musik.mp3
+__pycache__/
