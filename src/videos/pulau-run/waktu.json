@@ -1,0 +1,1042 @@
+{
+ "sumber": "whisper",
+ "durasi": 63.09,
+ "kata": [
+  {
+   "teks": "Biji",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 230,
+   "endMs": 450
+  },
+  {
+   "teks": "sekecil",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 450,
+   "endMs": 1230
+  },
+  {
+   "teks": "ini",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 1230,
+   "endMs": 1600
+  },
+  {
+   "teks": "pernah",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 1600,
+   "endMs": 1990
+  },
+  {
+   "teks": "bikin",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 1990,
+   "endMs": 2320
+  },
+  {
+   "teks": "dua",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 2320,
+   "endMs": 2600
+  },
+  {
+   "teks": "negara",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 2600,
+   "endMs": 3170
+  },
+  {
+   "teks": "rebutan",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 3170,
+   "endMs": 3810
+  },
+  {
+   "teks": "satu",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 3810,
+   "endMs": 4170
+  },
+  {
+   "teks": "pulau.",
+   "baris": 1,
+   "tokoh": "kang-ulik",
+   "startMs": 4170,
+   "endMs": 4640
+  },
+  {
+   "teks": "Rebutan",
+   "baris": 2,
+   "tokoh": "si-oyen",
+   "startMs": 4640,
+   "endMs": 5290
+  },
+  {
+   "teks": "kacang?",
+   "baris": 2,
+   "tokoh": "si-oyen",
+   "startMs": 5290,
+   "endMs": 6160
+  },
+  {
+   "teks": "Ini",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 6160,
+   "endMs": 6710
+  },
+  {
+   "teks": "pala,",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 6710,
+   "endMs": 7710
+  },
+  {
+   "teks": "Yen.",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 7710,
+   "endMs": 8240
+  },
+  {
+   "teks": "Pulaunya",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 8240,
+   "endMs": 8830
+  },
+  {
+   "teks": "namanya",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 8830,
+   "endMs": 9350
+  },
+  {
+   "teks": "Run,",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 9350,
+   "endMs": 9600
+  },
+  {
+   "teks": "di",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 9600,
+   "endMs": 9720
+  },
+  {
+   "teks": "Kepulauan",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 9720,
+   "endMs": 10230
+  },
+  {
+   "teks": "Banda,",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 10230,
+   "endMs": 10680
+  },
+  {
+   "teks": "Maluku.",
+   "baris": 3,
+   "tokoh": "kang-ulik",
+   "startMs": 10680,
+   "endMs": 11280
+  },
+  {
+   "teks": "Kecil",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 11280,
+   "endMs": 11660
+  },
+  {
+   "teks": "banget,",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 11660,
+   "endMs": 12400
+  },
+  {
+   "teks": "panjangnya",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 12400,
+   "endMs": 13190
+  },
+  {
+   "teks": "cuma",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 13190,
+   "endMs": 13520
+  },
+  {
+   "teks": "sekitar",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 13520,
+   "endMs": 14080
+  },
+  {
+   "teks": "tiga",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 14080,
+   "endMs": 14310
+  },
+  {
+   "teks": "kilometer.",
+   "baris": 4,
+   "tokoh": "kang-ulik",
+   "startMs": 14310,
+   "endMs": 14560
+  },
+  {
+   "teks": "Dulu,",
+   "baris": 5,
+   "tokoh": "kang-ulik",
+   "startMs": 14560,
+   "endMs": 15400
+  },
+  {
+   "teks": "pala",
+   "baris": 5,
+   "tokoh": "kang-ulik",
+   "startMs": 15400,
+   "endMs": 15480
+  },
+  {
+   "teks": "cuma",
+   "baris": 5,
+   "tokoh": "kang-ulik",
+   "startMs": 15480,
+   "endMs": 15720
+  },
+  {
+   "teks": "tumbuh",
+   "baris": 5,
+   "tokoh": "kang-ulik",
+   "startMs": 15720,
+   "endMs": 16080
+  },
+  {
+   "teks": "di",
+   "baris": 5,
+   "tokoh": "kang-ulik",
+   "startMs": 16080,
+   "endMs": 16220
+  },
+  {
+   "teks": "Banda.",
+   "baris": 5,
+   "tokoh": "kang-ulik",
+   "startMs": 16220,
+   "endMs": 16800
+  },
+  {
+   "teks": "Di",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 16800,
+   "endMs": 16980
+  },
+  {
+   "teks": "Eropa,",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 16980,
+   "endMs": 17350
+  },
+  {
+   "teks": "harganya",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 17350,
+   "endMs": 17850
+  },
+  {
+   "teks": "per",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 17850,
+   "endMs": 17910
+  },
+  {
+   "teks": "timbangan",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 17890,
+   "endMs": 18600
+  },
+  {
+   "teks": "lebih",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 18600,
+   "endMs": 18920
+  },
+  {
+   "teks": "mahal",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 18920,
+   "endMs": 19230
+  },
+  {
+   "teks": "dari",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 19230,
+   "endMs": 19480
+  },
+  {
+   "teks": "emas.",
+   "baris": 6,
+   "tokoh": "kang-ulik",
+   "startMs": 19480,
+   "endMs": 20000
+  },
+  {
+   "teks": "Pedagang",
+   "baris": 7,
+   "tokoh": "kang-ulik",
+   "startMs": 20000,
+   "endMs": 20530
+  },
+  {
+   "teks": "bisa",
+   "baris": 7,
+   "tokoh": "kang-ulik",
+   "startMs": 20530,
+   "endMs": 20800
+  },
+  {
+   "teks": "untung",
+   "baris": 7,
+   "tokoh": "kang-ulik",
+   "startMs": 20800,
+   "endMs": 21200
+  },
+  {
+   "teks": "ribuan",
+   "baris": 7,
+   "tokoh": "kang-ulik",
+   "startMs": 21200,
+   "endMs": 21600
+  },
+  {
+   "teks": "persen.",
+   "baris": 7,
+   "tokoh": "kang-ulik",
+   "startMs": 21600,
+   "endMs": 22240
+  },
+  {
+   "teks": "Inggris",
+   "baris": 8,
+   "tokoh": "kang-ulik",
+   "startMs": 22240,
+   "endMs": 22670
+  },
+  {
+   "teks": "sempat",
+   "baris": 8,
+   "tokoh": "kang-ulik",
+   "startMs": 22670,
+   "endMs": 23030
+  },
+  {
+   "teks": "pegang",
+   "baris": 8,
+   "tokoh": "kang-ulik",
+   "startMs": 23030,
+   "endMs": 23410
+  },
+  {
+   "teks": "Run.",
+   "baris": 8,
+   "tokoh": "kang-ulik",
+   "startMs": 23410,
+   "endMs": 23840
+  },
+  {
+   "teks": "Belanda",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 23840,
+   "endMs": 24260
+  },
+  {
+   "teks": "nggak",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 24260,
+   "endMs": 24560
+  },
+  {
+   "teks": "terima.",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 24560,
+   "endMs": 25120
+  },
+  {
+   "teks": "Mereka",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 25120,
+   "endMs": 25490
+  },
+  {
+   "teks": "mau",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 25490,
+   "endMs": 25680
+  },
+  {
+   "teks": "semua",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 25680,
+   "endMs": 25990
+  },
+  {
+   "teks": "pohon",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 25990,
+   "endMs": 26350
+  },
+  {
+   "teks": "pala",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 26350,
+   "endMs": 26550
+  },
+  {
+   "teks": "di",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 26550,
+   "endMs": 26670
+  },
+  {
+   "teks": "dunia",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 26670,
+   "endMs": 27120
+  },
+  {
+   "teks": "ada",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 27120,
+   "endMs": 27200
+  },
+  {
+   "teks": "di",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 27200,
+   "endMs": 27310
+  },
+  {
+   "teks": "tangan",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 27310,
+   "endMs": 27640
+  },
+  {
+   "teks": "mereka.",
+   "baris": 9,
+   "tokoh": "kang-ulik",
+   "startMs": 27640,
+   "endMs": 28160
+  },
+  {
+   "teks": "Nah,",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 28360,
+   "endMs": 28530
+  },
+  {
+   "teks": "banyak",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 28530,
+   "endMs": 28980
+  },
+  {
+   "teks": "yang",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 28980,
+   "endMs": 29280
+  },
+  {
+   "teks": "bilang,",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 29280,
+   "endMs": 29930
+  },
+  {
+   "teks": "tahun",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 29930,
+   "endMs": 30370
+  },
+  {
+   "teks": "1667",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 30370,
+   "endMs": 31580
+  },
+  {
+   "teks": "Belanda",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 31580,
+   "endMs": 31860
+  },
+  {
+   "teks": "menukar",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 31860,
+   "endMs": 32290
+  },
+  {
+   "teks": "Run",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 32290,
+   "endMs": 32480
+  },
+  {
+   "teks": "dengan",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 32480,
+   "endMs": 32750
+  },
+  {
+   "teks": "Manhattan,",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 32750,
+   "endMs": 33350
+  },
+  {
+   "teks": "New",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 33350,
+   "endMs": 33580
+  },
+  {
+   "teks": "York.",
+   "baris": 10,
+   "tokoh": "kang-ulik",
+   "startMs": 33580,
+   "endMs": 34080
+  },
+  {
+   "teks": "Nggak",
+   "baris": 11,
+   "tokoh": "mbak-tika",
+   "startMs": 34080,
+   "endMs": 34490
+  },
+  {
+   "teks": "persis",
+   "baris": 11,
+   "tokoh": "mbak-tika",
+   "startMs": 34490,
+   "endMs": 34980
+  },
+  {
+   "teks": "begitu,",
+   "baris": 11,
+   "tokoh": "mbak-tika",
+   "startMs": 34980,
+   "endMs": 35630
+  },
+  {
+   "teks": "Kang.",
+   "baris": 11,
+   "tokoh": "mbak-tika",
+   "startMs": 35630,
+   "endMs": 36240
+  },
+  {
+   "teks": "Betul.",
+   "baris": 12,
+   "tokoh": "kang-ulik",
+   "startMs": 36240,
+   "endMs": 36630
+  },
+  {
+   "teks": "Inggris",
+   "baris": 12,
+   "tokoh": "kang-ulik",
+   "startMs": 36630,
+   "endMs": 37030
+  },
+  {
+   "teks": "sudah",
+   "baris": 12,
+   "tokoh": "kang-ulik",
+   "startMs": 37030,
+   "endMs": 37280
+  },
+  {
+   "teks": "merebut",
+   "baris": 12,
+   "tokoh": "kang-ulik",
+   "startMs": 37280,
+   "endMs": 37660
+  },
+  {
+   "teks": "Manhattan",
+   "baris": 12,
+   "tokoh": "kang-ulik",
+   "startMs": 37660,
+   "endMs": 38160
+  },
+  {
+   "teks": "duluan.",
+   "baris": 12,
+   "tokoh": "kang-ulik",
+   "startMs": 38160,
+   "endMs": 38720
+  },
+  {
+   "teks": "Di",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 38720,
+   "endMs": 38920
+  },
+  {
+   "teks": "Perjanjian",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 38920,
+   "endMs": 39390
+  },
+  {
+   "teks": "Breda,",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 39390,
+   "endMs": 39770
+  },
+  {
+   "teks": "aturannya",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 39770,
+   "endMs": 40280
+  },
+  {
+   "teks": "simpel:",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 40280,
+   "endMs": 40880
+  },
+  {
+   "teks": "yang",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 40880,
+   "endMs": 41110
+  },
+  {
+   "teks": "lagi",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 41110,
+   "endMs": 41340
+  },
+  {
+   "teks": "kamu",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 41340,
+   "endMs": 41570
+  },
+  {
+   "teks": "pegang,",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 41570,
+   "endMs": 42020
+  },
+  {
+   "teks": "ya",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 42020,
+   "endMs": 42170
+  },
+  {
+   "teks": "punyamu.",
+   "baris": 13,
+   "tokoh": "kang-ulik",
+   "startMs": 42170,
+   "endMs": 42720
+  },
+  {
+   "teks": "Belanda",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 42720,
+   "endMs": 43170
+  },
+  {
+   "teks": "dapat",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 43170,
+   "endMs": 43490
+  },
+  {
+   "teks": "Run,",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 43490,
+   "endMs": 44000
+  },
+  {
+   "teks": "Inggris",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 44000,
+   "endMs": 44260
+  },
+  {
+   "teks": "tetap",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 44260,
+   "endMs": 44560
+  },
+  {
+   "teks": "di",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 44560,
+   "endMs": 44680
+  },
+  {
+   "teks": "Manhattan.",
+   "baris": 14,
+   "tokoh": "kang-ulik",
+   "startMs": 44680,
+   "endMs": 45440
+  },
+  {
+   "teks": "Belanda",
+   "baris": 15,
+   "tokoh": "si-oyen",
+   "startMs": 45440,
+   "endMs": 46020
+  },
+  {
+   "teks": "rugi",
+   "baris": 15,
+   "tokoh": "si-oyen",
+   "startMs": 46020,
+   "endMs": 46510
+  },
+  {
+   "teks": "dong?",
+   "baris": 15,
+   "tokoh": "si-oyen",
+   "startMs": 46510,
+   "endMs": 47120
+  },
+  {
+   "teks": "Kalau",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 47120,
+   "endMs": 47440
+  },
+  {
+   "teks": "menurutku,",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 47440,
+   "endMs": 48110
+  },
+  {
+   "teks": "waktu",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 48110,
+   "endMs": 48510
+  },
+  {
+   "teks": "itu",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 48510,
+   "endMs": 48640
+  },
+  {
+   "teks": "masuk",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 48640,
+   "endMs": 48940
+  },
+  {
+   "teks": "akal.",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 48940,
+   "endMs": 49440
+  },
+  {
+   "teks": "Manhattan",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 49440,
+   "endMs": 49910
+  },
+  {
+   "teks": "masih",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 49910,
+   "endMs": 50200
+  },
+  {
+   "teks": "kota",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 50200,
+   "endMs": 50460
+  },
+  {
+   "teks": "kecil,",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 50460,
+   "endMs": 50800
+  },
+  {
+   "teks": "pala",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 50800,
+   "endMs": 51090
+  },
+  {
+   "teks": "itu",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 51090,
+   "endMs": 51370
+  },
+  {
+   "teks": "emasnya.",
+   "baris": 16,
+   "tokoh": "kang-ulik",
+   "startMs": 51370,
+   "endMs": 52080
+  },
+  {
+   "teks": "Tapi",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 52080,
+   "endMs": 52340
+  },
+  {
+   "teks": "jangan",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 52340,
+   "endMs": 52720
+  },
+  {
+   "teks": "lupa,",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 52720,
+   "endMs": 53160
+  },
+  {
+   "teks": "monopoli",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 53160,
+   "endMs": 53560
+  },
+  {
+   "teks": "itu",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 53560,
+   "endMs": 53750
+  },
+  {
+   "teks": "dibayar",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 53750,
+   "endMs": 54120
+  },
+  {
+   "teks": "mahal",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 54120,
+   "endMs": 54390
+  },
+  {
+   "teks": "oleh",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 54390,
+   "endMs": 54610
+  },
+  {
+   "teks": "warga",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 54610,
+   "endMs": 54890
+  },
+  {
+   "teks": "Banda",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 54890,
+   "endMs": 55220
+  },
+  {
+   "teks": "sendiri.",
+   "baris": 17,
+   "tokoh": "kang-ulik",
+   "startMs": 55220,
+   "endMs": 55840
+  },
+  {
+   "teks": "Jadi,",
+   "baris": 18,
+   "tokoh": "kang-ulik",
+   "startMs": 55960,
+   "endMs": 56300
+  },
+  {
+   "teks": "nilai",
+   "baris": 18,
+   "tokoh": "kang-ulik",
+   "startMs": 56300,
+   "endMs": 56670
+  },
+  {
+   "teks": "sesuatu",
+   "baris": 18,
+   "tokoh": "kang-ulik",
+   "startMs": 56670,
+   "endMs": 57300
+  },
+  {
+   "teks": "tergantung",
+   "baris": 18,
+   "tokoh": "kang-ulik",
+   "startMs": 57300,
+   "endMs": 57960
+  },
+  {
+   "teks": "zamannya.",
+   "baris": 18,
+   "tokoh": "kang-ulik",
+   "startMs": 57960,
+   "endMs": 58880
+  },
+  {
+   "teks": "Kunci",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 58880,
+   "endMs": 59240
+  },
+  {
+   "teks": "yang",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 59240,
+   "endMs": 59490
+  },
+  {
+   "teks": "rapat,",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 59490,
+   "endMs": 59950
+  },
+  {
+   "teks": "Kang.",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 59950,
+   "endMs": 60480
+  },
+  {
+   "teks": "Siapa",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 60480,
+   "endMs": 60930
+  },
+  {
+   "teks": "tahu",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 60930,
+   "endMs": 61150
+  },
+  {
+   "teks": "naik",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 61150,
+   "endMs": 61450
+  },
+  {
+   "teks": "lagi.",
+   "baris": 19,
+   "tokoh": "si-oyen",
+   "startMs": 61450,
+   "endMs": 62000
+  }
+ ]
+}

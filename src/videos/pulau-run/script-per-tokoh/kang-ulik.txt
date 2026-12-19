@@ -1,0 +1,20 @@
+# KANG ULIK — 15 kalimat (urutan di video: 01, 03, 04, 05, 06, 07, 08, 09, 10, 12, 13, 14, 16, 17, 18)
+# Salin SEMUA baris di bawah garis ke ElevenLabs (tanpa baris yang diawali #).
+# Jeda antar kalimat sudah ada lewat tag [pause] (model Eleven v3/v4). Simpan hasilnya sebagai kang-ulik.mp3
+# ----------------------------------------
+
+[mysterious, slow] Biji sekecil ini pernah bikin dua negara rebutan satu pulau. [pause]
+[chuckles, friendly] Ini pala, Yen. Pulaunya namanya Run, di Kepulauan Banda, Maluku. [pause]
+[amazed] Kecil banget, panjangnya cuma sekitar tiga kilometer. [pause]
+[storytelling] Dulu, pala cuma tumbuh di Banda. [pause]
+[excited] Di Eropa, harganya per timbangan lebih mahal dari emas. [pause]
+[impressed] Pedagang bisa untung ribuan persen. [pause]
+[storytelling] Inggris sempat pegang Run. [pause]
+[dramatic] Belanda nggak terima. Mereka mau semua pohon pala di dunia ada di tangan mereka. [pause]
+[knowing] Nah, banyak yang bilang, tahun seribu enam ratus enam puluh tujuh Belanda menukar Run dengan Manhattan, New York. [pause]
+[agreeing] Betul. Inggris sudah merebut Manhattan duluan. [pause]
+[explaining, clear] Di Perjanjian Breda, aturannya simpel: yang lagi kamu pegang, ya punyamu. [pause]
+[matter-of-fact] Belanda dapat Run, Inggris tetap di Manhattan. [pause]
+[thoughtful] Kalau menurutku, waktu itu masuk akal. Manhattan masih kota kecil, pala itu emasnya. [pause]
+[serious, soft] Tapi jangan lupa, monopoli itu dibayar mahal oleh warga Banda sendiri. [pause]
+[warm] Jadi, nilai sesuatu tergantung zamannya.

@@ -1,0 +1,30 @@
+[
+ {
+  "text": "Nggak",
+  "startMs": 80,
+  "endMs": 440,
+  "timestampMs": 320,
+  "confidence": 0.397639
+ },
+ {
+  "text": " persis",
+  "startMs": 440,
+  "endMs": 920,
+  "timestampMs": 680,
+  "confidence": 0.983732
+ },
+ {
+  "text": " begitu,",
+  "startMs": 920,
+  "endMs": 1620,
+  "timestampMs": 1420,
+  "confidence": 0.966955
+ },
+ {
+  "text": " Kang.",
+  "startMs": 1620,
+  "endMs": 2000,
+  "timestampMs": 1980,
+  "confidence": 0.627931
+ }
+]

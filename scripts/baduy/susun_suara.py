@@ -17,7 +17,7 @@ SCRIPT, SRC, WH, OUT = sys.argv[1:5]
 # (paksa titik potong sebelum baris naskah no_baris, dalam detik file sumber tokoh itu)
 TEMPO = {a.split('=')[0]: float(a.split('=')[1]) for a in sys.argv[5:] if not a.startswith('batas:')}
 PAKSA = {(a.split(':')[1], int(a.split(':')[2].split('=')[0])): float(a.split('=')[1]) for a in sys.argv[5:] if a.startswith('batas:')}
-FILE = {'KANG ULIK': 'kang-ulik', 'MBAH RATMI': 'mbah-ratmi', 'MBAK TIKA': 'mbak-tika'}
+FILE = {'KANG ULIK': 'kang-ulik', 'MBAH RATMI': 'mbah-ratmi', 'MBAK TIKA': 'mbak-tika', 'SI OYEN': 'si-oyen'}
 SR = 44100
 rows = []
 for l in open(SCRIPT, encoding='utf-8'):

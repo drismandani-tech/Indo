@@ -1,0 +1,200 @@
+[
+ {
+  "id": "s01",
+  "mulai": 0,
+  "durasi": 61,
+  "frame": 15
+ },
+ {
+  "id": "s02",
+  "mulai": 61,
+  "durasi": 75,
+  "frame": 76
+ },
+ {
+  "id": "s03",
+  "mulai": 136,
+  "durasi": 45,
+  "frame": 151
+ },
+ {
+  "id": "s04",
+  "mulai": 181,
+  "durasi": 63,
+  "frame": 196
+ },
+ {
+  "id": "s05",
+  "mulai": 244,
+  "durasi": 59,
+  "frame": 259
+ },
+ {
+  "id": "s06",
+  "mulai": 303,
+  "durasi": 65,
+  "frame": 318
+ },
+ {
+  "id": "s07",
+  "mulai": 368,
+  "durasi": 65,
+  "frame": 383
+ },
+ {
+  "id": "s08",
+  "mulai": 433,
+  "durasi": 55,
+  "frame": 448
+ },
+ {
+  "id": "s09",
+  "mulai": 488,
+  "durasi": 45,
+  "frame": 503
+ },
+ {
+  "id": "s10",
+  "mulai": 533,
+  "durasi": 63,
+  "frame": 548
+ },
+ {
+  "id": "s11",
+  "mulai": 596,
+  "durasi": 64,
+  "frame": 611
+ },
+ {
+  "id": "s12",
+  "mulai": 660,
+  "durasi": 45,
+  "frame": 675
+ },
+ {
+  "id": "s13",
+  "mulai": 705,
+  "durasi": 45,
+  "frame": 720
+ },
+ {
+  "id": "s14",
+  "mulai": 750,
+  "durasi": 45,
+  "frame": 765
+ },
+ {
+  "id": "s15",
+  "mulai": 795,
+  "durasi": 52,
+  "frame": 810
+ },
+ {
+  "id": "s16",
+  "mulai": 847,
+  "durasi": 49,
+  "frame": 862
+ },
+ {
+  "id": "s17",
+  "mulai": 896,
+  "durasi": 75,
+  "frame": 911
+ },
+ {
+  "id": "s18",
+  "mulai": 971,
+  "durasi": 49,
+  "frame": 986
+ },
+ {
+  "id": "s19",
+  "mulai": 1020,
+  "durasi": 75,
+  "frame": 1035
+ },
+ {
+  "id": "s21",
+  "mulai": 1095,
+  "durasi": 63,
+  "frame": 1110
+ },
+ {
+  "id": "s22",
+  "mulai": 1158,
+  "durasi": 65,
+  "frame": 1173
+ },
+ {
+  "id": "s23",
+  "mulai": 1223,
+  "durasi": 48,
+  "frame": 1238
+ },
+ {
+  "id": "s24",
+  "mulai": 1271,
+  "durasi": 45,
+  "frame": 1286
+ },
+ {
+  "id": "s25",
+  "mulai": 1316,
+  "durasi": 45,
+  "frame": 1331
+ },
+ {
+  "id": "s26",
+  "mulai": 1361,
+  "durasi": 49,
+  "frame": 1376
+ },
+ {
+  "id": "s27",
+  "mulai": 1410,
+  "durasi": 65,
+  "frame": 1425
+ },
+ {
+  "id": "s28",
+  "mulai": 1475,
+  "durasi": 45,
+  "frame": 1490
+ },
+ {
+  "id": "s29",
+  "mulai": 1520,
+  "durasi": 45,
+  "frame": 1535
+ },
+ {
+  "id": "s30",
+  "mulai": 1565,
+  "durasi": 63,
+  "frame": 1580
+ },
+ {
+  "id": "s31",
+  "mulai": 1628,
+  "durasi": 60,
+  "frame": 1643
+ },
+ {
+  "id": "s32",
+  "mulai": 1688,
+  "durasi": 75,
+  "frame": 1703
+ },
+ {
+  "id": "s33",
+  "mulai": 1763,
+  "durasi": 55,
+  "frame": 1778
+ },
+ {
+  "id": "s34",
+  "mulai": 1818,
+  "durasi": 75,
+  "frame": 1833
+ }
+]

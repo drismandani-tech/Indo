@@ -1,0 +1,24 @@
+# Naskah suara: Pulau Run, bukan "ditukar" Manhattan
+# Format: TOKOH: [tag suara ElevenLabs, bahasa Inggris] kalimat
+# Angka ditulis dengan huruf supaya dibaca benar oleh suara AI. Di caption tetap ditulis angka.
+# 148 kata, perkiraan 55-60 detik.
+
+KANG ULIK: [mysterious, slow] Biji sekecil ini pernah bikin dua negara rebutan satu pulau.
+SI OYEN: [curious, playful] Rebutan kacang?
+KANG ULIK: [chuckles, friendly] Ini pala, Yen. Pulaunya namanya Run, di Kepulauan Banda, Maluku.
+KANG ULIK: [amazed] Kecil banget, panjangnya cuma sekitar tiga kilometer.
+KANG ULIK: [storytelling] Dulu, pala cuma tumbuh di Banda.
+KANG ULIK: [excited] Di Eropa, harganya per timbangan lebih mahal dari emas.
+KANG ULIK: [impressed] Pedagang bisa untung ribuan persen.
+KANG ULIK: [storytelling] Inggris sempat pegang Run.
+KANG ULIK: [dramatic] Belanda nggak terima. Mereka mau semua pohon pala di dunia ada di tangan mereka.
+KANG ULIK: [knowing] Nah, banyak yang bilang, tahun seribu enam ratus enam puluh tujuh Belanda menukar Run dengan Manhattan, New York.
+MBAK TIKA: [firm, friendly] Nggak persis begitu, Kang.
+KANG ULIK: [agreeing] Betul. Inggris sudah merebut Manhattan duluan.
+KANG ULIK: [explaining, clear] Di Perjanjian Breda, aturannya simpel: yang lagi kamu pegang, ya punyamu.
+KANG ULIK: [matter-of-fact] Belanda dapat Run, Inggris tetap di Manhattan.
+SI OYEN: [smug] Belanda rugi dong?
+KANG ULIK: [thoughtful] Kalau menurutku, waktu itu masuk akal. Manhattan masih kota kecil, pala itu emasnya.
+KANG ULIK: [serious, soft] Tapi jangan lupa, monopoli itu dibayar mahal oleh warga Banda sendiri.
+KANG ULIK: [warm] Jadi, nilai sesuatu tergantung zamannya.
+SI OYEN: [whispers, cheeky] Kunci yang rapat, Kang. Siapa tahu naik lagi.

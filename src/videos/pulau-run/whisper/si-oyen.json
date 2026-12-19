@@ -1,0 +1,93 @@
+[
+ {
+  "text": "Rebutan",
+  "startMs": 140,
+  "endMs": 730,
+  "timestampMs": 260,
+  "confidence": 0.801975
+ },
+ {
+  "text": " kacang?",
+  "startMs": 730,
+  "endMs": 1480,
+  "timestampMs": 920,
+  "confidence": 0.843805
+ },
+ {
+  "text": " Belanda",
+  "startMs": 1480,
+  "endMs": 2290,
+  "timestampMs": 2040,
+  "confidence": 0.673173
+ },
+ {
+  "text": " rugi",
+  "startMs": 2290,
+  "endMs": 2750,
+  "timestampMs": 2580,
+  "confidence": 0.959319
+ },
+ {
+  "text": " dong.",
+  "startMs": 2750,
+  "endMs": 3480,
+  "timestampMs": 3240,
+  "confidence": 0.937818
+ },
+ {
+  "text": " Kunci",
+  "startMs": 3480,
+  "endMs": 3810,
+  "timestampMs": 3800,
+  "confidence": 0.768488
+ },
+ {
+  "text": " yang",
+  "startMs": 3810,
+  "endMs": 4060,
+  "timestampMs": 4120,
+  "confidence": 0.264633
+ },
+ {
+  "text": " rapat,",
+  "startMs": 4060,
+  "endMs": 4540,
+  "timestampMs": 4440,
+  "confidence": 0.964644
+ },
+ {
+  "text": " Kang.",
+  "startMs": 4540,
+  "endMs": 5000,
+  "timestampMs": 5000,
+  "confidence": 0.475993
+ },
+ {
+  "text": " Siapa",
+  "startMs": 5000,
+  "endMs": 5520,
+  "timestampMs": 5400,
+  "confidence": 0.971601
+ },
+ {
+  "text": " tau",
+  "startMs": 5520,
+  "endMs": 5830,
+  "timestampMs": 5780,
+  "confidence": 0.592402
+ },
+ {
+  "text": " naik",
+  "startMs": 5830,
+  "endMs": 6250,
+  "timestampMs": 5920,
+  "confidence": 0.969936
+ },
+ {
+  "text": " lagi.",
+  "startMs": 6250,
+  "endMs": 7000,
+  "timestampMs": 6580,
+  "confidence": 0.998772
+ }
+]

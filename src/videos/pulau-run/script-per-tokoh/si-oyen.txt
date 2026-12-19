@@ -1,0 +1,8 @@
+# SI OYEN — 3 kalimat (urutan di video: 02, 15, 19)
+# Salin SEMUA baris di bawah garis ke ElevenLabs (tanpa baris yang diawali #).
+# Jeda antar kalimat sudah ada lewat tag [pause] (model Eleven v3/v4). Simpan hasilnya sebagai si-oyen.mp3
+# ----------------------------------------
+
+[curious, playful] Rebutan kacang? [pause]
+[smug] Belanda rugi dong? [pause]
+[whispers, cheeky] Kunci yang rapat, Kang. Siapa tahu naik lagi.

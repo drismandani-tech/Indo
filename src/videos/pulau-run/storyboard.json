@@ -1,0 +1,513 @@
+{
+ "catatan": "Waktu masih perkiraan; diganti dengan timestamp whisper setelah suara jadi.",
+ "sets": {
+  "S1": "pantai Pulau Run",
+  "S2": "kebun pala Banda",
+  "S3": "gudang dagang rempah",
+  "S4": "ruang perundingan Breda",
+  "S5": "kota kecil tepi sungai (Manhattan 1660-an)"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "mulai": 0.0,
+   "selesai": 1.8,
+   "baris": 1,
+   "narasi": "Biji sekecil ini pernah",
+   "jenis": "sorotan benda",
+   "set": "S1",
+   "sudut": "rendah, dekat batu datar",
+   "kamera": "push-in 1.00→1.08",
+   "tokoh": [],
+   "benda": "kotak besi kecil terbuka, satu biji pala berkilau",
+   "sfx": "klik kunci + kilau"
+  },
+  {
+   "id": "s02",
+   "mulai": 1.8,
+   "selesai": 3.6,
+   "baris": 1,
+   "narasi": "bikin dua negara rebutan satu pulau.",
+   "jenis": "sedang",
+   "set": "S1",
+   "sudut": "setinggi mata",
+   "kamera": "geser kiri 4%",
+   "tokoh": [
+    "kang-ulik tengah: serius→mikir, lengan kanan angkat biji",
+    "si-oyen kanan bawah: curiga"
+   ],
+   "benda": "biji pala di tangan",
+   "sfx": "ombak pelan (ambient)"
+  },
+  {
+   "id": "s03",
+   "mulai": 3.6,
+   "selesai": 5.2,
+   "baris": 2,
+   "narasi": "Rebutan kacang?",
+   "jenis": "close-up reaksi",
+   "set": "S1",
+   "sudut": "setinggi Oyen",
+   "kamera": "push-in 1.00→1.06",
+   "tokoh": [
+    "si-oyen: sok-tahu→bicara"
+   ],
+   "benda": "",
+   "sfx": "pop"
+  },
+  {
+   "id": "s04",
+   "mulai": 5.2,
+   "selesai": 7.2,
+   "baris": 3,
+   "narasi": "Ini pala, Yen.",
+   "jenis": "belakang bahu",
+   "set": "S1",
+   "sudut": "dari belakang bahu Oyen",
+   "kamera": "geser kanan 3%",
+   "tokoh": [
+    "kang-ulik: ketawa→bicara, lengan kanan menyodorkan biji ke Oyen",
+    "si-oyen depan kiri (blur, dari belakang)"
+   ],
+   "benda": "biji pala",
+   "sfx": "-"
+  },
+  {
+   "id": "s05",
+   "mulai": 7.2,
+   "selesai": 9.5,
+   "baris": 3,
+   "narasi": "Pulaunya namanya Run, di Kepulauan",
+   "jenis": "lebar",
+   "set": "S1",
+   "sudut": "tinggi dari laut",
+   "kamera": "push-in pelan + parallax awan",
+   "tokoh": [],
+   "benda": "pulau kecil, perahu kayu, laut biru",
+   "sfx": "whoosh pelan + camar"
+  },
+  {
+   "id": "s06",
+   "mulai": 9.5,
+   "selesai": 11.0,
+   "baris": 3,
+   "narasi": "Banda, Maluku. Kecil banget,",
+   "jenis": "sedang (jalan)",
+   "set": "S1",
+   "sudut": "samping",
+   "kamera": "ikut tokoh, latar geser",
+   "tokoh": [
+    "kang-ulik jalan kiri→kanan, pantul 6 px, kaget di akhir"
+   ],
+   "benda": "pohon kelapa, pasir",
+   "sfx": "langkah pasir"
+  },
+  {
+   "id": "s07",
+   "mulai": 11.0,
+   "selesai": 12.5,
+   "baris": 4,
+   "narasi": "panjangnya cuma sekitar tiga kilometer.",
+   "jenis": "sorotan benda",
+   "set": "S1",
+   "sudut": "dekat papan",
+   "kamera": "push-in",
+   "tokoh": [],
+   "benda": "papan kayu bertulisan 'Pulau Run ± 3 km'",
+   "sfx": "ketuk kayu"
+  },
+  {
+   "id": "s08",
+   "mulai": 12.5,
+   "selesai": 14.5,
+   "baris": 5,
+   "narasi": "Dulu, pala cuma tumbuh di Banda.",
+   "jenis": "kerumunan",
+   "set": "S2",
+   "sudut": "setinggi mata",
+   "kamera": "geser kanan 5%",
+   "tokoh": [
+    "figuran petani + ibu-warung + pemuda memetik pala, warna kulit dan baju beda"
+   ],
+   "benda": "pohon pala berbuah, buah terbelah merah",
+   "sfx": "gemerisik daun"
+  },
+  {
+   "id": "s09",
+   "mulai": 14.5,
+   "selesai": 16.2,
+   "baris": 6,
+   "narasi": "Di Eropa, harganya per",
+   "jenis": "sorotan benda",
+   "set": "S3",
+   "sudut": "dekat meja",
+   "kamera": "push-in",
+   "tokoh": [],
+   "benda": "timbangan: pala vs koin emas, miring ke arah pala",
+   "sfx": "denting logam"
+  },
+  {
+   "id": "s10",
+   "mulai": 16.2,
+   "selesai": 17.8,
+   "baris": 6,
+   "narasi": "timbangan lebih mahal dari emas.",
+   "jenis": "close-up reaksi",
+   "set": "S3",
+   "sudut": "setinggi mata",
+   "kamera": "shake 3 px 6 frame",
+   "tokoh": [
+    "kang-ulik: kaget, kedua lengan naik"
+   ],
+   "benda": "",
+   "sfx": "pop + kaget"
+  },
+  {
+   "id": "s11",
+   "mulai": 17.8,
+   "selesai": 19.8,
+   "baris": 7,
+   "narasi": "Pedagang bisa untung ribuan persen.",
+   "jenis": "sorotan benda",
+   "set": "S3",
+   "sudut": "atas miring",
+   "kamera": "geser turun 4%",
+   "tokoh": [],
+   "benda": "karung pala, peti kayu penuh koin, koin berjatuhan",
+   "sfx": "gemerincing koin"
+  },
+  {
+   "id": "s12",
+   "mulai": 19.8,
+   "selesai": 21.5,
+   "baris": 8,
+   "narasi": "Inggris sempat pegang Run.",
+   "jenis": "sedang",
+   "set": "S1",
+   "sudut": "dari pantai",
+   "kamera": "geser kiri 4%",
+   "tokoh": [],
+   "benda": "kapal layar MERAH berlabuh dekat pulau (layar polos, tanpa bendera asli)",
+   "sfx": "ombak + kayu berderit"
+  },
+  {
+   "id": "s13",
+   "mulai": 21.5,
+   "selesai": 23.0,
+   "baris": 9,
+   "narasi": "Belanda nggak terima.",
+   "jenis": "sedang",
+   "set": "S1",
+   "sudut": "dari pantai",
+   "kamera": "WHIP PAN #1 ke kanan",
+   "tokoh": [],
+   "benda": "kapal layar ORANYE datang",
+   "sfx": "whoosh"
+  },
+  {
+   "id": "s14",
+   "mulai": 23.0,
+   "selesai": 24.8,
+   "baris": 9,
+   "narasi": "Mereka mau semua pohon pala",
+   "jenis": "close-up reaksi",
+   "set": "S1",
+   "sudut": "setinggi mata",
+   "kamera": "push-in",
+   "tokoh": [
+    "kang-ulik: serius, lengan kanan mengepal"
+   ],
+   "benda": "",
+   "sfx": "-"
+  },
+  {
+   "id": "s15",
+   "mulai": 24.8,
+   "selesai": 26.6,
+   "baris": 9,
+   "narasi": "di dunia ada di tangan mereka.",
+   "jenis": "kerumunan",
+   "set": "S2",
+   "sudut": "tinggi",
+   "kamera": "geser kanan 5%",
+   "tokoh": [],
+   "benda": "bendera kecil oranye polos tertancap di setiap pohon pala",
+   "sfx": "tancap ×3"
+  },
+  {
+   "id": "s16",
+   "mulai": 26.6,
+   "selesai": 28.4,
+   "baris": 10,
+   "narasi": "Nah, banyak yang bilang,",
+   "jenis": "sedang",
+   "set": "S1 (sore)",
+   "sudut": "setinggi mata",
+   "kamera": "push-in",
+   "tokoh": [
+    "kang-ulik: skeptis→bicara, dua lengan naik seperti menimbang"
+   ],
+   "benda": "",
+   "sfx": "-"
+  },
+  {
+   "id": "s17",
+   "mulai": 28.4,
+   "selesai": 30.0,
+   "baris": 10,
+   "narasi": "tahun 1667 Belanda menukar Run",
+   "jenis": "sorotan benda",
+   "set": "S4",
+   "sudut": "dekat meja",
+   "kamera": "push-in",
+   "tokoh": [],
+   "benda": "dokumen tua dengan cap lilin merah, tulisan '1667'",
+   "sfx": "kertas"
+  },
+  {
+   "id": "s18",
+   "mulai": 30.0,
+   "selesai": 31.6,
+   "baris": 10,
+   "narasi": "dengan Manhattan, New York.",
+   "jenis": "lebar",
+   "set": "S5",
+   "sudut": "tinggi dari sungai",
+   "kamera": "geser kanan 4% + parallax",
+   "tokoh": [],
+   "benda": "kota kecil kayu, rumah atap runcing, kincir, kapal",
+   "sfx": "ambient kota kecil"
+  },
+  {
+   "id": "s19",
+   "mulai": 31.6,
+   "selesai": 33.4,
+   "baris": 11,
+   "narasi": "Nggak persis begitu, Kang. Betul.",
+   "jenis": "belakang bahu",
+   "set": "S1 (sore)",
+   "sudut": "dari belakang bahu Kang Ulik",
+   "kamera": "diam + pop masuk",
+   "tokoh": [
+    "mbak-tika masuk pop dari kanan: skeptis→bicara, lengan kanan angkat",
+    "kang-ulik kiri depan (blur): kaget→senyum, bilang \"Betul.\""
+   ],
+   "benda": "catatan di tangan Tika",
+   "sfx": "pop"
+  },
+  {
+   "id": "s21",
+   "mulai": 35.0,
+   "selesai": 36.6,
+   "baris": 12,
+   "narasi": "Inggris sudah merebut Manhattan duluan.",
+   "jenis": "sedang",
+   "set": "S5",
+   "sudut": "dari sungai",
+   "kamera": "geser kiri 4%",
+   "tokoh": [],
+   "benda": "kapal layar merah datang, bendera oranye polos di menara turun",
+   "sfx": "layar + ombak"
+  },
+  {
+   "id": "s22",
+   "mulai": 36.6,
+   "selesai": 38.6,
+   "baris": 13,
+   "narasi": "Di Perjanjian Breda, aturannya simpel:",
+   "jenis": "sedang",
+   "set": "S4",
+   "sudut": "miring",
+   "kamera": "geser kanan 3%",
+   "tokoh": [
+    "kang-ulik di samping meja: bicara, lengan kanan menjelaskan"
+   ],
+   "benda": "meja panjang, dua kursi berhadapan, lilin",
+   "sfx": "-"
+  },
+  {
+   "id": "s23",
+   "mulai": 38.6,
+   "selesai": 41.0,
+   "baris": 13,
+   "narasi": "yang lagi kamu pegang, ya punyamu.",
+   "jenis": "close-up reaksi (gag)",
+   "set": "S4",
+   "sudut": "di atas meja",
+   "kamera": "push-in",
+   "tokoh": [
+    "si-oyen memeluk ikan asin erat-erat: curiga"
+   ],
+   "benda": "ikan asin",
+   "sfx": "pop + desis kucing kecil"
+  },
+  {
+   "id": "s24",
+   "mulai": 41.0,
+   "selesai": 42.4,
+   "baris": 14,
+   "narasi": "Belanda dapat Run,",
+   "jenis": "sedang",
+   "set": "S1",
+   "sudut": "dari laut",
+   "kamera": "geser kanan 3%",
+   "tokoh": [],
+   "benda": "kapal oranye berlabuh di Run",
+   "sfx": "jangkar"
+  },
+  {
+   "id": "s25",
+   "mulai": 42.4,
+   "selesai": 43.8,
+   "baris": 14,
+   "narasi": "Inggris tetap di Manhattan.",
+   "jenis": "sedang",
+   "set": "S5",
+   "sudut": "dari sungai",
+   "kamera": "geser kiri 3%",
+   "tokoh": [],
+   "benda": "kapal merah berlabuh di kota kecil",
+   "sfx": "jangkar"
+  },
+  {
+   "id": "s26",
+   "mulai": 43.8,
+   "selesai": 45.3,
+   "baris": 15,
+   "narasi": "Belanda rugi dong?",
+   "jenis": "close-up reaksi",
+   "set": "S4",
+   "sudut": "setinggi meja",
+   "kamera": "push-in",
+   "tokoh": [
+    "si-oyen duduk di meja: sok-tahu→bicara"
+   ],
+   "benda": "",
+   "sfx": "pop"
+  },
+  {
+   "id": "s27",
+   "mulai": 45.3,
+   "selesai": 47.3,
+   "baris": 16,
+   "narasi": "Kalau menurutku, waktu itu masuk akal.",
+   "jenis": "sedang",
+   "set": "S2 (sore)",
+   "sudut": "setinggi mata",
+   "kamera": "geser kanan 3%",
+   "tokoh": [
+    "kang-ulik: mikir, lengan kanan di dagu"
+   ],
+   "benda": "pohon pala",
+   "sfx": "daun"
+  },
+  {
+   "id": "s28",
+   "mulai": 47.3,
+   "selesai": 49.0,
+   "baris": 16,
+   "narasi": "Manhattan masih kota kecil,",
+   "jenis": "sedang (atas)",
+   "set": "S5",
+   "sudut": "tinggi",
+   "kamera": "push-in",
+   "tokoh": [],
+   "benda": "kota kecil sepi, beberapa rumah, kambing",
+   "sfx": "embik pelan"
+  },
+  {
+   "id": "s29",
+   "mulai": 49.0,
+   "selesai": 50.6,
+   "baris": 16,
+   "narasi": "pala itu emasnya.",
+   "jenis": "sorotan benda",
+   "set": "S2",
+   "sudut": "dekat tangan",
+   "kamera": "push-in",
+   "tokoh": [],
+   "benda": "biji pala di telapak tangan, kilau emas",
+   "sfx": "kilau"
+  },
+  {
+   "id": "s30",
+   "mulai": 50.6,
+   "selesai": 52.6,
+   "baris": 17,
+   "narasi": "Tapi jangan lupa, monopoli itu dibayar mahal",
+   "jenis": "dari belakang",
+   "set": "S2 (senja)",
+   "sudut": "dari belakang figuran",
+   "kamera": "geser pelan 3%",
+   "tokoh": [
+    "figuran petani + bapak-sarung dari belakang menatap laut, tenang"
+   ],
+   "benda": "",
+   "sfx": "angin pelan, musik turun"
+  },
+  {
+   "id": "s31",
+   "mulai": 52.6,
+   "selesai": 54.6,
+   "baris": 17,
+   "narasi": "oleh warga Banda sendiri.",
+   "jenis": "close-up reaksi",
+   "set": "S2 (senja)",
+   "sudut": "setinggi mata",
+   "kamera": "push-in pelan",
+   "tokoh": [
+    "kang-ulik: sedih→serius"
+   ],
+   "benda": "",
+   "sfx": "-"
+  },
+  {
+   "id": "s32",
+   "mulai": 54.6,
+   "selesai": 56.8,
+   "baris": 18,
+   "narasi": "Jadi, nilai sesuatu tergantung zamannya.",
+   "jenis": "sedang",
+   "set": "S1 (sore)",
+   "sudut": "sama dengan s02 (kembali ke pembuka)",
+   "kamera": "geser kiri 3%",
+   "tokoh": [
+    "kang-ulik: senyum, memasukkan biji ke kotak",
+    "si-oyen kanan bawah: senang"
+   ],
+   "benda": "kotak besi",
+   "sfx": "ombak"
+  },
+  {
+   "id": "s33",
+   "mulai": 56.8,
+   "selesai": 58.2,
+   "baris": 19,
+   "narasi": "Kunci yang rapat, Kang.",
+   "jenis": "sorotan benda",
+   "set": "S1",
+   "sudut": "sama dengan s01",
+   "kamera": "push-in",
+   "tokoh": [],
+   "benda": "kotak dikunci, gembok kecil",
+   "sfx": "klik"
+  },
+  {
+   "id": "s34",
+   "mulai": 58.2,
+   "selesai": 60.0,
+   "baris": 19,
+   "narasi": "Siapa tahu naik lagi.",
+   "jenis": "close-up reaksi",
+   "set": "S1 (sore)",
+   "sudut": "setinggi Oyen",
+   "kamera": "WHIP PAN #2 dari kotak ke Oyen",
+   "tokoh": [
+    "si-oyen: kedip→sok-tahu",
+    "kang-ulik (blur, belakang): ketawa"
+   ],
+   "benda": "",
+   "sfx": "whoosh + tawa kecil"
+  }
+ ]
+}

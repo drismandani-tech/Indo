@@ -1,0 +1,6 @@
+# MBAK TIKA — 1 kalimat (urutan di video: 11)
+# Salin SEMUA baris di bawah garis ke ElevenLabs (tanpa baris yang diawali #).
+# Jeda antar kalimat sudah ada lewat tag [pause] (model Eleven v3/v4). Simpan hasilnya sebagai mbak-tika.mp3
+# ----------------------------------------
+
+[firm, friendly] Nggak persis begitu, Kang.

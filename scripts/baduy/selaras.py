@@ -2,7 +2,7 @@
 seperti 'badui'/'baduy', '80'/'delapan puluh', 'km'/'kilometer')."""
 import difflib, re
 
-ANGKA = {'80': 'delapanpuluh', '135': 'seratustigapuluhlima', '500': 'limaratus', 'km': 'kilometer'}
+ANGKA = {'80': 'delapanpuluh', '135': 'seratustigapuluhlima', '500': 'limaratus', 'km': 'kilometer', '1667': 'seribuenamratusenampuluhtujuh', '3': 'tiga'}
 GANTI = [('badui', 'baduy'), ('kalo', 'kalau'), ('tetep', 'tetap'), ('enggak', 'nggak')]
 
 def huruf(s):
