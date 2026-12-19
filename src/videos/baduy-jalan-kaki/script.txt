@@ -1,0 +1,27 @@
+# Naskah: Kenapa Baduy Dalam pantang naik kendaraan?
+# Format: TOKOH: [tag suara ElevenLabs] kalimat
+# Angka ditulis dengan huruf supaya dibaca benar oleh suara AI. Di caption tetap ditulis angka.
+# Si Oyen tidak bicara; reaksinya ada di storyboard.md.
+# Perkiraan durasi: sekitar 55 detik (138 kata).
+
+KANG ULIK: [kaget, cepat] Delapan puluh kilometer. Jalan kaki. Tanpa sandal.
+KANG ULIK: [ramah] Ini beneran terjadi tiap tahun di Banten.
+KANG ULIK: [serius] Warga Baduy Dalam pantang naik kendaraan apa pun.
+KANG ULIK: [heran] Motor, mobil, kereta. Semuanya nggak.
+KANG ULIK: [kagum] Tiap upacara Seba, mereka jalan ke Rangkasbitung sampai Serang.
+KANG ULIK: [penasaran] Mbah, kenapa sih?
+MBAH RATMI: [pelan, hangat] Itu pikukuh, Nak. Amanat leluhur.
+MBAH RATMI: [lembut] Isinya hidup sederhana dan menjaga alam.
+MBAH RATMI: [bijak, pelan] Yang panjang jangan dipotong, yang pendek jangan disambung.
+MBAH RATMI: [tenang] Artinya, yang sudah ada jangan diubah-ubah.
+KANG ULIK: [ragu] Kalau dilanggar?
+MBAH RATMI: [serius] Bisa dikeluarkan dari Baduy Dalam.
+KANG ULIK: [berbisik, semangat] Nah, ini yang jarang dibahas.
+KANG ULIK: [bercerita] Waktu jual madu ke Jakarta, madunya dititip ke Baduy Luar.
+KANG ULIK: [ramah] Baduy Luar memang boleh naik kendaraan.
+KANG ULIK: [kagum] Orangnya? Tetap jalan kaki. Seratus tiga puluh lima kilometer.
+MBAK TIKA: [tegas, ramah] Ini bukan mitos, ya.
+MBAK TIKA: [jelas] Sumbernya jurnal Unpad dan UPI, plus liputan ANTARA dan Tirto.
+MBAK TIKA: [ramah] Daftar lengkapnya ada di deskripsi.
+KANG ULIK: [tertawa kecil] Kita lima ratus meter aja udah pesan ojek.
+KANG ULIK: [mengajak] Kamu kuat jalan kaki berapa kilometer? Tulis di komentar!
