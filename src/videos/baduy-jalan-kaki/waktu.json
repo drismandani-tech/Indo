@@ -1,0 +1,977 @@
+{
+ "sumber": "perkiraan",
+ "durasi": 54.87,
+ "baris": [
+  {
+   "no": 1,
+   "tokoh": "KANG ULIK",
+   "teks": "Delapan puluh kilometer. Jalan kaki. Tanpa sandal.",
+   "mulai": 0.3,
+   "selesai": 2.882
+  },
+  {
+   "no": 2,
+   "tokoh": "KANG ULIK",
+   "teks": "Ini beneran terjadi tiap tahun di Banten.",
+   "mulai": 3.182,
+   "selesai": 5.422
+  },
+  {
+   "no": 3,
+   "tokoh": "KANG ULIK",
+   "teks": "Warga Baduy Dalam pantang naik kendaraan apa pun.",
+   "mulai": 5.722,
+   "selesai": 8.358
+  },
+  {
+   "no": 4,
+   "tokoh": "KANG ULIK",
+   "teks": "Motor, mobil, kereta. Semuanya nggak.",
+   "mulai": 8.658,
+   "selesai": 10.562
+  },
+  {
+   "no": 5,
+   "tokoh": "KANG ULIK",
+   "teks": "Tiap upacara Seba, mereka jalan ke Rangkasbitung sampai Serang.",
+   "mulai": 10.862,
+   "selesai": 14.122
+  },
+  {
+   "no": 6,
+   "tokoh": "KANG ULIK",
+   "teks": "Mbah, kenapa sih?",
+   "mulai": 14.422,
+   "selesai": 15.382
+  },
+  {
+   "no": 7,
+   "tokoh": "MBAH RATMI",
+   "teks": "Itu pikukuh, Nak. Amanat leluhur.",
+   "mulai": 15.682,
+   "selesai": 17.434
+  },
+  {
+   "no": 8,
+   "tokoh": "MBAH RATMI",
+   "teks": "Isinya hidup sederhana dan menjaga alam.",
+   "mulai": 17.734,
+   "selesai": 19.844
+  },
+  {
+   "no": 9,
+   "tokoh": "MBAH RATMI",
+   "teks": "Yang panjang jangan dipotong, yang pendek jangan disambung.",
+   "mulai": 20.144,
+   "selesai": 23.16
+  },
+  {
+   "no": 10,
+   "tokoh": "MBAH RATMI",
+   "teks": "Artinya, yang sudah ada jangan diubah-ubah.",
+   "mulai": 23.46,
+   "selesai": 25.684
+  },
+  {
+   "no": 11,
+   "tokoh": "KANG ULIK",
+   "teks": "Kalau dilanggar?",
+   "mulai": 25.984,
+   "selesai": 26.814
+  },
+  {
+   "no": 12,
+   "tokoh": "MBAH RATMI",
+   "teks": "Bisa dikeluarkan dari Baduy Dalam.",
+   "mulai": 27.114,
+   "selesai": 28.904
+  },
+  {
+   "no": 13,
+   "tokoh": "KANG ULIK",
+   "teks": "Nah, ini yang jarang dibahas.",
+   "mulai": 29.204,
+   "selesai": 30.804
+  },
+  {
+   "no": 14,
+   "tokoh": "KANG ULIK",
+   "teks": "Waktu jual madu ke Jakarta, madunya dititip ke Baduy Luar.",
+   "mulai": 31.104,
+   "selesai": 34.266
+  },
+  {
+   "no": 15,
+   "tokoh": "KANG ULIK",
+   "teks": "Baduy Luar memang boleh naik kendaraan.",
+   "mulai": 34.566,
+   "selesai": 36.638
+  },
+  {
+   "no": 16,
+   "tokoh": "KANG ULIK",
+   "teks": "Orangnya? Tetap jalan kaki. Seratus tiga puluh lima kilometer.",
+   "mulai": 36.938,
+   "selesai": 40.16
+  },
+  {
+   "no": 17,
+   "tokoh": "MBAK TIKA",
+   "teks": "Ini bukan mitos, ya.",
+   "mulai": 40.46,
+   "selesai": 41.626
+  },
+  {
+   "no": 18,
+   "tokoh": "MBAK TIKA",
+   "teks": "Sumbernya jurnal Unpad dan UPI, plus liputan ANTARA dan Tirto.",
+   "mulai": 41.926,
+   "selesai": 45.24
+  },
+  {
+   "no": 19,
+   "tokoh": "MBAK TIKA",
+   "teks": "Daftar lengkapnya ada di deskripsi.",
+   "mulai": 45.54,
+   "selesai": 47.368
+  },
+  {
+   "no": 20,
+   "tokoh": "KANG ULIK",
+   "teks": "Kita lima ratus meter aja udah pesan ojek.",
+   "mulai": 47.668,
+   "selesai": 50.038
+  },
+  {
+   "no": 21,
+   "tokoh": "KANG ULIK",
+   "teks": "Kamu kuat jalan kaki berapa kilometer? Tulis di komentar!",
+   "mulai": 50.338,
+   "selesai": 53.37
+  }
+ ],
+ "kata": [
+  {
+   "text": " Delapan",
+   "startMs": 300,
+   "endMs": 666,
+   "baris": 1
+  },
+  {
+   "text": " puluh",
+   "startMs": 696,
+   "endMs": 986,
+   "baris": 1
+  },
+  {
+   "text": " kilometer.",
+   "startMs": 1016,
+   "endMs": 1496,
+   "baris": 1
+  },
+  {
+   "text": " Jalan",
+   "startMs": 1526,
+   "endMs": 1816,
+   "baris": 1
+  },
+  {
+   "text": " kaki.",
+   "startMs": 1846,
+   "endMs": 2136,
+   "baris": 1
+  },
+  {
+   "text": " Tanpa",
+   "startMs": 2166,
+   "endMs": 2456,
+   "baris": 1
+  },
+  {
+   "text": " sandal.",
+   "startMs": 2486,
+   "endMs": 2852,
+   "baris": 1
+  },
+  {
+   "text": " Ini",
+   "startMs": 3182,
+   "endMs": 3396,
+   "baris": 2
+  },
+  {
+   "text": " beneran",
+   "startMs": 3426,
+   "endMs": 3792,
+   "baris": 2
+  },
+  {
+   "text": " terjadi",
+   "startMs": 3822,
+   "endMs": 4188,
+   "baris": 2
+  },
+  {
+   "text": " tiap",
+   "startMs": 4218,
+   "endMs": 4470,
+   "baris": 2
+  },
+  {
+   "text": " tahun",
+   "startMs": 4500,
+   "endMs": 4790,
+   "baris": 2
+  },
+  {
+   "text": " di",
+   "startMs": 4820,
+   "endMs": 4996,
+   "baris": 2
+  },
+  {
+   "text": " Banten.",
+   "startMs": 5026,
+   "endMs": 5392,
+   "baris": 2
+  },
+  {
+   "text": " Warga",
+   "startMs": 5722,
+   "endMs": 6012,
+   "baris": 3
+  },
+  {
+   "text": " Baduy",
+   "startMs": 6042,
+   "endMs": 6332,
+   "baris": 3
+  },
+  {
+   "text": " Dalam",
+   "startMs": 6362,
+   "endMs": 6652,
+   "baris": 3
+  },
+  {
+   "text": " pantang",
+   "startMs": 6682,
+   "endMs": 7048,
+   "baris": 3
+  },
+  {
+   "text": " naik",
+   "startMs": 7078,
+   "endMs": 7330,
+   "baris": 3
+  },
+  {
+   "text": " kendaraan",
+   "startMs": 7360,
+   "endMs": 7802,
+   "baris": 3
+  },
+  {
+   "text": " apa",
+   "startMs": 7832,
+   "endMs": 8046,
+   "baris": 3
+  },
+  {
+   "text": " pun.",
+   "startMs": 8076,
+   "endMs": 8328,
+   "baris": 3
+  },
+  {
+   "text": " Motor,",
+   "startMs": 8658,
+   "endMs": 8986,
+   "baris": 4
+  },
+  {
+   "text": " mobil,",
+   "startMs": 9016,
+   "endMs": 9344,
+   "baris": 4
+  },
+  {
+   "text": " kereta.",
+   "startMs": 9374,
+   "endMs": 9740,
+   "baris": 4
+  },
+  {
+   "text": " Semuanya",
+   "startMs": 9770,
+   "endMs": 10174,
+   "baris": 4
+  },
+  {
+   "text": " nggak.",
+   "startMs": 10204,
+   "endMs": 10532,
+   "baris": 4
+  },
+  {
+   "text": " Tiap",
+   "startMs": 10862,
+   "endMs": 11114,
+   "baris": 5
+  },
+  {
+   "text": " upacara",
+   "startMs": 11144,
+   "endMs": 11510,
+   "baris": 5
+  },
+  {
+   "text": " Seba,",
+   "startMs": 11540,
+   "endMs": 11830,
+   "baris": 5
+  },
+  {
+   "text": " mereka",
+   "startMs": 11860,
+   "endMs": 12188,
+   "baris": 5
+  },
+  {
+   "text": " jalan",
+   "startMs": 12218,
+   "endMs": 12508,
+   "baris": 5
+  },
+  {
+   "text": " ke",
+   "startMs": 12538,
+   "endMs": 12714,
+   "baris": 5
+  },
+  {
+   "text": " Rangkasbitung",
+   "startMs": 12744,
+   "endMs": 13338,
+   "baris": 5
+  },
+  {
+   "text": " sampai",
+   "startMs": 13368,
+   "endMs": 13696,
+   "baris": 5
+  },
+  {
+   "text": " Serang.",
+   "startMs": 13726,
+   "endMs": 14092,
+   "baris": 5
+  },
+  {
+   "text": " Mbah,",
+   "startMs": 14422,
+   "endMs": 14712,
+   "baris": 6
+  },
+  {
+   "text": " kenapa",
+   "startMs": 14742,
+   "endMs": 15070,
+   "baris": 6
+  },
+  {
+   "text": " sih?",
+   "startMs": 15100,
+   "endMs": 15352,
+   "baris": 6
+  },
+  {
+   "text": " Itu",
+   "startMs": 15682,
+   "endMs": 15896,
+   "baris": 7
+  },
+  {
+   "text": " pikukuh,",
+   "startMs": 15926,
+   "endMs": 16330,
+   "baris": 7
+  },
+  {
+   "text": " Nak.",
+   "startMs": 16360,
+   "endMs": 16612,
+   "baris": 7
+  },
+  {
+   "text": " Amanat",
+   "startMs": 16642,
+   "endMs": 16970,
+   "baris": 7
+  },
+  {
+   "text": " leluhur.",
+   "startMs": 17000,
+   "endMs": 17404,
+   "baris": 7
+  },
+  {
+   "text": " Isinya",
+   "startMs": 17734,
+   "endMs": 18062,
+   "baris": 8
+  },
+  {
+   "text": " hidup",
+   "startMs": 18092,
+   "endMs": 18382,
+   "baris": 8
+  },
+  {
+   "text": " sederhana",
+   "startMs": 18412,
+   "endMs": 18854,
+   "baris": 8
+  },
+  {
+   "text": " dan",
+   "startMs": 18884,
+   "endMs": 19098,
+   "baris": 8
+  },
+  {
+   "text": " menjaga",
+   "startMs": 19128,
+   "endMs": 19494,
+   "baris": 8
+  },
+  {
+   "text": " alam.",
+   "startMs": 19524,
+   "endMs": 19814,
+   "baris": 8
+  },
+  {
+   "text": " Yang",
+   "startMs": 20144,
+   "endMs": 20396,
+   "baris": 9
+  },
+  {
+   "text": " panjang",
+   "startMs": 20426,
+   "endMs": 20792,
+   "baris": 9
+  },
+  {
+   "text": " jangan",
+   "startMs": 20822,
+   "endMs": 21150,
+   "baris": 9
+  },
+  {
+   "text": " dipotong,",
+   "startMs": 21180,
+   "endMs": 21622,
+   "baris": 9
+  },
+  {
+   "text": " yang",
+   "startMs": 21652,
+   "endMs": 21904,
+   "baris": 9
+  },
+  {
+   "text": " pendek",
+   "startMs": 21934,
+   "endMs": 22262,
+   "baris": 9
+  },
+  {
+   "text": " jangan",
+   "startMs": 22292,
+   "endMs": 22620,
+   "baris": 9
+  },
+  {
+   "text": " disambung.",
+   "startMs": 22650,
+   "endMs": 23130,
+   "baris": 9
+  },
+  {
+   "text": " Artinya,",
+   "startMs": 23460,
+   "endMs": 23864,
+   "baris": 10
+  },
+  {
+   "text": " yang",
+   "startMs": 23894,
+   "endMs": 24146,
+   "baris": 10
+  },
+  {
+   "text": " sudah",
+   "startMs": 24176,
+   "endMs": 24466,
+   "baris": 10
+  },
+  {
+   "text": " ada",
+   "startMs": 24496,
+   "endMs": 24710,
+   "baris": 10
+  },
+  {
+   "text": " jangan",
+   "startMs": 24740,
+   "endMs": 25068,
+   "baris": 10
+  },
+  {
+   "text": " diubah-ubah.",
+   "startMs": 25098,
+   "endMs": 25654,
+   "baris": 10
+  },
+  {
+   "text": " Kalau",
+   "startMs": 25984,
+   "endMs": 26274,
+   "baris": 11
+  },
+  {
+   "text": " dilanggar?",
+   "startMs": 26304,
+   "endMs": 26784,
+   "baris": 11
+  },
+  {
+   "text": " Bisa",
+   "startMs": 27114,
+   "endMs": 27366,
+   "baris": 12
+  },
+  {
+   "text": " dikeluarkan",
+   "startMs": 27396,
+   "endMs": 27914,
+   "baris": 12
+  },
+  {
+   "text": " dari",
+   "startMs": 27944,
+   "endMs": 28196,
+   "baris": 12
+  },
+  {
+   "text": " Baduy",
+   "startMs": 28226,
+   "endMs": 28516,
+   "baris": 12
+  },
+  {
+   "text": " Dalam.",
+   "startMs": 28546,
+   "endMs": 28874,
+   "baris": 12
+  },
+  {
+   "text": " Nah,",
+   "startMs": 29204,
+   "endMs": 29456,
+   "baris": 13
+  },
+  {
+   "text": " ini",
+   "startMs": 29486,
+   "endMs": 29700,
+   "baris": 13
+  },
+  {
+   "text": " yang",
+   "startMs": 29730,
+   "endMs": 29982,
+   "baris": 13
+  },
+  {
+   "text": " jarang",
+   "startMs": 30012,
+   "endMs": 30340,
+   "baris": 13
+  },
+  {
+   "text": " dibahas.",
+   "startMs": 30370,
+   "endMs": 30774,
+   "baris": 13
+  },
+  {
+   "text": " Waktu",
+   "startMs": 31104,
+   "endMs": 31394,
+   "baris": 14
+  },
+  {
+   "text": " jual",
+   "startMs": 31424,
+   "endMs": 31676,
+   "baris": 14
+  },
+  {
+   "text": " madu",
+   "startMs": 31706,
+   "endMs": 31958,
+   "baris": 14
+  },
+  {
+   "text": " ke",
+   "startMs": 31988,
+   "endMs": 32164,
+   "baris": 14
+  },
+  {
+   "text": " Jakarta,",
+   "startMs": 32194,
+   "endMs": 32598,
+   "baris": 14
+  },
+  {
+   "text": " madunya",
+   "startMs": 32628,
+   "endMs": 32994,
+   "baris": 14
+  },
+  {
+   "text": " dititip",
+   "startMs": 33024,
+   "endMs": 33390,
+   "baris": 14
+  },
+  {
+   "text": " ke",
+   "startMs": 33420,
+   "endMs": 33596,
+   "baris": 14
+  },
+  {
+   "text": " Baduy",
+   "startMs": 33626,
+   "endMs": 33916,
+   "baris": 14
+  },
+  {
+   "text": " Luar.",
+   "startMs": 33946,
+   "endMs": 34236,
+   "baris": 14
+  },
+  {
+   "text": " Baduy",
+   "startMs": 34566,
+   "endMs": 34856,
+   "baris": 15
+  },
+  {
+   "text": " Luar",
+   "startMs": 34886,
+   "endMs": 35138,
+   "baris": 15
+  },
+  {
+   "text": " memang",
+   "startMs": 35168,
+   "endMs": 35496,
+   "baris": 15
+  },
+  {
+   "text": " boleh",
+   "startMs": 35526,
+   "endMs": 35816,
+   "baris": 15
+  },
+  {
+   "text": " naik",
+   "startMs": 35846,
+   "endMs": 36098,
+   "baris": 15
+  },
+  {
+   "text": " kendaraan.",
+   "startMs": 36128,
+   "endMs": 36608,
+   "baris": 15
+  },
+  {
+   "text": " Orangnya?",
+   "startMs": 36938,
+   "endMs": 37380,
+   "baris": 16
+  },
+  {
+   "text": " Tetap",
+   "startMs": 37410,
+   "endMs": 37700,
+   "baris": 16
+  },
+  {
+   "text": " jalan",
+   "startMs": 37730,
+   "endMs": 38020,
+   "baris": 16
+  },
+  {
+   "text": " kaki.",
+   "startMs": 38050,
+   "endMs": 38340,
+   "baris": 16
+  },
+  {
+   "text": " Seratus",
+   "startMs": 38370,
+   "endMs": 38736,
+   "baris": 16
+  },
+  {
+   "text": " tiga",
+   "startMs": 38766,
+   "endMs": 39018,
+   "baris": 16
+  },
+  {
+   "text": " puluh",
+   "startMs": 39048,
+   "endMs": 39338,
+   "baris": 16
+  },
+  {
+   "text": " lima",
+   "startMs": 39368,
+   "endMs": 39620,
+   "baris": 16
+  },
+  {
+   "text": " kilometer.",
+   "startMs": 39650,
+   "endMs": 40130,
+   "baris": 16
+  },
+  {
+   "text": " Ini",
+   "startMs": 40460,
+   "endMs": 40674,
+   "baris": 17
+  },
+  {
+   "text": " bukan",
+   "startMs": 40704,
+   "endMs": 40994,
+   "baris": 17
+  },
+  {
+   "text": " mitos,",
+   "startMs": 41024,
+   "endMs": 41352,
+   "baris": 17
+  },
+  {
+   "text": " ya.",
+   "startMs": 41382,
+   "endMs": 41596,
+   "baris": 17
+  },
+  {
+   "text": " Sumbernya",
+   "startMs": 41926,
+   "endMs": 42368,
+   "baris": 18
+  },
+  {
+   "text": " jurnal",
+   "startMs": 42398,
+   "endMs": 42726,
+   "baris": 18
+  },
+  {
+   "text": " Unpad",
+   "startMs": 42756,
+   "endMs": 43046,
+   "baris": 18
+  },
+  {
+   "text": " dan",
+   "startMs": 43076,
+   "endMs": 43290,
+   "baris": 18
+  },
+  {
+   "text": " UPI,",
+   "startMs": 43320,
+   "endMs": 43572,
+   "baris": 18
+  },
+  {
+   "text": " plus",
+   "startMs": 43602,
+   "endMs": 43854,
+   "baris": 18
+  },
+  {
+   "text": " liputan",
+   "startMs": 43884,
+   "endMs": 44250,
+   "baris": 18
+  },
+  {
+   "text": " ANTARA",
+   "startMs": 44280,
+   "endMs": 44608,
+   "baris": 18
+  },
+  {
+   "text": " dan",
+   "startMs": 44638,
+   "endMs": 44852,
+   "baris": 18
+  },
+  {
+   "text": " Tirto.",
+   "startMs": 44882,
+   "endMs": 45210,
+   "baris": 18
+  },
+  {
+   "text": " Daftar",
+   "startMs": 45540,
+   "endMs": 45868,
+   "baris": 19
+  },
+  {
+   "text": " lengkapnya",
+   "startMs": 45898,
+   "endMs": 46378,
+   "baris": 19
+  },
+  {
+   "text": " ada",
+   "startMs": 46408,
+   "endMs": 46622,
+   "baris": 19
+  },
+  {
+   "text": " di",
+   "startMs": 46652,
+   "endMs": 46828,
+   "baris": 19
+  },
+  {
+   "text": " deskripsi.",
+   "startMs": 46858,
+   "endMs": 47338,
+   "baris": 19
+  },
+  {
+   "text": " Kita",
+   "startMs": 47668,
+   "endMs": 47920,
+   "baris": 20
+  },
+  {
+   "text": " lima",
+   "startMs": 47950,
+   "endMs": 48202,
+   "baris": 20
+  },
+  {
+   "text": " ratus",
+   "startMs": 48232,
+   "endMs": 48522,
+   "baris": 20
+  },
+  {
+   "text": " meter",
+   "startMs": 48552,
+   "endMs": 48842,
+   "baris": 20
+  },
+  {
+   "text": " aja",
+   "startMs": 48872,
+   "endMs": 49086,
+   "baris": 20
+  },
+  {
+   "text": " udah",
+   "startMs": 49116,
+   "endMs": 49368,
+   "baris": 20
+  },
+  {
+   "text": " pesan",
+   "startMs": 49398,
+   "endMs": 49688,
+   "baris": 20
+  },
+  {
+   "text": " ojek.",
+   "startMs": 49718,
+   "endMs": 50008,
+   "baris": 20
+  },
+  {
+   "text": " Kamu",
+   "startMs": 50338,
+   "endMs": 50590,
+   "baris": 21
+  },
+  {
+   "text": " kuat",
+   "startMs": 50620,
+   "endMs": 50872,
+   "baris": 21
+  },
+  {
+   "text": " jalan",
+   "startMs": 50902,
+   "endMs": 51192,
+   "baris": 21
+  },
+  {
+   "text": " kaki",
+   "startMs": 51222,
+   "endMs": 51474,
+   "baris": 21
+  },
+  {
+   "text": " berapa",
+   "startMs": 51504,
+   "endMs": 51832,
+   "baris": 21
+  },
+  {
+   "text": " kilometer?",
+   "startMs": 51862,
+   "endMs": 52342,
+   "baris": 21
+  },
+  {
+   "text": " Tulis",
+   "startMs": 52372,
+   "endMs": 52662,
+   "baris": 21
+  },
+  {
+   "text": " di",
+   "startMs": 52692,
+   "endMs": 52868,
+   "baris": 21
+  },
+  {
+   "text": " komentar!",
+   "startMs": 52898,
+   "endMs": 53340,
+   "baris": 21
+  }
+ ]
+}
