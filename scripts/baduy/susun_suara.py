@@ -13,7 +13,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from selaras import selaraskan
 
 SCRIPT, SRC, WH, OUT = sys.argv[1:5]
-TEMPO = {a.split('=')[0]: float(a.split('=')[1]) for a in sys.argv[5:]}
+# argumen tambahan: tokoh=tempo (mis. mbah-ratmi=1.3) atau batas:tokoh:no_baris=detik
+# (paksa titik potong sebelum baris naskah no_baris, dalam detik file sumber tokoh itu)
+TEMPO = {a.split('=')[0]: float(a.split('=')[1]) for a in sys.argv[5:] if not a.startswith('batas:')}
+PAKSA = {(a.split(':')[1], int(a.split(':')[2].split('=')[0])): float(a.split('=')[1]) for a in sys.argv[5:] if a.startswith('batas:')}
 FILE = {'KANG ULIK': 'kang-ulik', 'MBAH RATMI': 'mbah-ratmi', 'MBAK TIKA': 'mbak-tika'}
 SR = 44100
 rows = []
@@ -57,7 +60,9 @@ for tokoh, nama in FILE.items():
     akhir = [max(h[k][1] for k in range(len(kata)) if milik[k] == i) / 1000 for i in idx]
     batas = [max(0, awal[0] - 0.15)]
     for j in range(1, len(idx)):
-        batas.append(titik_sunyi(x, akhir[j - 1] - 0.45, awal[j] + 0.2))
+        paksa = PAKSA.get((nama, idx[j] + 1))
+        batas.append(paksa if paksa is not None else titik_sunyi(x, akhir[j - 1] - 0.45, awal[j] + 0.2))
+    print(nama, 'titik potong:', [round(b, 2) for b in batas])
     batas.append(len(x) / SR)
     for j, i in enumerate(idx):
         y = x[int(batas[j] * SR):int(batas[j + 1] * SR)]

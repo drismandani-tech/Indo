@@ -1,6 +1,6 @@
 {
  "sumber": "whisper",
- "durasi": 61.75,
+ "durasi": 61.73,
  "baris": [
   {
    "no": 1,
@@ -70,13 +70,13 @@
    "tokoh": "MBAH RATMI",
    "teks": "Artinya, yang sudah ada jangan diubah-ubah.",
    "mulai": 27.98,
-   "selesai": 31.48
+   "selesai": 31.44
   },
   {
    "no": 11,
    "tokoh": "KANG ULIK",
    "teks": "Kalau dilanggar?",
-   "mulai": 31.48,
+   "mulai": 31.44,
    "selesai": 32.98
   },
   {
@@ -84,70 +84,70 @@
    "tokoh": "MBAH RATMI",
    "teks": "Bisa dikeluarkan dari Baduy Dalam.",
    "mulai": 32.98,
-   "selesai": 35.28
+   "selesai": 35.24
   },
   {
    "no": 13,
    "tokoh": "KANG ULIK",
    "teks": "Nah, ini yang jarang dibahas.",
-   "mulai": 35.28,
-   "selesai": 37.44
+   "mulai": 35.24,
+   "selesai": 37.36
   },
   {
    "no": 14,
    "tokoh": "KANG ULIK",
    "teks": "Waktu jual madu ke Jakarta, madunya dititip ke Baduy Luar.",
-   "mulai": 37.44,
-   "selesai": 40.72
+   "mulai": 37.36,
+   "selesai": 40.68
   },
   {
    "no": 15,
    "tokoh": "KANG ULIK",
    "teks": "Baduy Luar memang boleh naik kendaraan.",
-   "mulai": 40.72,
-   "selesai": 42.72
+   "mulai": 40.68,
+   "selesai": 42.68
   },
   {
    "no": 16,
    "tokoh": "KANG ULIK",
    "teks": "Orangnya? Tetap jalan kaki. Seratus tiga puluh lima kilometer.",
-   "mulai": 42.72,
-   "selesai": 45.96
+   "mulai": 42.68,
+   "selesai": 46.24
   },
   {
    "no": 17,
    "tokoh": "MBAK TIKA",
    "teks": "Ini bukan mitos, ya.",
-   "mulai": 45.96,
-   "selesai": 47.88
+   "mulai": 46.24,
+   "selesai": 47.72
   },
   {
    "no": 18,
    "tokoh": "MBAK TIKA",
    "teks": "Sumbernya jurnal Unpad dan UPI, plus liputan ANTARA dan Tirto.",
-   "mulai": 47.88,
-   "selesai": 52.24
+   "mulai": 47.72,
+   "selesai": 52.52
   },
   {
    "no": 19,
    "tokoh": "MBAK TIKA",
    "teks": "Daftar lengkapnya ada di deskripsi.",
-   "mulai": 52.24,
-   "selesai": 54.52
+   "mulai": 52.52,
+   "selesai": 54.8
   },
   {
    "no": 20,
    "tokoh": "KANG ULIK",
    "teks": "Kita lima ratus meter aja udah pesan ojek.",
-   "mulai": 54.52,
-   "selesai": 58.04
+   "mulai": 54.96,
+   "selesai": 57.96
   },
   {
    "no": 21,
    "tokoh": "KANG ULIK",
    "teks": "Kamu kuat jalan kaki berapa kilometer? Tulis di komentar!",
-   "mulai": 58.04,
-   "selesai": 60.68
+   "mulai": 57.96,
+   "selesai": 60.76
   }
  ],
  "kata": [
@@ -515,463 +515,463 @@
    "text": " sudah",
    "baris": 10,
    "startMs": 28970,
-   "endMs": 29410
+   "endMs": 29400
   },
   {
    "text": " ada",
    "baris": 10,
-   "startMs": 29410,
-   "endMs": 29670
+   "startMs": 29400,
+   "endMs": 29660
   },
   {
    "text": " jangan",
    "baris": 10,
-   "startMs": 29670,
-   "endMs": 30200
+   "startMs": 29660,
+   "endMs": 30180
   },
   {
    "text": " diubah-ubah.",
    "baris": 10,
-   "startMs": 30200,
-   "endMs": 31480
+   "startMs": 30180,
+   "endMs": 31440
   },
   {
    "text": " Kalau",
    "baris": 11,
-   "startMs": 31480,
-   "endMs": 31950
+   "startMs": 31440,
+   "endMs": 31920
   },
   {
    "text": " dilanggar?",
    "baris": 11,
-   "startMs": 31950,
+   "startMs": 31920,
    "endMs": 32980
   },
   {
    "text": " Bisa",
    "baris": 12,
    "startMs": 32980,
-   "endMs": 33220
+   "endMs": 33200
   },
   {
    "text": " dikeluarkan",
    "baris": 12,
-   "startMs": 33220,
-   "endMs": 33990
+   "startMs": 33200,
+   "endMs": 33930
   },
   {
    "text": " dari",
    "baris": 12,
-   "startMs": 33990,
-   "endMs": 34270
+   "startMs": 33930,
+   "endMs": 34240
   },
   {
    "text": " Baduy",
    "baris": 12,
-   "startMs": 34270,
-   "endMs": 34550
+   "startMs": 34240,
+   "endMs": 34460
   },
   {
    "text": " Dalam.",
    "baris": 12,
-   "startMs": 34690,
-   "endMs": 35280
+   "startMs": 34600,
+   "endMs": 35240
   },
   {
    "text": " Nah,",
    "baris": 13,
-   "startMs": 35280,
-   "endMs": 35660
+   "startMs": 35240,
+   "endMs": 35610
   },
   {
    "text": " ini",
    "baris": 13,
-   "startMs": 35660,
-   "endMs": 35890
+   "startMs": 35610,
+   "endMs": 35880
   },
   {
    "text": " yang",
    "baris": 13,
-   "startMs": 35890,
-   "endMs": 36190
+   "startMs": 35880,
+   "endMs": 36130
   },
   {
    "text": " jarang",
    "baris": 13,
-   "startMs": 36190,
-   "endMs": 36650
+   "startMs": 36130,
+   "endMs": 36570
   },
   {
    "text": " dibahas.",
    "baris": 13,
-   "startMs": 36650,
-   "endMs": 37440
+   "startMs": 36570,
+   "endMs": 37360
   },
   {
    "text": " Waktu",
    "baris": 14,
-   "startMs": 37440,
-   "endMs": 37730
+   "startMs": 37360,
+   "endMs": 37700
   },
   {
    "text": " jual",
    "baris": 14,
-   "startMs": 37730,
-   "endMs": 37960
+   "startMs": 37700,
+   "endMs": 37910
   },
   {
    "text": " madu",
    "baris": 14,
-   "startMs": 37960,
-   "endMs": 38200
+   "startMs": 37910,
+   "endMs": 38150
   },
   {
    "text": " ke",
    "baris": 14,
-   "startMs": 38200,
-   "endMs": 38310
+   "startMs": 38150,
+   "endMs": 38280
   },
   {
    "text": " Jakarta,",
    "baris": 14,
-   "startMs": 38310,
+   "startMs": 38280,
    "endMs": 38960
   },
   {
    "text": " madunya",
    "baris": 14,
    "startMs": 38960,
-   "endMs": 39320
+   "endMs": 39300
   },
   {
    "text": " dititip",
    "baris": 14,
-   "startMs": 39320,
+   "startMs": 39300,
    "endMs": 39760
   },
   {
    "text": " ke",
    "baris": 14,
    "startMs": 39760,
-   "endMs": 39870
+   "endMs": 39840
   },
   {
    "text": " Baduy",
    "baris": 14,
-   "startMs": 39870,
-   "endMs": 40120
+   "startMs": 39840,
+   "endMs": 40080
   },
   {
    "text": " Luar.",
    "baris": 14,
-   "startMs": 40230,
-   "endMs": 40720
+   "startMs": 40200,
+   "endMs": 40680
   },
   {
    "text": " Baduy",
    "baris": 15,
-   "startMs": 40720,
-   "endMs": 40930
+   "startMs": 40680,
+   "endMs": 40890
   },
   {
    "text": " Luar",
    "baris": 15,
-   "startMs": 41030,
-   "endMs": 41230
+   "startMs": 40990,
+   "endMs": 41190
   },
   {
    "text": " memang",
    "baris": 15,
-   "startMs": 41230,
-   "endMs": 41550
+   "startMs": 41190,
+   "endMs": 41510
   },
   {
    "text": " boleh",
    "baris": 15,
-   "startMs": 41550,
-   "endMs": 41820
+   "startMs": 41510,
+   "endMs": 41780
   },
   {
    "text": " naik",
    "baris": 15,
-   "startMs": 41820,
-   "endMs": 42020
+   "startMs": 41780,
+   "endMs": 41980
   },
   {
    "text": " kendaraan.",
    "baris": 15,
-   "startMs": 42020,
-   "endMs": 42720
+   "startMs": 41980,
+   "endMs": 42680
   },
   {
    "text": " Orangnya?",
    "baris": 16,
-   "startMs": 42720,
+   "startMs": 42680,
    "endMs": 43510
   },
   {
    "text": " Tetap",
    "baris": 16,
    "startMs": 43510,
-   "endMs": 43890
+   "endMs": 43980
   },
   {
    "text": " jalan",
    "baris": 16,
-   "startMs": 43890,
-   "endMs": 44340
+   "startMs": 43980,
+   "endMs": 44510
   },
   {
    "text": " kaki.",
    "baris": 16,
-   "startMs": 44340,
-   "endMs": 44880
+   "startMs": 44510,
+   "endMs": 45080
   },
   {
    "text": " Seratus",
    "baris": 16,
-   "startMs": 44880,
-   "endMs": 44940
+   "startMs": 45080,
+   "endMs": 45140
   },
   {
    "text": " tiga",
    "baris": 16,
-   "startMs": 44920,
-   "endMs": 44980
+   "startMs": 45120,
+   "endMs": 45180
   },
   {
    "text": " puluh",
    "baris": 16,
-   "startMs": 44960,
-   "endMs": 45020
+   "startMs": 45160,
+   "endMs": 45220
   },
   {
    "text": " lima",
    "baris": 16,
-   "startMs": 45000,
-   "endMs": 45680
+   "startMs": 45200,
+   "endMs": 45980
   },
   {
    "text": " kilometer.",
    "baris": 16,
-   "startMs": 45680,
-   "endMs": 45960
+   "startMs": 45980,
+   "endMs": 46240
   },
   {
    "text": " Ini",
    "baris": 17,
-   "startMs": 45960,
-   "endMs": 46280
+   "startMs": 46240,
+   "endMs": 46480
   },
   {
    "text": " bukan",
    "baris": 17,
-   "startMs": 46280,
-   "endMs": 46810
+   "startMs": 46480,
+   "endMs": 46890
   },
   {
    "text": " mitos,",
    "baris": 17,
-   "startMs": 46810,
-   "endMs": 47540
+   "startMs": 46890,
+   "endMs": 47290
   },
   {
    "text": " ya.",
    "baris": 17,
-   "startMs": 47540,
-   "endMs": 47880
+   "startMs": 47290,
+   "endMs": 47720
   },
   {
    "text": " Sumbernya",
    "baris": 18,
-   "startMs": 47880,
-   "endMs": 48770
+   "startMs": 47720,
+   "endMs": 48780
   },
   {
    "text": " jurnal",
    "baris": 18,
-   "startMs": 48770,
-   "endMs": 49250
+   "startMs": 48780,
+   "endMs": 49350
   },
   {
    "text": " Unpad",
    "baris": 18,
-   "startMs": 49250,
-   "endMs": 49650
+   "startMs": 49350,
+   "endMs": 49830
   },
   {
    "text": " dan",
    "baris": 18,
-   "startMs": 49650,
-   "endMs": 49890
+   "startMs": 49830,
+   "endMs": 50120
   },
   {
    "text": " UPI,",
    "baris": 18,
-   "startMs": 49890,
-   "endMs": 50330
+   "startMs": 50120,
+   "endMs": 50610
   },
   {
    "text": " plus",
    "baris": 18,
-   "startMs": 50330,
-   "endMs": 50600
+   "startMs": 50610,
+   "endMs": 50880
   },
   {
    "text": " liputan",
    "baris": 18,
-   "startMs": 50600,
-   "endMs": 51070
+   "startMs": 50880,
+   "endMs": 51350
   },
   {
    "text": " ANTARA",
    "baris": 18,
-   "startMs": 51070,
-   "endMs": 51470
+   "startMs": 51350,
+   "endMs": 51750
   },
   {
    "text": " dan",
    "baris": 18,
-   "startMs": 51470,
-   "endMs": 51670
+   "startMs": 51750,
+   "endMs": 51990
   },
   {
    "text": " Tirto.",
    "baris": 18,
-   "startMs": 51670,
-   "endMs": 52240
+   "startMs": 51990,
+   "endMs": 52520
   },
   {
    "text": " Daftar",
    "baris": 19,
-   "startMs": 52240,
-   "endMs": 52630
+   "startMs": 52520,
+   "endMs": 52910
   },
   {
    "text": " lengkapnya",
    "baris": 19,
-   "startMs": 52630,
-   "endMs": 53300
+   "startMs": 52910,
+   "endMs": 53580
   },
   {
    "text": " ada",
    "baris": 19,
-   "startMs": 53300,
-   "endMs": 53500
+   "startMs": 53580,
+   "endMs": 53780
   },
   {
    "text": " di",
    "baris": 19,
-   "startMs": 53500,
-   "endMs": 53620
+   "startMs": 53780,
+   "endMs": 53910
   },
   {
    "text": " deskripsi.",
    "baris": 19,
-   "startMs": 53620,
-   "endMs": 54520
+   "startMs": 53910,
+   "endMs": 54800
   },
   {
    "text": " Kita",
    "baris": 20,
-   "startMs": 54520,
-   "endMs": 56020
+   "startMs": 54960,
+   "endMs": 55350
   },
   {
    "text": " lima",
    "baris": 20,
-   "startMs": 56020,
-   "endMs": 56080
+   "startMs": 55350,
+   "endMs": 55410
   },
   {
    "text": " ratus",
    "baris": 20,
-   "startMs": 56060,
-   "endMs": 56600
+   "startMs": 55390,
+   "endMs": 56040
   },
   {
    "text": " meter",
    "baris": 20,
-   "startMs": 56600,
-   "endMs": 56920
+   "startMs": 56040,
+   "endMs": 56130
   },
   {
    "text": " aja",
    "baris": 20,
-   "startMs": 56920,
-   "endMs": 57120
+   "startMs": 56130,
+   "endMs": 56440
   },
   {
    "text": " udah",
    "baris": 20,
-   "startMs": 57120,
-   "endMs": 57370
+   "startMs": 56440,
+   "endMs": 56790
   },
   {
    "text": " pesan",
    "baris": 20,
-   "startMs": 57370,
-   "endMs": 57750
+   "startMs": 56790,
+   "endMs": 57260
   },
   {
    "text": " ojek.",
    "baris": 20,
-   "startMs": 57750,
-   "endMs": 58040
+   "startMs": 57260,
+   "endMs": 57960
   },
   {
    "text": " Kamu",
    "baris": 21,
-   "startMs": 58040,
-   "endMs": 58220
+   "startMs": 57960,
+   "endMs": 58210
   },
   {
    "text": " kuat",
    "baris": 21,
-   "startMs": 58220,
-   "endMs": 58420
+   "startMs": 58210,
+   "endMs": 58450
   },
   {
    "text": " jalan",
    "baris": 21,
-   "startMs": 58420,
-   "endMs": 58620
+   "startMs": 58450,
+   "endMs": 58760
   },
   {
    "text": " kaki",
    "baris": 21,
-   "startMs": 58620,
-   "endMs": 58800
+   "startMs": 58760,
+   "endMs": 59010
   },
   {
    "text": " berapa",
    "baris": 21,
-   "startMs": 58800,
-   "endMs": 59080
+   "startMs": 59010,
+   "endMs": 59390
   },
   {
    "text": " kilometer?",
    "baris": 21,
-   "startMs": 59080,
-   "endMs": 59680
+   "startMs": 59390,
+   "endMs": 59760
   },
   {
    "text": " Tulis",
    "baris": 21,
-   "startMs": 59680,
-   "endMs": 59950
+   "startMs": 59760,
+   "endMs": 60050
   },
   {
    "text": " di",
    "baris": 21,
-   "startMs": 59950,
-   "endMs": 60050
+   "startMs": 60050,
+   "endMs": 60140
   },
   {
    "text": " komentar!",
    "baris": 21,
-   "startMs": 60050,
-   "endMs": 60680
+   "startMs": 60140,
+   "endMs": 60760
   }
  ]
 }
