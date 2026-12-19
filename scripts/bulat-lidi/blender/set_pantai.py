@@ -646,7 +646,7 @@ SUDUT = {
     # A: menghadap laut 3/4 — kelapa kiri, perahu kanan, Gunung Api di cakrawala, pelepah dekat kamera (depan)
     'A': {'kam': (1.2, -3.3, 1.3), 'lihat': (0.0, 3.0, -0.15), 'lensa': 30,
           'tokoh': {'kang-ulik': (-0.05, 0.55), 'si-oyen': (0.62, 0.05)},
-          'depan': ['kelapa_depan'], 'kelapa_depan': ((-0.55, -1.75), 3.1, (0.12, 0.05))},
+          'depan': ['kelapa_depan'], 'kelapa_depan': ((-0.75, -1.85), 3.9, (0.06, 0.03))},
     # B: dari arah air menatap pulau — hutan, kelapa, perahu di kiri, tiang jaring dekat kamera (depan)
     'B': {'kam': (-1.5, 3.7, 1.3), 'lihat': (0.5, -3.0, 0.12), 'lensa': 32,
           'tokoh_kam': {'kang-ulik': (4.5, 0.15), 'si-oyen': (4.3, -0.6)},
