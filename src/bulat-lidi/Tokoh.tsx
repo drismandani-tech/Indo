@@ -115,7 +115,8 @@ export const Tokoh: React.FC<TokohProps> = ({
 	const pantul = jalan ? -Math.abs(Math.sin(langkah)) * 6 : 0;
 	const miring = jalan ? Math.sin(langkah) * 2 : 0;
 
-	const tp = d.titik_putar ?? {};
+	// Figuran tidak punya titik_putar di rig.json: pakai bahu yang sama (viewBox semua tokoh sama).
+	const tp = d.titik_putar ?? {'lengan-kiri': [146, 372], 'lengan-kanan': [254, 372], kepala: [200, 326]};
 	const putar = (bagian: string, sudut: number) => {
 		const p = tp[bagian];
 		if (!p || !sudut) return undefined;

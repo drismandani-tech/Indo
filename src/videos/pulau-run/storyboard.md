@@ -46,3 +46,11 @@ Set: S1 pantai Pulau Run · S2 kebun pala Banda · S3 gudang dagang rempah · S4
 **Beda dari 3 video terakhir:** hook adegan aneh (kotak berisi satu biji), set pembuka pantai, susunan mitos diluruskan di tengah, penutup kembali ke adegan pembuka.
 
 **Kapal:** layar polos merah (Inggris) dan oranye (Belanda), tanpa bendera negara asli, tanpa orang Eropa digambar. Warga Banda ditampilkan tenang dan hormat (s30), tanpa adegan kekerasan.
+
+## Revisi 1 (permintaan Deri, 2026-12-19)
+Naskah, suara, dan urutan tetap. Perubahan visual (detail lengkap di `PulauRun.tsx`, objek `SHOT`):
+- s01 diganti close-up buah pala terbelah (push-in), s02 close-up wajah Kang Ulik kaget → semangat. s20 dihapus ("Betul." masuk ke s19).
+- Kang Ulik bergantian sepertiga kiri/kanan, close-up di momen reaksi (s02, s10, s31), dicerminkan di s06, s10, s14, s27, s32. Lengan mengayun di awal tiap kalimat, tidak pernah lurus horizontal. Memegang biji (s04, s32), pala berkilau (s29), menunjuk papan (s07) dan meja perundingan (s22). Berjalan di kebun pala (s08, s27).
+- s09: pedagang di balik meja timbangan, koin emas bertumpuk berkilau. s21: benteng batu bergerigi dengan meriam. Kapal berlambung melengkung, layar menggembung, bertali.
+- s30: 6 warga Banda (ekspresi kesal/sedih dibuat dengan generator resmi paket), kebun pala penuh.
+- Caption 88 px, garis 12 px, bayangan; kata yang sudah tertulis di benda (1667, tiga kilometer) tidak dobel.

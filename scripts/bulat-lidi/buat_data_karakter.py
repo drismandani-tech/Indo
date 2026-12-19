@@ -40,7 +40,7 @@ def baca(path, awalan):
         attr[g.get('id')] = a
     return defs, grup, attr
 
-data = {'tokoh': {}, 'figuran': {}}
+data = {'tokoh': {}, 'figuran': {}}  # figuran: ekspresi tambahan dari karakter-v4-tambahan/ (wajah_figuran.py)
 for nama, info in rig['tokoh'].items():
     defs, grup, attr = baca(os.path.join(SRC, 'tokoh', nama + '.svg'), nama + '-')
     wajah = {}
@@ -51,7 +51,14 @@ for nama, info in rig['tokoh'].items():
                            'titik_putar': info['titik_putar'], 'wajah': wajah}
 for nama in rig['figuran']:
     defs, grup, attr = baca(os.path.join(SRC, 'figuran', nama + '.svg'), 'fig-' + nama + '-')
-    data['figuran'][nama] = {'defs': defs, 'grup': grup, 'attr': attr, 'lapisan': [g for g in grup]}
+    wajah = {}
+    tambahan = os.path.join(os.path.dirname(os.path.abspath(SRC)), 'karakter-v4-tambahan')
+    for f in sorted(os.listdir(tambahan)) if os.path.isdir(tambahan) else []:
+        if f.startswith('figuran-%s-' % nama):
+            eks = f[len('figuran-%s-' % nama):-4]
+            d2, g2, a2 = baca(os.path.join(tambahan, f), 'fig-%s-%s-' % (nama, eks))
+            wajah[eks] = {'defs': d2, 'grup': g2, 'attr': a2}
+    data['figuran'][nama] = {'defs': defs, 'grup': grup, 'attr': attr, 'lapisan': [g for g in grup], 'wajah': wajah or None}
 open(OUT, 'w', encoding='utf-8').write('// DIBUAT OTOMATIS dari karakter-v4/ oleh scripts/bulat-lidi/buat_data_karakter.py. Jangan diedit.\n'
     '/* eslint-disable */\nexport const DATA_KARAKTER = ' + json.dumps(data, ensure_ascii=False) + ' as const;\n')
 print({k: list(v['grup']) for k, v in data['tokoh'].items()})

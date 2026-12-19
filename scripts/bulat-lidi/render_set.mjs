@@ -16,6 +16,6 @@ for (const sudut of daftar) {
 	const inputProps = {sudut};
 	const composition = await selectComposition({serveUrl, id, inputProps, browserExecutable});
 	const t = Date.now();
-	await renderStill({composition, serveUrl, output: `${out}/${sudut}.png`, frame: 0, inputProps, browserExecutable, chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 120000});
+	await renderStill({composition, serveUrl, output: `${out}/${sudut}.png`, frame: 0, inputProps, browserExecutable, imageFormat: 'png', chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 120000});
 	console.log(sudut, ((Date.now() - t) / 1000).toFixed(1) + ' s');
 }

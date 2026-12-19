@@ -81,16 +81,70 @@ const PohonPala: React.FC<{p: V3; s?: number; buah?: boolean; bendera?: string}>
 	</group>
 );
 
+/** Tali tipis antara dua titik. */
+const Tali: React.FC<{a: V3; b: V3; tebal?: number; warna?: string}> = ({a, b, tebal = 0.025, warna = '#5A4030'}) => {
+	const va = new THREE.Vector3(...a);
+	const vb = new THREE.Vector3(...b);
+	const pj = va.distanceTo(vb);
+	const tengah = va.clone().add(vb).multiplyScalar(0.5);
+	const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize());
+	return (
+		<mesh position={tengah} quaternion={q}>
+			<cylinderGeometry args={[tebal, tebal, pj, 5]} />
+			<meshStandardMaterial color={warna} roughness={0.9} />
+		</mesh>
+	);
+};
+
+/** Layar kain menggembung: potongan dinding silinder. */
+const Layar: React.FC<{p: V3; lebar: number; tinggi: number; warna: string; gembung?: number}> = ({p, lebar, tinggi, warna, gembung = 0.9}) => {
+	const r = lebar / (2 * Math.sin(gembung / 2));
+	return (
+		<mesh position={[p[0], p[1], p[2] - r * Math.cos(gembung / 2)]} rotation={[0, 0, 0]} castShadow receiveShadow>
+			<cylinderGeometry args={[r, r * 0.92, tinggi, 20, 1, true, -gembung / 2, gembung]} />
+			<meshStandardMaterial color={warna} roughness={0.95} side={THREE.DoubleSide} />
+		</mesh>
+	);
+};
+
 const Kapal: React.FC<{p: V3; layar: string; s?: number; putar?: number}> = ({p, layar, s = 1, putar = 0}) => (
 	<group position={p} scale={s} rotation={[0, putar, 0]}>
-		<Kotak p={[0, 0.5, 0]} s={[5, 1.1, 1.6]} warna={W.kayuTua} />
-		<Kotak p={[0, 1.1, 0]} s={[5.4, 0.2, 1.7]} warna={W.kayu} />
-		<Kotak p={[-2.3, 1.5, 0]} s={[1.2, 0.8, 1.5]} warna={W.kayu} />
-		<Silinder p={[0.4, 3.6, 0]} rAtas={0.08} t={5} warna={W.kayuTua} seg={8} />
-		<Silinder p={[-1.4, 3.0, 0]} rAtas={0.07} t={3.8} warna={W.kayuTua} seg={8} />
-		<Kotak p={[0.4, 3.9, 0.05]} s={[2.4, 2.6, 0.06]} warna={layar} kasar={0.95} />
-		<Kotak p={[-1.4, 3.2, 0.05]} s={[1.7, 1.8, 0.06]} warna={layar} kasar={0.95} />
-		<Kotak p={[0.4, 6.25, 0.0]} s={[0.7, 0.4, 0.03]} warna={layar} />
+		{/* lambung melengkung: setengah bola bawah, dipanjangkan */}
+		<mesh position={[0, 1.15, 0]} scale={[3.0, 1.15, 0.95]} castShadow receiveShadow>
+			<sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+			<meshStandardMaterial color={W.kayuTua} roughness={0.8} side={THREE.DoubleSide} />
+		</mesh>
+		<mesh position={[0, 1.15, 0]} scale={[3.0, 1, 0.95]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+			<circleGeometry args={[1, 32]} />
+			<meshStandardMaterial color="#B08A5E" roughness={0.9} />
+		</mesh>
+		{/* garis lambung */}
+		<mesh position={[0, 0.85, 0]} scale={[2.85, 1, 0.9]} rotation={[Math.PI / 2, 0, 0]}>
+			<torusGeometry args={[1, 0.05, 6, 40]} />
+			<meshStandardMaterial color="#C9A26A" roughness={0.7} />
+		</mesh>
+		{/* buritan tinggi */}
+		<Kotak p={[-2.2, 1.55, 0]} s={[1.1, 0.8, 1.3]} warna={W.kayu} />
+		<Kotak p={[-2.2, 1.98, 0]} s={[1.2, 0.08, 1.4]} warna={W.kayuTua} />
+		{/* cucur haluan */}
+		<Silinder p={[3.4, 1.55, 0]} rAtas={0.05} t={1.6} warna={W.kayuTua} r={[0, 0, 1.15]} seg={6} />
+		{/* tiang */}
+		<Silinder p={[0.5, 3.7, 0]} rAtas={0.07} rBawah={0.1} t={5.2} warna={W.kayuTua} seg={8} />
+		<Silinder p={[-1.3, 3.1, 0]} rAtas={0.06} rBawah={0.08} t={4} warna={W.kayuTua} seg={8} />
+		{/* palang layar */}
+		<Silinder p={[0.5, 5.45, 0.05]} rAtas={0.04} t={2.6} warna={W.kayuTua} r={[0, 0, Math.PI / 2]} seg={6} />
+		<Silinder p={[0.5, 3.2, 0.05]} rAtas={0.04} t={2.8} warna={W.kayuTua} r={[0, 0, Math.PI / 2]} seg={6} />
+		<Silinder p={[-1.3, 4.6, 0.05]} rAtas={0.035} t={1.9} warna={W.kayuTua} r={[0, 0, Math.PI / 2]} seg={6} />
+		<Layar p={[0.5, 4.35, 0.45]} lebar={2.5} tinggi={2.1} warna={layar} />
+		<Layar p={[-1.3, 3.85, 0.4]} lebar={1.8} tinggi={1.4} warna={layar} />
+		<Kotak p={[0.5, 6.5, 0]} s={[0.8, 0.45, 0.02]} warna={layar} />
+		{/* tali-temali */}
+		<Tali a={[0.5, 6.2, 0]} b={[3.95, 1.9, 0]} />
+		<Tali a={[0.5, 6.2, 0]} b={[-2.7, 2.0, 0.5]} />
+		<Tali a={[0.5, 6.2, 0]} b={[-2.7, 2.0, -0.5]} />
+		<Tali a={[-1.3, 5.0, 0]} b={[-2.7, 2.0, 0]} />
+		<Tali a={[0.5, 5.4, 0]} b={[0.6, 1.2, 0.9]} />
+		<Tali a={[0.5, 5.4, 0]} b={[0.6, 1.2, -0.9]} />
 	</group>
 );
 
@@ -115,6 +169,74 @@ const RumahRuncing: React.FC<{p: V3; dinding: string; atap?: string; h?: number}
 	</group>
 );
 
+/** Benteng batu: dinding berbalok, puncak bergerigi, meriam, tiang bendera. */
+const Benteng: React.FC<{p: V3; bendera: string}> = ({p, bendera}) => {
+	const batu = ['#A99B84', '#B5A78F', '#9C8F79', '#B0A28A'];
+	return (
+		<group position={p}>
+			{Array.from({length: 5}, (_, baris) =>
+				Array.from({length: 6}, (_, k) => (
+					<Kotak key={`${baris}-${k}`} p={[-2.5 + k * 1 + (baris % 2) * 0.5 - 0.25, 0.22 + baris * 0.44, 1.5]} s={[0.96, 0.4, 0.5]} warna={batu[(baris * 3 + k) % 4]} />
+				)),
+			)}
+			<Kotak p={[0, 1.1, 0]} s={[5.6, 2.2, 3]} warna="#A3957E" />
+			{[-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((x) => (
+				<Kotak key={x} p={[x, 2.45, 1.5]} s={[0.55, 0.5, 0.5]} warna="#B5A78F" />
+			))}
+			{/* menara sudut */}
+			<Silinder p={[-2.9, 1.6, 1.4]} rAtas={0.75} t={3.2} warna="#9C8F79" seg={12} />
+			<Silinder p={[2.9, 1.6, 1.4]} rAtas={0.75} t={3.2} warna="#9C8F79" seg={12} />
+			<Kerucut p={[-2.9, 3.6, 1.4]} r0={0.9} t={0.9} warna="#7D4E3A" seg={12} />
+			<Kerucut p={[2.9, 3.6, 1.4]} r0={0.9} t={0.9} warna="#7D4E3A" seg={12} />
+			{/* meriam */}
+			{[-1, 1].map((x) => (
+				<group key={x} position={[x, 2.25, 1.9]}>
+					<Silinder p={[0, 0.15, 0.35]} rAtas={0.09} rBawah={0.13} t={1.0} warna="#2E2B2A" r={[Math.PI / 2 - 0.15, 0, 0]} logam={0.4} kasar={0.5} />
+					<Silinder p={[-0.17, 0, 0]} rAtas={0.16} t={0.06} warna={W.kayuTua} r={[0, 0, Math.PI / 2]} />
+					<Silinder p={[0.17, 0, 0]} rAtas={0.16} t={0.06} warna={W.kayuTua} r={[0, 0, Math.PI / 2]} />
+				</group>
+			))}
+			<Silinder p={[0, 4.4, 0]} rAtas={0.06} t={4.4} warna={W.kayuTua} seg={6} />
+			<Tali a={[0, 6.5, 0]} b={[0.9, 2.2, 0.8]} tebal={0.015} />
+			<Layar p={[0.65, 6.15, 0.15]} lebar={1.2} tinggi={0.75} warna={bendera} gembung={0.6} />
+		</group>
+	);
+};
+
+/** Buah pala terbelah: kulit kuning, biji cokelat mengilap, fuli merah seperti jaring. */
+const PalaTerbelah: React.FC<{p: V3; s?: number}> = ({p, s = 1}) => (
+	<group position={p} scale={s}>
+		{/* belahan kiri & kanan (setengah bola kuning, sisi dalam krem) */}
+		{[-1, 1].map((sisi) => (
+			<group key={sisi} position={[sisi * 0.62, 0, 0]} rotation={[0, 0, sisi * 0.35]}>
+				<mesh castShadow receiveShadow rotation={[0, 0, (sisi * Math.PI) / 2]}>
+					<sphereGeometry args={[0.55, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
+					<meshStandardMaterial color="#E7C25A" roughness={0.55} side={THREE.DoubleSide} />
+				</mesh>
+				<mesh rotation={[0, (sisi * Math.PI) / 2, 0]} position={[sisi * 0.001, 0, 0]}>
+					<circleGeometry args={[0.53, 40]} />
+					<meshStandardMaterial color="#F2E2B6" roughness={0.8} side={THREE.DoubleSide} />
+				</mesh>
+			</group>
+		))}
+		{/* biji cokelat mengilap */}
+		<mesh position={[0, 0.05, 0]} scale={[0.36, 0.42, 0.34]} castShadow>
+			<sphereGeometry args={[1, 40, 30]} />
+			<meshStandardMaterial color="#5A3218" roughness={0.18} metalness={0.15} />
+		</mesh>
+		{/* fuli: pita merah berliku membungkus biji */}
+		{Array.from({length: 11}, (_, i) => {
+			const a = (i / 11) * Math.PI * 2;
+			return (
+				<mesh key={i} position={[0, 0.05, 0]} rotation={[0.5 * Math.sin(a * 3), a, 0.35 * Math.cos(a * 2)]} scale={[0.37, 0.43, 0.35]}>
+					<torusGeometry args={[1, 0.028, 6, 48, Math.PI * (0.7 + (i % 3) * 0.25)]} />
+					<meshStandardMaterial color="#C8261E" roughness={0.35} />
+				</mesh>
+			);
+		})}
+	</group>
+);
+
 const KotakBesi: React.FC<{p: V3; buka: boolean; s?: number}> = ({p, buka, s = 1}) => (
 	<group position={p} scale={s}>
 		<Kotak p={[0, 0.22, 0]} s={[0.9, 0.44, 0.62]} warna="#4F8A8B" kasar={0.6} />
@@ -135,7 +257,15 @@ const KotakBesi: React.FC<{p: V3; buka: boolean; s?: number}> = ({p, buka, s = 1
 	</group>
 );
 
-const Koin: React.FC<{p: V3; r?: V3}> = ({p, r}) => <Silinder p={p} rAtas={0.11} t={0.025} warna={W.emas} r={r} logam={0.7} kasar={0.3} seg={20} />;
+const Koin: React.FC<{p: V3; r?: V3}> = ({p, r}) => <Silinder p={p} rAtas={0.11} t={0.03} warna="#FFC93C" r={r} logam={0.55} kasar={0.22} seg={24} emisi="#8A5A00" emisiKuat={0.35} />;
+
+const TumpukKoin: React.FC<{p: V3; n: number}> = ({p, n}) => (
+	<group position={p}>
+		{Array.from({length: n}, (_, i) => (
+			<Koin key={i} p={[((i * 7) % 3) * 0.006, 0.015 + i * 0.032, ((i * 5) % 3) * 0.006]} />
+		))}
+	</group>
+);
 
 const Timbangan: React.FC<{p: V3; miring: number}> = ({p, miring}) => (
 	<group position={p}>
@@ -288,7 +418,7 @@ const SetPulau: React.FC = () => (
 	</>
 );
 
-const SetKebun: React.FC<Varian & {waktu: Waktu; lihatLaut?: boolean}> = ({bendera, waktu, lihatLaut}) => (
+const SetKebun: React.FC<Varian & {waktu: Waktu; lihatLaut?: boolean; penuh?: boolean}> = ({bendera, waktu, lihatLaut, penuh}) => (
 	<>
 		<Bidang p={[0, 0, lihatLaut ? 0 : 0]} s={[140, lihatLaut ? 34 : 140]} warna={W.rumput} />
 		<Bidang p={[0, 0.01, lihatLaut ? 0 : 0]} s={[2.4, lihatLaut ? 34 : 60]} warna={W.tanah} />
@@ -302,6 +432,13 @@ const SetKebun: React.FC<Varian & {waktu: Waktu; lihatLaut?: boolean}> = ({bende
 				)),
 			),
 		)}
+		{penuh
+			? Array.from({length: 5}, (_, baris) =>
+					Array.from({length: 7}, (_, k) => (
+						<PohonPala key={`pn${baris}-${k}`} p={[-9 + k * 3 + (baris % 2) * 1.5, 0, -3 - baris * 3.2]} s={1.05 + ((k + baris) % 3) * 0.08} />
+					)),
+				)
+			: null}
 		<Rumah p={[-7, 0, -18]} dinding="#C9A272" atap="#7D5A3A" putar={0.4} />
 		{!lihatLaut ? <Bola p={[10, -2, -32]} r={9} warna={W.rumputTua} s={[1.5, 0.8, 1]} /> : null}
 		{!lihatLaut ? <Kerucut p={[-6, 6, -55]} r0={14} t={18} warna="#90A07A" seg={10} /> : null}
@@ -318,8 +455,12 @@ const SetKebun: React.FC<Varian & {waktu: Waktu; lihatLaut?: boolean}> = ({bende
 	</>
 );
 
-const SetGudang: React.FC<Varian> = () => (
+type Bagian = 'semua' | 'belakang' | 'depan';
+
+const SetGudang: React.FC<Varian & {bagian?: Bagian}> = ({bagian = 'semua'}) => (
 	<>
+		{bagian !== 'depan' ? (
+		<>
 		<Bidang p={[0, 0, 0]} s={[30, 30]} warna="#B88E62" />
 		<pointLight position={[0, 4, 4]} intensity={10} distance={16} color="#FFE2B8" />
 		{Array.from({length: 14}, (_, i) => (
@@ -329,14 +470,15 @@ const SetGudang: React.FC<Varian> = () => (
 		<Kotak p={[3.5, 3.2, -4.85]} s={[1.8, 1.4, 0.1]} warna="#FFE3B0" bayangan={false} />
 		<pointLight position={[-3, 3.2, -3.5]} intensity={6} distance={12} color="#FFD49A" />
 		<pointLight position={[3.5, 3.2, -3.5]} intensity={6} distance={12} color="#FFD49A" />
-		<Meja p={[0, 0, 0]} w={3.6} d={1.6} warna={W.kayu} />
-		<Timbangan p={[0, 1.0, 0]} miring={-0.2} />
 		{/* peti koin */}
 		<group position={[-3.4, 0, 1.2]}>
 			<Kotak p={[0, 0.4, 0]} s={[1.4, 0.8, 0.9]} warna={W.kayuTua} />
 			<Kotak p={[0, 0.82, 0]} s={[1.3, 0.06, 0.8]} warna={W.emas} logam={0.6} kasar={0.35} />
-			{Array.from({length: 16}, (_, i) => (
-				<Koin key={i} p={[((i % 5) - 2) * 0.24, 0.88 + (i % 3) * 0.03, (Math.floor(i / 5) - 1.5) * 0.2]} r={[0.2 * (i % 3), 0, 0.15 * (i % 4)]} />
+			{Array.from({length: 22}, (_, i) => (
+				<Koin key={i} p={[((i % 5) - 2) * 0.24, 0.88 + (i % 3) * 0.03, (Math.floor(i / 5) - 2) * 0.17]} r={[0.25 * (i % 3), 0, 0.2 * (i % 4)]} />
+			))}
+			{([[-0.4, 0.86, 0.1, 7], [0.3, 0.86, -0.15, 10], [0.05, 0.86, 0.25, 5]] as const).map(([x, y, z, n], i) => (
+				<TumpukKoin key={`t${i}`} p={[x, y, z]} n={n} />
 			))}
 		</group>
 		{Array.from({length: 9}, (_, i) => (
@@ -348,6 +490,18 @@ const SetGudang: React.FC<Varian> = () => (
 		<Karung p={[-5, 0, -2]} s={1.1} warna="#C4A67A" />
 		<Kotak p={[5.2, 0.45, -2.6]} s={[1, 0.9, 1]} warna={W.kayu} />
 		<Kotak p={[5.2, 1.3, -2.6]} s={[0.8, 0.8, 0.8]} warna="#8A6040" />
+		</>
+		) : null}
+		{bagian !== 'belakang' ? (
+			<>
+				<Meja p={[0, 0, 0]} w={3.6} d={1.6} warna={W.kayu} />
+				<Timbangan p={[0, 1.0, 0]} miring={-0.2} />
+				<TumpukKoin p={[1.35, 1.0, 0.45]} n={9} />
+				<TumpukKoin p={[1.6, 1.0, 0.2]} n={6} />
+				<TumpukKoin p={[-1.45, 1.0, 0.5]} n={5} />
+				{bagian === 'depan' ? <pointLight position={[0, 3, 4]} intensity={10} distance={14} color="#FFE2B8" /> : null}
+			</>
+		) : null}
 	</>
 );
 
@@ -396,15 +550,7 @@ const SetKota: React.FC<Varian & {waktu: Waktu}> = ({kapal, benderaKota = 'orany
 			<RumahRuncing key={`b${i}`} p={[x, 0.6, -9]} dinding="#C4A27A" h={3.2} />
 		))}
 		<Kincir p={[9.5, 0.6, -6]} />
-		{/* benteng kecil + tiang bendera */}
-		<group position={[-13, 0.6, -5]}>
-			<Kotak p={[0, 1, 0]} s={[4, 2, 3]} warna="#A99B84" />
-			{[-1.5, -0.5, 0.5, 1.5].map((x) => (
-				<Kotak key={x} p={[x, 2.2, 1.4]} s={[0.5, 0.4, 0.3]} warna="#A99B84" />
-			))}
-			<Silinder p={[0, 3.6, 0]} rAtas={0.06} t={3.2} warna={W.kayuTua} seg={6} />
-			<Kotak p={[0.6, 4.8, 0]} s={[1.1, 0.7, 0.03]} warna={benderaKota === 'merah' ? W.merah : W.oranye} />
-		</group>
+		<Benteng p={[-13, 0.6, -5]} bendera={benderaKota === 'merah' ? W.merah : W.oranye} />
 		{Array.from({length: 6}, (_, i) => (
 			<PohonPala key={i} p={[-16 + i * 6.5, 0.6, -12 - (i % 2) * 2]} s={0.9} buah={false} />
 		))}
@@ -421,10 +567,31 @@ const SetKota: React.FC<Varian & {waktu: Waktu}> = ({kapal, benderaKota = 'orany
 	</>
 );
 
+const SetPala: React.FC = () => (
+	<>
+		<Bidang p={[0, 0, 0]} s={[40, 40]} warna={W.rumput} />
+		{/* alas daun pisang */}
+		<mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0.3]} scale={[1, 0.45, 1]} receiveShadow>
+			<circleGeometry args={[1.8, 32]} />
+			<meshStandardMaterial color="#5E8A3A" roughness={0.6} />
+		</mesh>
+		<PalaTerbelah p={[0, 0.58, 0]} />
+		<Bola p={[1.5, 0.3, -0.6]} r={0.3} warna="#E7C25A" detail={3} kasar={0.55} />
+		<PohonPala p={[-3, 0, -5]} s={1.3} />
+		<PohonPala p={[3.2, 0, -7]} s={1.3} />
+		<PohonPala p={[0, 0, -10]} s={1.3} />
+		<pointLight position={[1.5, 2.2, 2.5]} intensity={6} distance={8} color="#FFF0D0" />
+	</>
+);
+
 // ---------- Daftar sudut kamera ----------
-export type SudutSet = {set: 'pantai' | 'pulau' | 'kebun' | 'gudang' | 'ruang' | 'kota'; waktu: Waktu; pos: V3; lihat: V3; fov?: number; varian?: Varian; lihatLaut?: boolean};
+export type SudutSet = {set: 'pantai' | 'pulau' | 'kebun' | 'gudang' | 'ruang' | 'kota' | 'pala'; waktu: Waktu; pos: V3; lihat: V3; fov?: number; varian?: Varian; lihatLaut?: boolean; penuh?: boolean; bagian?: Bagian};
 
 export const SUDUT: Record<string, SudutSet> = {
+	'pala-terbelah': {set: 'pala', waktu: 'siang', pos: [0.5, 2.3, 3.6], lihat: [0, 0.45, 0], fov: 38},
+	'gudang-timbangan-belakang': {set: 'gudang', waktu: 'dalam', pos: [-0.1, 2.3, 7.8], lihat: [-0.1, 1.5, 0], fov: 44, bagian: 'belakang'},
+	'gudang-timbangan-depan': {set: 'gudang', waktu: 'dalam', pos: [-0.1, 2.3, 7.8], lihat: [-0.1, 1.5, 0], fov: 44, bagian: 'depan'},
+	'kebun-penuh-senja': {set: 'kebun', waktu: 'sore', pos: [0, 1.6, 8], lihat: [0, 1.7, -4], fov: 48, penuh: true},
 	'pantai-kotak-buka': {set: 'pantai', waktu: 'siang', pos: [-1.4, 1.9, 6.0], lihat: [-1.6, 0.7, 4.2], fov: 38, varian: {kotak: 'buka'}},
 	'pantai-kotak-tutup': {set: 'pantai', waktu: 'sore', pos: [-1.1, 1.5, 6.6], lihat: [-1.6, 0.6, 4.2], fov: 46, varian: {kotak: 'tutup'}},
 	'pantai-sedang': {set: 'pantai', waktu: 'siang', pos: [0, 2.6, 14], lihat: [0, 1.1, 0], fov: 50},
@@ -475,14 +642,16 @@ export const Set3D: React.FC<{sudut: string}> = ({sudut}) => {
 					width={width}
 					height={height}
 					shadows={{type: THREE.PCFShadowMap}}
-					gl={{toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05}}
+					gl={{toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05, alpha: true, premultipliedAlpha: false}}
 				>
 					<Kamera pos={s.pos} lihat={s.lihat} fov={s.fov} />
-					<Suasana waktu={s.waktu} kabutDekat={s.set === 'pulau' ? 40 : s.set === 'ruang' || s.set === 'gudang' ? 10 : 14} kabutJauh={s.set === 'pulau' ? 140 : s.set === 'ruang' || s.set === 'gudang' ? 30 : 70} luasBayangan={s.set === 'pulau' ? 30 : 18} />
+					{s.bagian === 'depan' ? null : <Suasana waktu={s.waktu} kabutDekat={s.set === 'pulau' ? 40 : s.set === 'ruang' || s.set === 'gudang' ? 10 : 14} kabutJauh={s.set === 'pulau' ? 140 : s.set === 'ruang' || s.set === 'gudang' ? 30 : 70} luasBayangan={s.set === 'pulau' ? 30 : 18} />}
+					{s.bagian === 'depan' ? <><hemisphereLight args={['#FFE6C4', '#8B6A4F', 1.3]} /><directionalLight position={[5, 8, 6]} intensity={2} color="#FFD7A0" /></> : null}
 					{s.set === 'pantai' ? <SetPantai {...v} waktu={s.waktu} /> : null}
 					{s.set === 'pulau' ? <SetPulau /> : null}
-					{s.set === 'kebun' ? <SetKebun {...v} waktu={s.waktu} lihatLaut={s.lihatLaut} /> : null}
-					{s.set === 'gudang' ? <SetGudang {...v} /> : null}
+					{s.set === 'kebun' ? <SetKebun {...v} waktu={s.waktu} lihatLaut={s.lihatLaut} penuh={s.penuh} /> : null}
+					{s.set === 'pala' ? <SetPala /> : null}
+					{s.set === 'gudang' ? <SetGudang {...v} bagian={s.bagian} /> : null}
 					{s.set === 'ruang' ? <SetRuang {...v} /> : null}
 					{s.set === 'kota' ? <SetKota {...v} waktu={s.waktu} /> : null}
 				</ThreeCanvas>
