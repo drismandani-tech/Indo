@@ -65,6 +65,8 @@ def objek_mesh(nama, bm, bahan=None):
 def _tex(nt, path, warna=True, skala=None, vektor=None):
     n = nt.nodes.new('ShaderNodeTexImage')
     n.image = bpy.data.images.load(path, check_existing=True)
+    n.projection = 'BOX'  # tekstur tidak bergaris di dinding tegak
+    n.projection_blend = 0.25
     if not warna:
         n.image.colorspace_settings.name = 'Non-Color'
     if vektor is not None:
@@ -168,14 +170,22 @@ def impor_gltf(aid, lokasi=(0, 0, 0), rot_z=0.0, skala=1.0, salin_dari=None):
     if salin_dari is not None:
         induk = bpy.data.objects.new(f'{aid}_salin', None)
         bpy.context.scene.collection.objects.link(induk)
-        for anak in salin_dari.children:
-            c = anak.copy()
-            bpy.context.scene.collection.objects.link(c)
-            c.parent = induk
+        def _salin(sumber, induk_baru):  # rekursif: anak bertingkat ikut tersalin
+            for anak in sumber.children:
+                c = anak.copy()
+                bpy.context.scene.collection.objects.link(c)
+                c.parent = induk_baru
+                c.matrix_parent_inverse = anak.matrix_parent_inverse.copy()
+                _salin(anak, c)
+        _salin(salin_dari, induk)
     else:
         sebelum = set(bpy.context.scene.objects)
         bpy.ops.import_scene.gltf(filepath=os.path.join(ASET, 'model', aid, f'{aid}.gltf'))
         baru = [o for o in bpy.context.scene.objects if o not in sebelum]
+        for o in list(baru):  # beberapa file glTF membawa objek bantu (Icosphere) — buang
+            if o.name.startswith('Icosphere'):
+                baru.remove(o)
+                bpy.data.objects.remove(o)
         induk = bpy.data.objects.new(aid, None)
         bpy.context.scene.collection.objects.link(induk)
         for o in baru:
@@ -196,7 +206,7 @@ def semua_anak(ob):
 
 
 # ---------------------------------------------------------------- langit & matahari
-def langit_hdri(nama_file, kuat_cahaya=0.55, kuat_latar=1.0, putar_deg=0.0):
+def langit_hdri(nama_file, kuat_cahaya=0.55, kuat_latar=1.0, putar_deg=0.0, warna=None):
     """HDRI sebagai lingkungan + langit yang terlihat. Cahaya HDRI diredam, matahari dari lampu Sun."""
     w = bpy.data.worlds.new('dunia')
     bpy.context.scene.world = w
@@ -217,6 +227,14 @@ def langit_hdri(nama_file, kuat_cahaya=0.55, kuat_latar=1.0, putar_deg=0.0):
     jepit.inputs['Factor'].default_value = 1.0
     jepit.inputs[7].default_value = (6, 6, 6, 1)
     nt.links.new(env.outputs['Color'], jepit.inputs[6])
+    if warna is not None:  # rona langit (mis. sore keemasan)
+        rona = nt.nodes.new('ShaderNodeMix')
+        rona.data_type = 'RGBA'
+        rona.blend_type = 'MULTIPLY'
+        rona.inputs['Factor'].default_value = 1.0
+        rona.inputs[7].default_value = (*warna, 1)
+        nt.links.new(jepit.outputs[2], rona.inputs[6])
+        jepit = rona
     bg_cahaya = nt.nodes.new('ShaderNodeBackground')
     bg_cahaya.inputs['Strength'].default_value = kuat_cahaya
     nt.links.new(jepit.outputs[2], bg_cahaya.inputs['Color'])
@@ -357,3 +375,18 @@ def tulis_json(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
         json.dump(data, f, indent=1)
+
+
+def kalikan_warna(bahan, rgb):
+    """Kalikan warna dasar bahan dengan rgb (mis. mewarnai kain putih jadi goni)."""
+    nt = bahan.node_tree
+    b = nt.nodes['Principled BSDF']
+    asal = b.inputs['Base Color'].links[0].from_socket
+    m = nt.nodes.new('ShaderNodeMix')
+    m.data_type = 'RGBA'
+    m.blend_type = 'MULTIPLY'
+    m.inputs['Factor'].default_value = 1.0
+    m.inputs[7].default_value = (*rgb, 1)
+    nt.links.new(asal, m.inputs[6])
+    nt.links.new(m.outputs[2], b.inputs['Base Color'])
+    return bahan

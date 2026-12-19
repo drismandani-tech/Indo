@@ -1,15 +1,18 @@
-// Shorts "Pulau Run, bukan ditukar Manhattan" — gaya Bulat Lidi (karakter-v4 + set 3D diam).
-import React from 'react';
-import {AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+// Shorts "Pulau Run, bukan ditukar Manhattan" — gaya Bulat Lidi revisi 2:
+// tokoh karakter-v5 (mata & mulut terpisah) berdiri di set 3D Blender (public/sets/pulau-run-v2/).
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, continueRender, delayRender, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Audio} from '@remotion/media';
-import {Tokoh, KataBicara, NamaTokoh, NamaFiguran} from '../../bulat-lidi/Tokoh';
+import {Tokoh, Kata as KataV5} from '../../Tokoh';
+import {SetDunia, InfoSet, PosisiTokoh, TokohDiSet, WARNA_HANGAT, namaRig} from '../../bulat-lidi/SetDunia';
 import {Caption} from '../../bulat-lidi/Caption';
-import {GambarSet, Gerak, Lapis, useKamera} from '../../bulat-lidi/Kamera2D';
+import {Gerak, Lapis, useKamera} from '../../bulat-lidi/Kamera2D';
 import waktuJson from './waktu.json';
 import storyboard from './storyboard.json';
 import shotWaktu from './shot-waktu.json';
 
 const FPS = 30;
+const FOLDER_SET = 'pulau-run-v2';
 type Kata = {teks: string; startMs: number; endMs: number; baris: number; tokoh: string};
 const KATA = (waktuJson as {kata: Kata[]}).kata;
 export const DURASI_DETIK = (waktuJson as {durasi: number}).durasi;
@@ -21,191 +24,171 @@ const MULAI: Record<string, number> = Object.fromEntries(shotWaktu.map((w) => [w
 const DURASI: Record<string, number> = Object.fromEntries(shotWaktu.map((w) => [w.id, w.durasi]));
 const durasiShot = (i: number) => DURASI[SHOTS[i].id];
 
-const bicaraTokoh = (nama: string): KataBicara[] => KATA.filter((k) => k.tokoh === nama).map((k) => ({teks: k.teks, startMs: k.startMs, endMs: k.endMs}));
-const BICARA: Record<string, KataBicara[]> = {
-	'kang-ulik': bicaraTokoh('kang-ulik'),
-	'si-oyen': bicaraTokoh('si-oyen'),
-	'mbak-tika': bicaraTokoh('mbak-tika'),
-};
+/** Kata yang diucapkan tokoh, dalam detik relatif terhadap awal shot (untuk levelMulut di Tokoh v5). */
+const kataTokoh = (nama: string, mulaiFrame: number): KataV5[] =>
+	KATA.filter((k) => k.tokoh === namaRig(nama)).map((k) => ({teks: k.teks, mulai: k.startMs / 1000 - mulaiFrame / FPS, selesai: k.endMs / 1000 - mulaiFrame / FPS}));
 
 // ---------- Konfigurasi tokoh per shot ----------
 type Kunci<T> = [T, number][]; // [nilai, fraksi durasi shot]
 type Benda = 'biji' | 'pala-emas';
-type TokohShot = {
-	nama: NamaTokoh | NamaFiguran;
-	figuran?: boolean;
-	x: number;
-	y: number;
-	tinggi: number;
+type Anim = {
+	nama: string;
+	/** ekspresi mata; pergantian ditempel ke awal kata terdekat & ditahan >= 0,8 detik */
 	eks?: Kunci<string>;
 	/** sudut lengan (derajat, + = ke luar/atas). Hindari 65-115 (lurus horizontal). */
 	kiri?: Kunci<number>;
 	kanan?: Kunci<number>;
-	kepala?: Kunci<number>;
 	balik?: boolean;
-	jalan?: [number, number]; // x awal → akhir
-	masuk?: 'pop' | 'kiri' | 'kanan';
-	blur?: number;
-	k?: number; // parallax
-	seed?: string;
-	/** benda dipegang di tangan lengan-kanan (sisi layar kanan, atau kiri bila balik) */
+	masuk?: 'pop';
 	pegang?: Benda;
-	/** ayunan lengan otomatis di awal tiap kalimat (bawaan: ya untuk tokoh bicara) */
+	/** ayunan lengan otomatis di awal tiap kalimat (bawaan: ya) */
 	ayun?: boolean;
 };
+/** Tokoh dekat kamera (close-up / setengah badan): kaki di luar layar, ditaruh manual. x,y = tengah bawah kotak 400x640. */
+type Manual = Anim & {x: number; y: number; tinggi: number; blur?: number; k?: number};
 type Ekstra = 'ikan' | 'koin-jatuh' | 'kilau' | 'kilau-koin' | 'gembok-klik';
 type Shot = {
-	bg: string;
-	/** lapisan set di depan tokoh (PNG transparan), mis. meja + timbangan */
-	bgDepan?: string;
+	set: string;
+	cermin?: boolean;
 	blur?: number;
 	gerak: Gerak;
-	tokoh?: TokohShot[];
-	depan?: 'daun' | 'daun-kanan' | 'bingkai';
+	/** tokoh yang berdiri di set (posisi dari JSON Blender) */
+	diSet?: Anim[];
+	manual?: Manual[];
 	ekstra?: Ekstra[];
-	cermin?: boolean;
-	/** posisi caption (0,56-0,60 tinggi layar) */
 	captionY?: number;
 	/** kata yang sudah tertulis di benda pada shot ini: caption-nya tidak ditampilkan supaya tidak dobel */
 	tulisanBenda?: string[];
 };
 
-// Ukuran: sedang = kepala di atas caption, badan sampai lutut; close-up = wajah + topi memenuhi layar (lebar ~97%).
-const SEDANG = {y: 1700, tinggi: 1500};
+/** Set yang punya lapisan depan (<nama>-depan.png). */
+const ADA_DEPAN = new Set(['pantai-A', 'pantai-A-sore', 'pantai-tika-sore', 'pantai-B', 'kebun-sedang', 'kebun-sore', 'kebun-penuh-senja', 'gudang-sedang', 'gudang-timbangan']);
+
 const CU = {x: 540, y: 2386, tinggi: 2800};
 const CU_OYEN = {x: 540, y: 1480, tinggi: 2050};
-const KIRI = 360; // sepertiga kiri
-const KANAN = 720; // sepertiga kanan
 
 const SHOT: Record<string, Shot> = {
 	// HOOK: close-up pala terbelah, push-in
-	s01: {bg: 'pala-terbelah', gerak: {zoom: [1.0, 1.14]}, ekstra: ['kilau']},
-	// potong ke close-up wajah kaget → semangat
-	s02: {
-		bg: 'pantai-sedang', blur: 8, gerak: {zoom: [1.0, 1.05], shakeDi: [2]},
-		tokoh: [{nama: 'kang-ulik', ...CU, eks: [['kaget', 0], ['ketawa', 0.55]], kiri: [[25, 0], [45, 0.5]], kanan: [[25, 0], [45, 0.5]], kepala: [[0, 0], [4, 0.6]]}],
-	},
-	s03: {bg: 'pantai-rendah', blur: 7, gerak: {zoom: [1.0, 1.06]}, tokoh: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]], kepala: [[0, 0], [8, 0.3]]}]},
-	// sedang, sepertiga kiri, memegang biji ke arah Oyen
-	s04: {
-		bg: 'pantai-sedang', blur: 5, gerak: {geser: [-1, 2]}, cermin: true,
-		tokoh: [
-			{nama: 'kang-ulik', x: KIRI, ...SEDANG, eks: [['ketawa', 0], ['senyum', 0.4]], kanan: [[30, 0], [50, 0.3]], kiri: [[15, 0]], pegang: 'biji'},
-			{nama: 'si-oyen', x: 860, y: 1730, tinggi: 640, eks: [['curiga', 0], ['senang', 0.6]], balik: true},
-		],
-	},
-	s05: {bg: 'pulau-lebar', gerak: {zoom: [1.0, 1.07], naik: [1, -1]}},
-	// jalan di pantai dari kanan ke kiri (dicerminkan), kaget di "kecil banget"
-	s06: {
-		bg: 'pantai-jalan', blur: 4, gerak: {geser: [-4, 4]},
-		tokoh: [{nama: 'kang-ulik', x: KANAN, ...SEDANG, balik: true, jalan: [780, 380], eks: [['senyum', 0], ['kaget', 0.55]], kiri: [[20, 0]], kanan: [[20, 0], [45, 0.55]]}],
-	},
-	// papan: Kang Ulik di kiri menunjuk ke papan
-	s07: {
-		bg: 'pantai-papan', blur: 2, gerak: {zoom: [1.0, 1.05]},
-		tokoh: [{nama: 'kang-ulik', x: 210, y: 2330, tinggi: 1300, eks: [['heran', 0], ['senyum', 0.5]], kanan: [[40, 0], [135, 0.15]], kiri: [[15, 0]], ayun: false}],
-		tulisanBenda: ['tiga', 'kilometer'],
-	},
-	// kebun pala: Kang Ulik berjalan, warga memetik pala
-	s08: {
-		bg: 'kebun-sedang', blur: 4, gerak: {geser: [-3, 3]}, depan: 'daun-kanan',
-		tokoh: [
-			{nama: 'petani', figuran: true, x: 180, y: 1380, tinggi: 640, kanan: [[130, 0], [145, 0.5], [130, 1]], seed: 'p1', k: 1.05},
-			{nama: 'ibu-warung', figuran: true, x: 900, y: 1400, tinggi: 660, kiri: [[125, 0], [140, 0.6]], balik: true, seed: 'p2', k: 1.05},
-			{nama: 'kang-ulik', x: 300, ...SEDANG, jalan: [260, 620], eks: [['senyum', 0]], kiri: [[20, 0]], kanan: [[20, 0], [40, 0.5]]},
-		],
-	},
+	s01: {set: 'kebun-pala-terbelah', gerak: {zoom: [1.0, 1.14]}, ekstra: ['kilau']},
+	s02: {set: 'pantai-rendah', blur: 8, gerak: {zoom: [1.0, 1.05], shakeDi: [2]},
+		manual: [{nama: 'kang-ulik', ...CU, eks: [['kaget', 0], ['ketawa', 0.55]], kiri: [[25, 0], [45, 0.5]], kanan: [[25, 0], [45, 0.5]]}]},
+	s03: {set: 'pantai-rendah', cermin: true, blur: 7, gerak: {zoom: [1.0, 1.06]}, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]]}]},
+	// sedang: Kang Ulik memegang biji, Oyen di sampingnya
+	s04: {set: 'pantai-A', gerak: {zoom: [1.0, 1.05]},
+		diSet: [
+			{nama: 'kang-ulik', eks: [['ketawa', 0], ['senyum', 0.4]], kanan: [[30, 0], [50, 0.3]], kiri: [[15, 0]], pegang: 'biji'},
+			{nama: 'si-oyen', eks: [['curiga', 0], ['senang', 0.6]], balik: true},
+		]},
+	s05: {set: 'pantai-pulau-lebar', gerak: {zoom: [1.0, 1.07], naik: [1, -1]}},
+	s06: {set: 'pantai-jalan', gerak: {geser: [-4, 4], zoom: [1.0, 1.05]},
+		diSet: [{nama: 'kang-ulik', balik: true, eks: [['senyum', 0], ['kaget', 0.55]], kiri: [[20, 0]], kanan: [[20, 0], [45, 0.55]]}]},
+	// papan: Kang Ulik menunjuk ke papan
+	s07: {set: 'pantai-papan', gerak: {zoom: [1.0, 1.05]},
+		diSet: [{nama: 'kang-ulik', eks: [['mikir', 0], ['senyum', 0.5]], kanan: [[40, 0], [135, 0.15]], kiri: [[15, 0]], ayun: false}],
+		tulisanBenda: ['tiga', 'kilometer']},
+	// kebun pala: warga memetik pala
+	s08: {set: 'kebun-sedang', gerak: {geser: [-3, 3]},
+		diSet: [
+			{nama: 'figuran-petani', eks: [['senyum', 0]], kanan: [[130, 0], [145, 0.5], [130, 1]], ayun: false},
+			{nama: 'figuran-ibu-warung', eks: [['senyum', 0]], kiri: [[125, 0], [140, 0.6]], balik: true, ayun: false},
+			{nama: 'kang-ulik', eks: [['senyum', 0]], kiri: [[20, 0]], kanan: [[20, 0], [40, 0.5]]},
+		]},
 	// timbangan + pedagang di balik meja
-	s09: {
-		bg: 'gudang-timbangan-belakang', bgDepan: 'gudang-timbangan-depan', gerak: {zoom: [1.0, 1.06]}, ekstra: ['kilau-koin'],
-		tokoh: [{nama: 'pekerja', figuran: true, x: 560, y: 1450, tinggi: 900, eks: [['senyum', 0], ['ketawa', 0.5]], kiri: [[20, 0], [45, 0.4]], kanan: [[30, 0]], k: 1}],
-	},
-	// close-up reaksi, dicerminkan
-	s10: {bg: 'gudang-sedang', blur: 8, gerak: {zoom: [1.02, 1.06], shakeDi: [6]}, tokoh: [{nama: 'kang-ulik', ...CU, balik: true, eks: [['heran', 0], ['kaget', 0.2]], kiri: [[15, 0], [50, 0.22]], kanan: [[15, 0], [50, 0.22]]}]},
-	s11: {bg: 'gudang-peti', gerak: {naik: [-2, 2], zoom: [1.02, 1.06]}, ekstra: ['koin-jatuh', 'kilau-koin']},
-	s12: {bg: 'pantai-kapal-merah', gerak: {geser: [2, -2], zoom: [1.0, 1.04]}},
-	s13: {bg: 'pantai-kapal-oranye', gerak: {whip: 'kanan', zoom: [1.02, 1.06]}},
-	// sedang kanan, dicerminkan, tangan menyapu "semua"
-	s14: {
-		bg: 'kebun-sedang', blur: 5, gerak: {zoom: [1.0, 1.05]}, depan: 'daun',
-		tokoh: [{nama: 'kang-ulik', x: KANAN, ...SEDANG, balik: true, eks: [['serius', 0], ['kesal', 0.45]], kiri: [[15, 0], [50, 0.35]], kanan: [[15, 0], [50, 0.35]]}],
-	},
-	s15: {bg: 'kebun-bendera', gerak: {geser: [-3, 3], zoom: [1.0, 1.04]}},
-	// setengah badan kiri, telunjuk ke atas
-	s16: {
-		bg: 'pantai-sedang-sore', blur: 6, gerak: {zoom: [1.0, 1.06]},
-		tokoh: [{nama: 'kang-ulik', x: KIRI, y: 2050, tinggi: 2000, eks: [['skeptis', 0]], kanan: [[30, 0], [140, 0.25]], kepala: [[0, 0], [6, 0.4]], ayun: false}],
-	},
-	s17: {bg: 'ruang-dokumen', gerak: {zoom: [1.0, 1.06]}, tulisanBenda: ['1667']},
-	s18: {bg: 'kota-lebar', gerak: {geser: [-2, 2], zoom: [1.0, 1.04]}},
-	s19: {
-		bg: 'pantai-sedang-sore', blur: 5, gerak: {zoom: [1.02, 1.04]},
-		tokoh: [
-			{nama: 'mbak-tika', x: KANAN, ...SEDANG, masuk: 'pop', eks: [['skeptis', 0]], kanan: [[10, 0], [140, 0.25], [40, 0.7]]},
-			{nama: 'kang-ulik', x: 180, y: 2350, tinggi: 1900, eks: [['kaget', 0], ['senyum', 0.7]], blur: 6, k: 1.6},
-		],
-	},
-	s21: {bg: 'kota-bendera-merah', gerak: {geser: [3, -3], zoom: [1.0, 1.05]}},
-	// di samping meja perundingan, menunjuk dokumen
-	s22: {
-		bg: 'ruang-sedang', blur: 4, gerak: {geser: [-2, 2]}, depan: 'bingkai',
-		tokoh: [{nama: 'kang-ulik', x: KIRI, ...SEDANG, eks: [['senyum', 0], ['ketawa', 0.6]], kanan: [[20, 0], [40, 0.15]], kiri: [[15, 0]]}],
-	},
-	s23: {bg: 'ruang-meja', blur: 6, gerak: {zoom: [1.0, 1.07]}, tokoh: [{nama: 'si-oyen', ...CU_OYEN, eks: [['curiga', 0], ['kesal', 0.6]]}], ekstra: ['ikan']},
-	s24: {bg: 'pantai-kapal-oranye', gerak: {geser: [-2, 1], zoom: [1.04, 1.08]}},
-	s25: {bg: 'kota-kapal-merah', gerak: {geser: [2, -1], zoom: [1.0, 1.05]}},
-	s26: {bg: 'ruang-meja', blur: 6, gerak: {zoom: [1.02, 1.07]}, tokoh: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]], kepala: [[0, 0], [-8, 0.4]]}]},
-	// pendapat: berjalan di kebun sore
-	s27: {
-		bg: 'kebun-sedang-sore', blur: 5, gerak: {geser: [3, -3]}, depan: 'daun',
-		tokoh: [{nama: 'kang-ulik', x: KANAN, ...SEDANG, balik: true, jalan: [760, 420], eks: [['mikir', 0], ['senyum', 0.6]], kiri: [[20, 0]], kanan: [[20, 0]]}],
-	},
-	s28: {bg: 'kota-atas', gerak: {zoom: [1.0, 1.06]}},
+	s09: {set: 'gudang-timbangan', gerak: {zoom: [1.0, 1.06]}, ekstra: ['kilau-koin'],
+		diSet: [{nama: 'figuran-pekerja', eks: [['senyum', 0], ['ketawa', 0.5]], kiri: [[20, 0], [45, 0.4]], kanan: [[30, 0]], ayun: false}]},
+	s10: {set: 'gudang-sedang', blur: 8, gerak: {zoom: [1.02, 1.06], shakeDi: [6]},
+		diSet: [], manual: [{nama: 'kang-ulik', ...CU, balik: true, eks: [['mikir', 0], ['kaget', 0.2]], kiri: [[15, 0], [50, 0.22]], kanan: [[15, 0], [50, 0.22]]}]},
+	s11: {set: 'gudang-peti', gerak: {naik: [-2, 2], zoom: [1.02, 1.06]}, ekstra: ['koin-jatuh', 'kilau-koin']},
+	s12: {set: 'pantai-kapal-merah', gerak: {geser: [2, -2], zoom: [1.0, 1.04]}},
+	s13: {set: 'pantai-kapal-oranye', gerak: {whip: 'kanan', zoom: [1.02, 1.06]}},
+	s14: {set: 'kebun-sedang', cermin: true, gerak: {zoom: [1.0, 1.05]},
+		diSet: [
+			{nama: 'figuran-petani', eks: [['serius', 0]], kanan: [[130, 0]], ayun: false},
+			{nama: 'figuran-ibu-warung', eks: [['senyum', 0]], kiri: [[125, 0]], balik: true, ayun: false},
+			{nama: 'kang-ulik', eks: [['serius', 0], ['kesal', 0.45]], kiri: [[15, 0], [50, 0.35]], kanan: [[15, 0], [50, 0.35]]},
+		]},
+	s15: {set: 'kebun-bendera', gerak: {geser: [-3, 3], zoom: [1.0, 1.04]}},
+	s16: {set: 'pantai-rendah-sore', blur: 6, gerak: {zoom: [1.0, 1.06]},
+		manual: [{nama: 'kang-ulik', x: 360, y: 2050, tinggi: 2000, eks: [['skeptis', 0]], kanan: [[30, 0], [140, 0.25]], ayun: false}]},
+	s17: {set: 'ruang-dokumen', gerak: {zoom: [1.0, 1.06]}, tulisanBenda: ['1667']},
+	s18: {set: 'kota-lebar', gerak: {geser: [-2, 2], zoom: [1.0, 1.04]}},
+	s19: {set: 'pantai-tika-sore', gerak: {zoom: [1.02, 1.04]},
+		diSet: [{nama: 'mbak-tika', masuk: 'pop', eks: [['skeptis', 0]], kanan: [[10, 0], [140, 0.25], [40, 0.7]]}],
+		manual: [{nama: 'kang-ulik', x: 180, y: 2350, tinggi: 1900, eks: [['kaget', 0], ['senyum', 0.7]], blur: 6, k: 1.6}]},
+	s21: {set: 'kota-bendera-merah', gerak: {geser: [3, -3], zoom: [1.0, 1.05]}},
+	// di samping meja perundingan
+	s22: {set: 'ruang-sedang', gerak: {geser: [-2, 2]},
+		diSet: [{nama: 'kang-ulik', eks: [['senyum', 0], ['ketawa', 0.6]], kanan: [[20, 0], [40, 0.15]], kiri: [[15, 0]]}]},
+	s23: {set: 'ruang-meja', blur: 6, gerak: {zoom: [1.0, 1.07]}, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['curiga', 0], ['kesal', 0.6]]}], ekstra: ['ikan']},
+	s24: {set: 'pantai-kapal-oranye', cermin: true, gerak: {geser: [-2, 1], zoom: [1.04, 1.08]}},
+	s25: {set: 'kota-kapal-merah', gerak: {geser: [2, -1], zoom: [1.0, 1.05]}},
+	s26: {set: 'ruang-meja', cermin: true, blur: 6, gerak: {zoom: [1.02, 1.07]}, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]]}]},
+	// pendapat: kebun sore
+	s27: {set: 'kebun-sore', gerak: {geser: [3, -3], zoom: [1.0, 1.04]},
+		diSet: [{nama: 'kang-ulik', eks: [['mikir', 0], ['senyum', 0.6]], kiri: [[20, 0]], kanan: [[20, 0]]}]},
+	s28: {set: 'kota-lebar', cermin: true, gerak: {zoom: [1.0, 1.06]}},
 	// "pala itu emasnya": memegang pala berkilau
-	s29: {
-		bg: 'kebun-pala-dekat', blur: 7, gerak: {zoom: [1.0, 1.05]},
-		tokoh: [{nama: 'kang-ulik', x: 600, y: 2150, tinggi: 2100, eks: [['ketawa', 0]], kanan: [[40, 0], [135, 0.15]], pegang: 'pala-emas', ayun: false}],
-		ekstra: ['kilau'],
-	},
-	// monopoli: warga Banda kesal, dekat, kebun penuh
-	s30: {
-		bg: 'kebun-penuh-senja', blur: 3, gerak: {zoom: [1.0, 1.04]},
-		tokoh: [
-			{nama: 'pemuda', figuran: true, x: 150, y: 1500, tinggi: 880, eks: [['kesal', 0]], kanan: [[25, 0], [50, 0.4]], seed: 'q1', k: 1.1},
-			{nama: 'ibu-warung', figuran: true, x: 930, y: 1500, tinggi: 880, eks: [['sedih', 0], ['kesal', 0.5]], balik: true, kiri: [[20, 0], [45, 0.3]], seed: 'q2', k: 1.1},
-			{nama: 'bapak-sarung', figuran: true, x: 380, y: 1560, tinggi: 960, eks: [['kesal', 0]], kiri: [[20, 0], [140, 0.3]], seed: 'q3'},
-			{nama: 'pekerja', figuran: true, x: 700, y: 1560, tinggi: 960, eks: [['kesal', 0]], balik: true, kanan: [[30, 0], [55, 0.5]], seed: 'q4'},
-			{nama: 'petani', figuran: true, x: 540, y: 1680, tinggi: 1000, eks: [['sedih', 0], ['kesal', 0.4]], kiri: [[20, 0], [50, 0.45]], kanan: [[20, 0], [50, 0.45]], seed: 'q5', k: 1.35},
-			{nama: 'pemuda', figuran: true, x: 120, y: 1800, tinggi: 1050, eks: [['kesal', 0]], kanan: [[40, 0]], seed: 'q6', k: 1.5, blur: 3},
-		],
-	},
-	// close-up sedih → serius, di tengah
-	s31: {bg: 'kebun-sedang-sore', blur: 8, gerak: {zoom: [1.0, 1.04]}, tokoh: [{nama: 'kang-ulik', ...CU, eks: [['sedih', 0], ['serius', 0.55]], kiri: [[10, 0]], kanan: [[10, 0]], ayun: false}]},
-	// kembali ke pantai: menyimpan pala di kotak (kotak di kiri bawah)
-	s32: {
-		bg: 'pantai-sedang-sore', blur: 4, gerak: {geser: [2, -1]}, depan: 'daun-kanan',
-		tokoh: [
-			{nama: 'kang-ulik', x: KANAN, ...SEDANG, balik: true, eks: [['senyum', 0]], kanan: [[50, 0], [25, 0.7]], pegang: 'biji'},
-			{nama: 'si-oyen', x: 300, y: 1730, tinggi: 640, eks: [['senang', 0]]},
-		],
-	},
-	s33: {bg: 'pantai-kotak-tutup', gerak: {zoom: [1.0, 1.07]}, ekstra: ['gembok-klik']},
-	s34: {
-		bg: 'pantai-rendah', blur: 7, gerak: {whip: 'kiri', zoom: [1.0, 1.05]},
-		tokoh: [
-			{nama: 'kang-ulik', x: 860, y: 1500, tinggi: 900, eks: [['ketawa', 0]], blur: 5, k: 0.9, kanan: [[30, 0], [50, 0.5]]},
-			{nama: 'si-oyen', x: 470, y: 1540, tinggi: 1900, eks: [['sok-tahu', 0]], kepala: [[0, 0], [10, 0.5]]},
-		],
-	},
+	s29: {set: 'kebun-bendera', blur: 7, gerak: {zoom: [1.0, 1.05]},
+		manual: [{nama: 'kang-ulik', x: 600, y: 2150, tinggi: 2100, eks: [['ketawa', 0]], kanan: [[40, 0], [135, 0.15]], pegang: 'pala-emas', ayun: false}],
+		ekstra: ['kilau']},
+	// monopoli: warga Banda kesal, kebun senja
+	s30: {set: 'kebun-penuh-senja', gerak: {zoom: [1.0, 1.04]},
+		diSet: [
+			{nama: 'figuran-pemuda', eks: [['kesal', 0]], kanan: [[25, 0], [50, 0.4]]},
+			{nama: 'figuran-ibu-warung', eks: [['sedih', 0], ['kesal', 0.5]], balik: true, kiri: [[20, 0], [45, 0.3]]},
+			{nama: 'figuran-bapak-sarung', eks: [['kesal', 0]], kiri: [[20, 0], [140, 0.3]]},
+			{nama: 'figuran-pekerja', eks: [['kesal', 0]], balik: true, kanan: [[30, 0], [55, 0.5]]},
+			{nama: 'figuran-petani', eks: [['sedih', 0], ['kesal', 0.4]], kiri: [[20, 0], [50, 0.45]], kanan: [[20, 0], [50, 0.45]]},
+			{nama: 'figuran-pemuda#2', eks: [['kesal', 0]], kanan: [[40, 0]]},
+		]},
+	s31: {set: 'kebun-sore', blur: 8, gerak: {zoom: [1.0, 1.04]}, diSet: [],
+		manual: [{nama: 'kang-ulik', ...CU, eks: [['sedih', 0], ['serius', 0.55]], kiri: [[10, 0]], kanan: [[10, 0]], ayun: false}]},
+	// kembali ke pantai sore: menyimpan pala
+	s32: {set: 'pantai-A-sore', gerak: {geser: [2, -1], zoom: [1.0, 1.04]},
+		diSet: [
+			{nama: 'kang-ulik', eks: [['senyum', 0]], kanan: [[50, 0], [25, 0.7]], pegang: 'biji'},
+			{nama: 'si-oyen', eks: [['senang', 0]], balik: true},
+		]},
+	s33: {set: 'pantai-kotak-sore', gerak: {zoom: [1.0, 1.07]}, ekstra: ['gembok-klik']},
+	// penutup: kembali ke sudut pembuka (loop)
+	s34: {set: 'pantai-A', gerak: {whip: 'kiri', zoom: [1.04, 1.12]},
+		diSet: [
+			{nama: 'kang-ulik', eks: [['ketawa', 0]], kanan: [[30, 0], [50, 0.5]]},
+			{nama: 'si-oyen', eks: [['sok-tahu', 0]], balik: true},
+		]},
 };
 
-// ---------- Komponen bantu ----------
-const nilaiKunci = <T,>(kunci: Kunci<T> | undefined, frac: number, bawaan: T): T => {
-	if (!kunci?.length) return bawaan;
-	let v = kunci[0][0];
-	for (const [n, f] of kunci) if (frac >= f) v = n;
+// ---------- Ekspresi mata: hanya berganti di awal kata, ditahan minimal 0,8 detik ----------
+const TAHAN = Math.round(0.8 * FPS);
+const AWAL_KATA_FRAME = KATA.map((k) => Math.round((k.startMs / 1000) * FPS));
+/** Ubah kunci fraksi menjadi daftar [ekspresi, frame lokal] yang sudah ditempel ke awal kata & ditahan. */
+export const jadwalMata = (eks: Kunci<string>, mulaiFrame: number, durasi: number): [string, number][] => {
+	const out: [string, number][] = [[eks[0][0], 0]];
+	for (const [nilai, frac] of eks.slice(1)) {
+		const target = mulaiFrame + frac * durasi;
+		let terdekat = target;
+		let jarak = Infinity;
+		for (const f of AWAL_KATA_FRAME) {
+			if (f < mulaiFrame || f >= mulaiFrame + durasi) continue;
+			if (Math.abs(f - target) < jarak) {
+				jarak = Math.abs(f - target);
+				terdekat = f;
+			}
+		}
+		let lokal = Math.round(terdekat - mulaiFrame);
+		const sebelum = out[out.length - 1][1];
+		if (lokal - sebelum < TAHAN) lokal = sebelum + TAHAN;
+		if (durasi - lokal < TAHAN) continue; // tidak cukup waktu untuk ditahan 0,8 detik
+		out.push([nilai, lokal]);
+	}
+	return out;
+};
+const mataDi = (jadwal: [string, number][], f: number) => {
+	let v = jadwal[0][0];
+	for (const [n, fr] of jadwal) if (f >= fr) v = n;
 	return v;
 };
+
 /** Nilai kunci dengan transisi halus 9 frame (easing in-out). */
 const angkaKunci = (kunci: Kunci<number> | undefined, frame: number, durasi: number, bawaan = 0) => {
 	if (!kunci?.length) return bawaan;
@@ -221,25 +204,24 @@ const bukanHorizontal = (a: number) => (a > 65 && a < 115 ? (a < 90 ? 65 : 115) 
 
 /** Awal tiap kalimat per tokoh (ms) — untuk ayunan lengan per kalimat. */
 const AWAL_KALIMAT: Record<string, number[]> = {};
-for (const k of KATA) {
+KATA.forEach((k, i) => {
 	const arr = (AWAL_KALIMAT[k.tokoh] ??= []);
-	const sebelum = KATA[KATA.indexOf(k) - 1];
+	const sebelum = KATA[i - 1];
 	if (!sebelum || sebelum.baris !== k.baris || /[.?!]$/.test(sebelum.teks)) arr.push(k.startMs);
-}
+});
 
-const TokohDiShot: React.FC<{t: TokohShot; durasi: number; mulaiFrame: number}> = ({t, durasi, mulaiFrame}) => {
+/** Hitung ekspresi, mulut, lengan dan skala tokoh pada frame lokal shot. */
+const useAnim = (t: Anim, durasi: number, mulaiFrame: number) => {
 	const f = useCurrentFrame();
-	const frac = f / durasi;
-	const bicara = BICARA[t.nama] ?? [];
-	const tMs = ((f + mulaiFrame) / FPS) * 1000;
-	// Ayunan halus saat bicara (amplop masuk/keluar), plus ayunan di awal tiap kalimat, bergantian lengan.
-	const bicaraAktif = bicara.filter((k) => tMs >= k.startMs - 150 && tMs < k.endMs + 250).length > 0;
-	const amp = bicaraAktif ? 1 : 0;
-	const goyang = amp * Math.sin((f / FPS) * Math.PI * 1.6) * 6;
+	const nama = namaRig(t.nama);
+	const kata = kataTokoh(nama, mulaiFrame);
+	const tDet = f / FPS;
+	const bicaraAktif = kata.some((k) => tDet >= k.mulai - 0.15 && tDet < k.selesai + 0.25);
+	const goyang = bicaraAktif ? Math.sin(tDet * Math.PI * 1.6) * 6 : 0;
 	let ayunKiri = 0;
 	let ayunKanan = 0;
 	if (t.ayun !== false) {
-		(AWAL_KALIMAT[t.nama] ?? []).forEach((ms, i) => {
+		(AWAL_KALIMAT[nama] ?? []).forEach((ms, i) => {
 			const fs = Math.round((ms / 1000) * FPS) - mulaiFrame;
 			const v = interpolate(f, [fs - 2, fs + 9, fs + 24], [0, 24, 6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
 			if (f >= fs - 2) {
@@ -248,64 +230,87 @@ const TokohDiShot: React.FC<{t: TokohShot; durasi: number; mulaiFrame: number}> 
 			}
 		});
 	}
-	let x = t.x;
-	if (t.jalan) x = interpolate(f, [0, durasi], t.jalan, {extrapolateRight: 'clamp'});
-	let skala = 1;
-	let geser = 0;
-	if (t.masuk === 'pop') skala = interpolate(f, [0, 5, 8], [0, 1.08, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
-	if (t.masuk === 'kiri' || t.masuk === 'kanan') geser = interpolate(f, [0, 7], [t.masuk === 'kiri' ? -700 : 700, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-	// Ayunan jalan: lengan berayun berlawanan
-	const ayunJalan = t.jalan ? Math.sin((f / FPS) * 2.4 * Math.PI) * 12 : 0;
-	const kiri = bukanHorizontal(angkaKunci(t.kiri, f, durasi) + ayunKiri + goyang * 0.5 + ayunJalan);
-	const kanan = bukanHorizontal(angkaKunci(t.kanan, f, durasi) + ayunKanan + goyang - ayunJalan);
-	const bicaraRelatif = bicara.map((k) => ({...k, startMs: k.startMs - (mulaiFrame / FPS) * 1000, endMs: k.endMs - (mulaiFrame / FPS) * 1000}));
-	return (
-		<>
-			<Tokoh
-				nama={t.nama}
-				figuran={t.figuran}
-				ekspresi={nilaiKunci(t.eks, frac, undefined as unknown as string)}
-				bicara={bicaraRelatif}
-				x={x + geser}
-				y={t.y}
-				tinggi={t.tinggi}
-				balik={t.balik}
-				jalan={Boolean(t.jalan)}
-				lenganKiri={kiri}
-				lenganKanan={kanan}
-				kepala={angkaKunci(t.kepala, f, durasi)}
-				skala={skala}
-				seed={t.seed ?? `${t.nama}-${mulaiFrame}`}
-			/>
-			{t.pegang ? <BendaDiTangan t={{...t, x: x + geser}} sudut={kanan} benda={t.pegang} /> : null}
-		</>
-	);
+	const skala = t.masuk === 'pop' ? interpolate(f, [0, 5, 8], [0, 1.08, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)}) : 1;
+	const kiri = bukanHorizontal(angkaKunci(t.kiri, f, durasi) + ayunKiri + goyang * 0.5);
+	const kanan = bukanHorizontal(angkaKunci(t.kanan, f, durasi) + ayunKanan + goyang);
+	const ekspresi = t.eks?.length ? mataDi(jadwalMata(t.eks, mulaiFrame, durasi), f) : nama === 'si-oyen' ? 'senang' : 'senyum';
+	return {nama, kata, ekspresi, kiri, kanan, skala};
 };
 
-/** Posisi tangan lengan-kanan di kanvas (memperhitungkan cermin). */
-const posisiTangan = (t: TokohShot, sudut: number) => {
-	const a = (-sudut * Math.PI) / 180;
-	const vx = 33;
-	const vy = 86;
-	const hx = 254 + vx * Math.cos(a) - vy * Math.sin(a);
-	const hy = 372 + vx * Math.sin(a) + vy * Math.cos(a);
-	const sk = t.tinggi / 640;
-	const dx = (hx - 200) * sk;
-	return {x: t.x + (t.balik ? -dx : dx), y: t.y - t.tinggi + hy * sk, sk};
-};
-
-const BendaDiTangan: React.FC<{t: TokohShot; sudut: number; benda: Benda}> = ({t, sudut, benda}) => {
-	const p = posisiTangan(t, sudut);
+/** Benda di tangan lengan-kanan, digambar dalam ruang kotak tokoh 400x640. */
+const BendaDiTangan: React.FC<{sudut: number; benda: Benda; cermin?: boolean}> = ({sudut, benda, cermin}) => {
 	const f = useCurrentFrame();
-	if (benda === 'biji')
-		return <div style={{position: 'absolute', left: p.x - 22 * p.sk, top: p.y - 30 * p.sk, width: 44 * p.sk, height: 38 * p.sk, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #B07A48, #4E2E18)', border: `${3 * p.sk}px solid #2A211B`}} />;
+	const a = (-sudut * Math.PI) / 180;
+	const vx = 32;
+	const vy = 88;
+	let hx = 254 + vx * Math.cos(a) - vy * Math.sin(a);
+	const hy = 372 + vx * Math.sin(a) + vy * Math.cos(a);
+	if (cermin) hx = 400 - hx;
 	const kilau = 0.6 + Math.sin(f / 4) * 0.25;
 	return (
-		<div style={{position: 'absolute', left: p.x - 34 * p.sk, top: p.y - 46 * p.sk, width: 68 * p.sk, height: 60 * p.sk}}>
-			<div style={{position: 'absolute', inset: -30 * p.sk, borderRadius: '50%', background: `radial-gradient(circle, rgba(255,214,90,${kilau}) 0%, rgba(255,214,90,0) 65%)`}} />
-			<div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #FFE7A0, #D9A43A 55%, #8A5A1A)', border: `${3 * p.sk}px solid #2A211B`}} />
+		<svg viewBox="0 0 400 640" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible'}}>
+			<defs>
+				<radialGradient id="biji" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#B07A48" /><stop offset="1" stopColor="#4E2E18" /></radialGradient>
+				<radialGradient id="emas" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#FFE7A0" /><stop offset="0.55" stopColor="#D9A43A" /><stop offset="1" stopColor="#8A5A1A" /></radialGradient>
+				<radialGradient id="pendar"><stop offset="0" stopColor="#FFD65A" stopOpacity={kilau} /><stop offset="1" stopColor="#FFD65A" stopOpacity="0" /></radialGradient>
+			</defs>
+			{benda === 'biji' ? (
+				<ellipse cx={hx} cy={hy - 12} rx={22} ry={19} fill="url(#biji)" stroke="#2A211B" strokeWidth={3} />
+			) : (
+				<>
+					<circle cx={hx} cy={hy - 18} r={70} fill="url(#pendar)" />
+					<ellipse cx={hx} cy={hy - 18} rx={34} ry={30} fill="url(#emas)" stroke="#2A211B" strokeWidth={3} />
+				</>
+			)}
+		</svg>
+	);
+};
+
+
+/** Satu set + tokohnya; tiap tokoh dihitung animasinya lewat useAnim (hook harus dipanggil per tokoh). */
+const SetHidup: React.FC<{s: Shot; info: InfoSet; durasi: number; mulaiFrame: number}> = ({s, info, durasi, mulaiFrame}) => {
+	const daftar = s.diSet ?? [];
+	// jumlah tokoh per shot tetap, jadi urutan hook stabil
+	const anim = daftar.map((t) => useAnim(t, durasi, mulaiFrame)); // eslint-disable-line react-hooks/rules-of-hooks
+	const tokoh: TokohDiSet[] = daftar.map((t, i) => ({
+		nama: t.nama,
+		ekspresi: anim[i].ekspresi,
+		kata: anim[i].kata,
+		lenganKiri: anim[i].kiri,
+		lenganKanan: anim[i].kanan,
+		cermin: t.balik,
+		skala: anim[i].skala,
+		tambahan: t.pegang ? (_p: PosisiTokoh) => <BendaDiTangan sudut={anim[i].kanan} benda={t.pegang!} cermin={t.balik} /> : undefined,
+	}));
+	return <SetDunia folder={FOLDER_SET} nama={s.set} info={info} tokoh={tokoh} adaDepan={ADA_DEPAN.has(s.set)} cermin={s.cermin} />;
+};
+
+const TokohManual: React.FC<{t: Manual; durasi: number; mulaiFrame: number}> = ({t, durasi, mulaiFrame}) => {
+	const a = useAnim(t, durasi, mulaiFrame);
+	const lebar = t.tinggi * 0.625;
+	return (
+		<div style={{position: 'absolute', left: t.x - lebar / 2, top: t.y - t.tinggi, width: lebar, height: t.tinggi, filter: WARNA_HANGAT,
+			transform: a.skala !== 1 ? `scale(${a.skala})` : undefined, transformOrigin: '50% 95%'}}>
+			<Tokoh nama={a.nama as never} ekspresi={a.ekspresi} kata={a.kata} lenganKiri={a.kiri} lenganKanan={a.kanan} cermin={t.balik}
+				style={{left: 0, top: 0, width: '100%'}} />
+			{t.pegang ? <BendaDiTangan sudut={a.kanan} benda={t.pegang} cermin={t.balik} /> : null}
 		</div>
 	);
+};
+
+/** Muat <set>.json dari public (posisi tokoh hasil proyeksi kamera Blender). */
+const useInfoSet = (nama: string): InfoSet | null => {
+	const [info, setInfo] = useState<InfoSet | null>(null);
+	const [handle] = useState(() => delayRender(`set ${nama}`));
+	useEffect(() => {
+		fetch(staticFile(`sets/${FOLDER_SET}/${nama}.json`))
+			.then((r) => r.json())
+			.then((d) => {
+				setInfo(d);
+				continueRender(handle);
+			});
+	}, [nama, handle]);
+	return info;
 };
 
 const Kilau: React.FC<{x: number; y: number; ukuran?: number; mulai?: number}> = ({x, y, ukuran = 90, mulai = 4}) => {
@@ -351,65 +356,6 @@ const KoinJatuh: React.FC = () => {
 	);
 };
 
-const Daun: React.FC<{kanan?: boolean}> = ({kanan}) => (
-	<svg style={{position: 'absolute', left: kanan ? 700 : -120, top: kanan ? -80 : 1380, width: 520, height: 640, transform: kanan ? 'rotate(160deg)' : 'rotate(-10deg)'}} viewBox="0 0 520 640">
-		{[0, 1, 2, 3].map((i) => (
-			<path key={i} d={`M60 ${600 - i * 40} Q${200 + i * 40} ${360 - i * 60} ${420 - i * 20} ${120 + i * 30} Q${260 + i * 20} ${380 - i * 30} 60 ${600 - i * 40} Z`} fill={i % 2 ? '#5D7A3A' : '#6F8E45'} />
-		))}
-	</svg>
-);
-
-const Bingkai: React.FC = () => (
-	<>
-		<div style={{position: 'absolute', left: -40, top: -100, width: 150, height: 2200, background: '#6B4730'}} />
-		<div style={{position: 'absolute', left: -60, top: -100, width: 1300, height: 130, background: '#5A3B27'}} />
-	</>
-);
-
-const ShotView: React.FC<{id: string; durasi: number; mulaiFrame: number}> = ({id, durasi, mulaiFrame}) => {
-	const s = SHOT[id];
-	const kam = useKamera(s.gerak, durasi);
-	const tokohBelakang = s.tokoh?.filter((t) => (t.k ?? 1.25) < 1.5) ?? [];
-	const tokohDepan = s.tokoh?.filter((t) => (t.k ?? 1.25) >= 1.5) ?? [];
-	return (
-		<AbsoluteFill style={{overflow: 'hidden', background: '#F1E2C4'}}>
-			<Lapis kam={kam} k={1} blur={s.blur}>
-				<GambarSet folder="pulau-run" sudut={s.bg} cermin={s.cermin} />
-			</Lapis>
-			{tokohBelakang.map((t, i) => (
-				<Lapis key={i} kam={kam} k={t.k ?? 1.25} blur={t.blur}>
-					<TokohDiShot t={t} durasi={durasi} mulaiFrame={mulaiFrame} />
-				</Lapis>
-			))}
-			{s.bgDepan ? (
-				<Lapis kam={kam} k={1} blur={s.blur}>
-					<GambarSet folder="pulau-run" sudut={s.bgDepan} cermin={s.cermin} />
-				</Lapis>
-			) : null}
-			{s.ekstra?.includes('kilau') ? <Kilau x={540} y={820} /> : null}
-			{s.ekstra?.includes('kilau-koin') ? (
-				<>
-					<Kilau x={760} y={1020} ukuran={60} mulai={3} />
-					<Kilau x={330} y={1250} ukuran={50} mulai={9} />
-					<Kilau x={640} y={1380} ukuran={45} mulai={15} />
-				</>
-			) : null}
-			{s.ekstra?.includes('gembok-klik') ? <Kilau x={560} y={1150} ukuran={70} mulai={8} /> : null}
-			{s.ekstra?.includes('ikan') ? <Ikan /> : null}
-			{s.ekstra?.includes('koin-jatuh') ? <KoinJatuh /> : null}
-			{tokohDepan.map((t, i) => (
-				<Lapis key={`d${i}`} kam={kam} k={t.k ?? 1.6} blur={t.blur}>
-					<TokohDiShot t={t} durasi={durasi} mulaiFrame={mulaiFrame} />
-				</Lapis>
-			))}
-			{s.depan ? (
-				<Lapis kam={kam} k={1.7} blur={5}>
-					{s.depan === 'bingkai' ? <Bingkai /> : <Daun kanan={s.depan === 'daun-kanan'} />}
-				</Lapis>
-			) : null}
-		</AbsoluteFill>
-	);
-};
 
 // ---------- Efek suara (audio/sfx-kit CC0 + earshot) ----------
 type Sfx = [shot: string, nama: string, frame: number, volume: number];
@@ -434,6 +380,44 @@ const SFX: Sfx[] = [
 /** Ambient pelan sesuai tempat: ombak di pantai, angin di kebun. */
 const AMBIENT: Record<string, string> = {pantai: 'amb-ombak', pulau: 'amb-ombak', kebun: 'amb-angin'};
 
+
+const ShotView: React.FC<{id: string; durasi: number; mulaiFrame: number}> = ({id, durasi, mulaiFrame}) => {
+	const s = SHOT[id];
+	const kam = useKamera(s.gerak, durasi);
+	const info = useInfoSet(s.set);
+	const manualBelakang = s.manual?.filter((t) => (t.k ?? 1.25) < 1.5) ?? [];
+	const manualDepan = s.manual?.filter((t) => (t.k ?? 1.25) >= 1.5) ?? [];
+	if (!info) return null;
+	return (
+		<AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+			<Lapis kam={kam} k={1} blur={s.blur}>
+				<SetHidup s={s} info={info} durasi={durasi} mulaiFrame={mulaiFrame} />
+			</Lapis>
+			{manualBelakang.map((t, i) => (
+				<Lapis key={i} kam={kam} k={t.k ?? 1.25} blur={t.blur}>
+					<TokohManual t={t} durasi={durasi} mulaiFrame={mulaiFrame} />
+				</Lapis>
+			))}
+			{s.ekstra?.includes('kilau') ? <Kilau x={540} y={820} /> : null}
+			{s.ekstra?.includes('kilau-koin') ? (
+				<>
+					<Kilau x={760} y={1020} ukuran={60} mulai={3} />
+					<Kilau x={330} y={1250} ukuran={50} mulai={9} />
+					<Kilau x={640} y={1380} ukuran={45} mulai={15} />
+				</>
+			) : null}
+			{s.ekstra?.includes('gembok-klik') ? <Kilau x={560} y={1150} ukuran={70} mulai={8} /> : null}
+			{s.ekstra?.includes('ikan') ? <Ikan /> : null}
+			{s.ekstra?.includes('koin-jatuh') ? <KoinJatuh /> : null}
+			{manualDepan.map((t, i) => (
+				<Lapis key={`d${i}`} kam={kam} k={t.k ?? 1.6} blur={t.blur}>
+					<TokohManual t={t} durasi={durasi} mulaiFrame={mulaiFrame} />
+				</Lapis>
+			))}
+		</AbsoluteFill>
+	);
+};
+
 const shotDi = (tMs: number) => {
 	const fr = (tMs / 1000) * FPS;
 	let id = SHOTS[0].id;
@@ -452,7 +436,7 @@ export const PulauRun: React.FC<PulauRunProps> = ({suara}) => {
 				</Sequence>
 			))}
 			{SHOTS.map((s, i) => {
-				const amb = AMBIENT[SHOT[s.id].bg.split('-')[0]];
+				const amb = AMBIENT[SHOT[s.id].set.split('-')[0]];
 				return amb ? (
 					<Sequence key={`a${s.id}`} from={MULAI[s.id]} durationInFrames={durasiShot(i)} layout="none">
 						<Audio src={staticFile(`pulau-run/sfx/${amb}.wav`)} volume={0.12} trimBefore={MULAI[s.id] % 300} />
@@ -478,4 +462,3 @@ export const PulauRun: React.FC<PulauRunProps> = ({suara}) => {
 		</AbsoluteFill>
 	);
 };
-
