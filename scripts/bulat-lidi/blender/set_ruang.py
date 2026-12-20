@@ -171,17 +171,18 @@ def dokumen(x, y, rot, judul=None, baris=11):
 dokumen(-0.25, 0.1, 0.12, judul='1667')
 dokumen(0.3, -0.35, -0.2)
 dokumen(0.25, 0.55, 0.35)
-# pena bulu & tempat tinta
-bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.06, location=(-0.45, 0.55, MZ + 0.03))
+# pena bulu & tempat tinta (di sudut dokumen: dekat kertas supaya bingkai tidak kosong)
+PX, PY = (-0.13, -0.24) if a.sudut == 'dokumen' else (-0.45, 0.55)
+bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.06, location=(PX, PY, MZ + 0.03))
 bpy.context.active_object.data.materials.append(tinta)
 bm = bmesh.new()
-A._tabung(bm, [Vector((-0.45, 0.55, MZ + 0.05)), Vector((-0.38, 0.62, MZ + 0.3))], lambda t: 0.004 + 0.025 * math.sin(math.pi * min(1, t * 1.3)) * (t > 0.3), K=8)
+A._tabung(bm, [Vector((PX, PY, MZ + 0.05)), Vector((PX + 0.07, PY + 0.07, MZ + 0.3))], lambda t: 0.004 + 0.025 * math.sin(math.pi * min(1, t * 1.3)) * (t > 0.3), K=8)
 U.objek_mesh('pena', bm, U.bahan_polos('bulu', (0.9, 0.88, 0.82), kasar=0.7, transl=0.3))
 
 # ---------------------------------------------------------------- cahaya: siang dari jendela kiri
 U.langit_hdri('kloofendal_43d_clear_puresky_4k.hdr', kuat_cahaya=1.4, kuat_latar=1.0)
 U.matahari(azimut_deg=-70, elevasi_deg=35, kuat=5.0, sudut_deg=1.0)
-S.view_settings.exposure = 0.7
+S.view_settings.exposure = 0.7 if a.sudut != 'dokumen' else 0.25
 for (x, y) in [(0, -3), (0, 3), (0, 0)]:
     d = bpy.data.lights.new('lampu', 'AREA')
     d.energy = 150

@@ -45,9 +45,9 @@ export const SetDunia: React.FC<{
 	};
 	const urut = [...tokoh].sort((a, b) => cari(b.nama).jarak - cari(a.nama).jarak);
 	return (
-		<AbsoluteFill style={{overflow: 'hidden', transform: cermin ? 'scaleX(-1)' : undefined}}>
+		<AbsoluteFill style={{transform: cermin ? 'scaleX(-1)' : undefined}}>
 			<AbsoluteFill style={{left: -dx, top: -dy, width: info.lebar, height: info.tinggi}}>
-				<Img src={staticFile(`sets/${folder}/${nama}.png`)} style={{width: info.lebar, height: info.tinggi}} />
+				<Img src={staticFile(`sets/${folder}/${nama}.jpg`)} style={{width: info.lebar, height: info.tinggi}} />
 				{urut.map((t) => {
 					const p = cari(t.nama);
 					const sk = t.skala ?? 1;

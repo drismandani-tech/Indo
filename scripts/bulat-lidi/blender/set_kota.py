@@ -237,8 +237,9 @@ if a.sudut == 'lebar':  # kamera berdiri di dermaga kecil: papan + muatan di lat
     for mj in (0.5, 2.0, 3.5, 5.0):
         x, y = A.titik_kamera(cam, mj, 0.3)
         kotak('papan_dermaga2', (x, y, cfg['kam'][2] - 1.65), (1.45, 3.0, 0.12), kayu, arah)
-    x, y = A.titik_kamera(cam, 3.0, 1.05)
-    U.impor_gltf('wooden_barrels_01', (x, y, cfg['kam'][2] - 1.59), 1.2, 0.6, salin_dari=tong)
+    for (mj, kn, dz, r) in [(3.0, 1.0, 0.0, 0.2), (3.1, 1.05, 0.62, 0.5), (3.6, 1.6, 0.0, -0.3)]:
+        x, y = A.titik_kamera(cam, mj, kn)
+        U.impor_gltf('wooden_crate_01', (x, y, cfg['kam'][2] - 1.59 + dz), arah + r, 1.3, salin_dari=peti_k)
     x, y = A.titik_kamera(cam, 4.4, -0.75)
     U.impor_gltf('wooden_crate_01', (x, y, cfg['kam'][2] - 1.59), arah + 0.3, 1.3, salin_dari=peti_k)
 A.selesaikan('kota', a.sudut, cam, {}, [], a.out, tinggi_tanah, a.hanya_json, a.tanpa_depan)

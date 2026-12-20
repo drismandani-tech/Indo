@@ -62,17 +62,17 @@ type Shot = {
 };
 
 /** Set yang punya lapisan depan (<nama>-depan.png). */
-const ADA_DEPAN = new Set(['pantai-A', 'pantai-A-sore', 'pantai-tika-sore', 'pantai-B', 'kebun-sedang', 'kebun-sore', 'kebun-penuh-senja', 'gudang-sedang', 'gudang-timbangan']);
+const ADA_DEPAN = new Set(['pantai-A', 'pantai-A-sore', 'pantai-tika-sore', 'pantai-B', 'kebun-sedang', 'kebun-sore', 'kebun-penuh-senja', 'gudang-timbangan']);
 
 const CU = {x: 540, y: 2386, tinggi: 2800};
-const CU_OYEN = {x: 540, y: 1480, tinggi: 2050};
+const CU_OYEN = {x: 540, y: 2250, tinggi: 2700}; // badan bawah di luar layar (tidak melayang)
 
 const SHOT: Record<string, Shot> = {
 	// HOOK: close-up pala terbelah, push-in
 	s01: {set: 'kebun-pala-terbelah', gerak: {zoom: [1.0, 1.14]}, ekstra: ['kilau']},
 	s02: {set: 'pantai-rendah', blur: 8, gerak: {zoom: [1.0, 1.05], shakeDi: [2]},
 		manual: [{nama: 'kang-ulik', ...CU, eks: [['kaget', 0], ['ketawa', 0.55]], kiri: [[25, 0], [45, 0.5]], kanan: [[25, 0], [45, 0.5]]}]},
-	s03: {set: 'pantai-rendah', cermin: true, blur: 7, gerak: {zoom: [1.0, 1.06]}, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]]}]},
+	s03: {set: 'pantai-rendah', cermin: true, blur: 7, gerak: {zoom: [1.0, 1.06]}, captionY: 0.7, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]]}]},
 	// sedang: Kang Ulik memegang biji, Oyen di sampingnya
 	s04: {set: 'pantai-A', gerak: {zoom: [1.0, 1.05]},
 		diSet: [
@@ -112,17 +112,17 @@ const SHOT: Record<string, Shot> = {
 		manual: [{nama: 'kang-ulik', x: 360, y: 2050, tinggi: 2000, eks: [['skeptis', 0]], kanan: [[30, 0], [140, 0.25]], ayun: false}]},
 	s17: {set: 'ruang-dokumen', gerak: {zoom: [1.0, 1.06]}, tulisanBenda: ['1667']},
 	s18: {set: 'kota-lebar', gerak: {geser: [-2, 2], zoom: [1.0, 1.04]}},
-	s19: {set: 'pantai-tika-sore', gerak: {zoom: [1.02, 1.04]},
+	s19: {set: 'pantai-tika-sore', cermin: true, gerak: {zoom: [1.02, 1.04]},
 		diSet: [{nama: 'mbak-tika', masuk: 'pop', eks: [['skeptis', 0]], kanan: [[10, 0], [140, 0.25], [40, 0.7]]}],
-		manual: [{nama: 'kang-ulik', x: 180, y: 2350, tinggi: 1900, eks: [['kaget', 0], ['senyum', 0.7]], blur: 6, k: 1.6}]},
+		manual: [{nama: 'kang-ulik', x: 60, y: 2400, tinggi: 1900, eks: [['kaget', 0], ['senyum', 0.7]], blur: 8, k: 1.6}]},
 	s21: {set: 'kota-bendera-merah', gerak: {geser: [3, -3], zoom: [1.0, 1.05]}},
 	// di samping meja perundingan
 	s22: {set: 'ruang-sedang', gerak: {geser: [-2, 2]},
 		diSet: [{nama: 'kang-ulik', eks: [['senyum', 0], ['ketawa', 0.6]], kanan: [[20, 0], [40, 0.15]], kiri: [[15, 0]]}]},
-	s23: {set: 'ruang-meja', blur: 6, gerak: {zoom: [1.0, 1.07]}, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['curiga', 0], ['kesal', 0.6]]}], ekstra: ['ikan']},
+	s23: {set: 'ruang-meja', blur: 6, gerak: {zoom: [1.0, 1.07]}, captionY: 0.7, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['curiga', 0], ['kesal', 0.6]]}], ekstra: ['ikan']},
 	s24: {set: 'pantai-kapal-oranye', cermin: true, gerak: {geser: [-2, 1], zoom: [1.04, 1.08]}},
 	s25: {set: 'kota-kapal-merah', gerak: {geser: [2, -1], zoom: [1.0, 1.05]}},
-	s26: {set: 'ruang-meja', cermin: true, blur: 6, gerak: {zoom: [1.02, 1.07]}, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]]}]},
+	s26: {set: 'ruang-meja', cermin: true, blur: 6, gerak: {zoom: [1.02, 1.07]}, captionY: 0.7, manual: [{nama: 'si-oyen', ...CU_OYEN, eks: [['sok-tahu', 0]]}]},
 	// pendapat: kebun sore
 	s27: {set: 'kebun-sore', gerak: {geser: [3, -3], zoom: [1.0, 1.04]},
 		diSet: [{nama: 'kang-ulik', eks: [['mikir', 0], ['senyum', 0.6]], kiri: [[20, 0]], kanan: [[20, 0]]}]},

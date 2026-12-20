@@ -276,7 +276,7 @@ def kapal_berbendera(lokasi, rot, jenis):
 
 
 if a.sudut.startswith('kapal-merah'):
-    kapal_berbendera((3, 70, MUKA_LAUT + 0.6), 0.35, 'inggris')
+    kapal_berbendera((10, 70, MUKA_LAUT + 0.6), 0.35, 'inggris')
 if a.sudut.startswith('kapal-oranye'):
     kapal_berbendera((-10, 75, MUKA_LAUT + 0.6), 0.25, 'belanda')
     kapal_berbendera((26, 120, MUKA_LAUT + 0.6), -0.3, 'belanda')
@@ -325,8 +325,8 @@ SUDUT = {
     'jalan': {'kam': (-7.0, 3.0, 1.35), 'lihat': (4.0, 4.4, 0.6), 'lensa': 30, 'tokoh_kam': {'kang-ulik': (6.8, 0.5)}},
     'papan': {'kam': (-0.6, -3.2, 1.35), 'lihat': (0.6, 1.6, 1.0), 'lensa': 32, 'tokoh_kam': {'kang-ulik': (6.2, 0.95)}},
     'kotak-sore': {'kam': (0.95, -0.55, 0.85), 'lihat': (0.3, 0.6, 0.3), 'lensa': 35, 'tokoh': {}},
-    'kapal-merah': {'kam': (-2.0, 3.5, 1.5), 'lihat': (-4.0, 70.0, 5.0), 'lensa': 32, 'tokoh': {}},
-    'kapal-oranye': {'kam': (2.0, 4.0, 1.5), 'lihat': (-8.0, 75.0, 6.0), 'lensa': 30, 'tokoh': {}},
+    'kapal-merah': {'kam': (-2.0, -0.5, 1.5), 'lihat': (1.0, 70.0, 3.6), 'lensa': 32, 'tokoh': {}},
+    'kapal-oranye': {'kam': (2.0, 0.0, 1.5), 'lihat': (-8.0, 75.0, 4.0), 'lensa': 30, 'tokoh': {}},
     'pulau-lebar': {'kam': (5.0, 11.2, 1.25), 'lihat': (-2.0, -10.0, 2.6), 'lensa': 28, 'tokoh': {}},
 }
 SUDUT['A-sore'] = dict(SUDUT['A'])

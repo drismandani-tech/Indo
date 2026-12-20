@@ -217,8 +217,9 @@ if a.sudut == 'dekat':
     cam.data.dof.use_dof = True
     cam.data.dof.focus_distance = 1.9
     cam.data.dof.aperture_fstop = 2.8
-if a.sudut in ('sedang', 'sore'):
-    for (mj, kn, r) in [(2.3, -0.42, 0.3), (2.8, 0.5, 1.9)]:
+if a.sudut in ('sedang', 'sore', 'penuh-senja'):
+    letak = [(2.3, -0.42, 0.3), (2.8, 0.5, 1.9)] if a.sudut != 'penuh-senja' else [(2.3, -0.6, 0.3), (2.6, 0.7, 1.9), (3.3, -1.05, 1.1)]
+    for (mj, kn, r) in letak:
         x, y = A.titik_kamera(cam, mj, kn)
         U.impor_gltf('wicker_basket_02', (x, y, tinggi_tanah(x, y)), r, 1.4, salin_dari=keranjang)
         bola_banyak('buah_k', [(x + rr.uniform(-0.12, 0.12), y + rr.uniform(-0.12, 0.12), tinggi_tanah(x, y) + 0.24 + rr.uniform(0, 0.05)) for _ in range(16)], 0.045, B['buah'])
