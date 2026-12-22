@@ -1,0 +1,1614 @@
+{
+ "judul": "Pagar dibongkar demi hajatan",
+ "fps": 30,
+ "ukuran": [
+  1080,
+  1920
+ ],
+ "catatan": "Waktu masih perkiraan 155 kata per menit. Ganti dengan waktu kata dari rekaman.",
+ "sudut": [
+  {
+   "no": 1,
+   "babak": 1,
+   "mulai": 0,
+   "selesai": 2.7,
+   "narasi": "Pulang dari pasar, pagar rumah saya hilang.",
+   "sudut": "luas",
+   "kamera": "mendekat_pelan",
+   "cahaya": "pagi",
+   "gambar": "Kang Ulik mematung membawa kantong belanja. Di depannya hanya tersisa lubang bekas tiang pagar.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "kaget",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "kantong_pasar",
+    "lubang_tiang"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "PAGAR SAYA",
+    "baris2": "HILANG!"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 2,
+   "babak": 1,
+   "mulai": 2.7,
+   "selesai": 3.6,
+   "narasi": "Bukan dicuri.",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "pagi",
+   "gambar": "Wajah Kang Ulik, matanya melirik ke samping.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "kesal",
+     "bicara": false
+    }
+   ],
+   "benda": [],
+   "kartu": null,
+   "efek": [],
+   "transisi": "larut"
+  },
+  {
+   "no": 3,
+   "babak": 1,
+   "mulai": 3.6,
+   "selesai": 5.8,
+   "narasi": "Dibongkar tetangga, buat dapur hajatan.",
+   "sudut": "benda_dekat",
+   "kamera": "geser_kanan",
+   "cahaya": "pagi",
+   "gambar": "Papan pagar jadi meja potong bawang di samping wajan raksasa.",
+   "tokoh": [],
+   "benda": [
+    "tungku",
+    "wajan",
+    "papan_pagar"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "DIBONGKAR",
+    "baris2": "BUAT DAPUR HAJATAN"
+   },
+   "efek": [
+    "pop",
+    "api"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 4,
+   "babak": 2,
+   "mulai": 5.8,
+   "selesai": 8.2,
+   "narasi": "Pas saya tanya, santai dia bilang,",
+   "sudut": "dua_tokoh",
+   "kamera": "geser_kiri",
+   "cahaya": "pagi",
+   "gambar": "Kang Ulik menunjuk bekas pagar. Pak Broto mengipas badan.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "memohon",
+     "bicara": false
+    },
+    {
+     "id": "pak_broto",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "kipas"
+   ],
+   "kartu": null,
+   "efek": [],
+   "transisi": "larut"
+  },
+  {
+   "no": 5,
+   "babak": 2,
+   "mulai": 8.2,
+   "selesai": 11.6,
+   "narasi": "\"Cuma sehari doang, Kang! Sama tetangga kok pelit!\"",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "pagi",
+   "gambar": "Pak Broto tertawa sambil mengibas tangan.",
+   "tokoh": [
+    {
+     "id": "pak_broto",
+     "ekspresi": "tertawa",
+     "bicara": true
+    }
+   ],
+   "benda": [
+    "kipas"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"CUMA SEHARI DOANG!",
+    "baris2": "SAMA TETANGGA KOK PELIT!\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 6,
+   "babak": 3,
+   "mulai": 11.6,
+   "selesai": 14.7,
+   "narasi": "Padahal bulan lalu, saya pinjam tangganya lima menit,",
+   "sudut": "dua_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "kilas_balik",
+   "gambar": "Kang Ulik memegang tangga. Pak Broto melotot sambil melihat jam.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    },
+    {
+     "id": "pak_broto",
+     "ekspresi": "kesal",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "tangga",
+    "jam"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "PINJAM TANGGA",
+    "baris2": "5 MENIT"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 7,
+   "babak": 3,
+   "mulai": 14.7,
+   "selesai": 16.9,
+   "narasi": "disuruh tanda tangan surat perjanjian.",
+   "sudut": "benda_dekat",
+   "kamera": "menjauh_pelan",
+   "cahaya": "kilas_balik",
+   "gambar": "Gulungan surat sangat panjang terbuka sampai ke jalan.",
+   "tokoh": [],
+   "benda": [
+    "surat_panjang"
+   ],
+   "kartu": {
+    "jenis": "cap",
+    "baris1": "PAKAI METERAI!",
+    "baris2": ""
+   },
+   "efek": [
+    "cap"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 8,
+   "babak": 4,
+   "mulai": 16.9,
+   "selesai": 18.4,
+   "narasi": "Saya pasang tali rafia,",
+   "sudut": "satu_tokoh",
+   "kamera": "geser_kanan",
+   "cahaya": "siang",
+   "gambar": "Kang Ulik mengikat tali rafia, puas.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "tali_rafia"
+   ],
+   "kartu": null,
+   "efek": [],
+   "transisi": "potong"
+  },
+  {
+   "no": 9,
+   "babak": 4,
+   "mulai": 18.4,
+   "selesai": 20.4,
+   "narasi": "sejam kemudian jadi jemuran serbet.",
+   "sudut": "benda_dekat",
+   "kamera": "geser_kanan",
+   "cahaya": "siang",
+   "gambar": "Tali yang sama penuh serbet kotak-kotak.",
+   "tokoh": [],
+   "benda": [
+    "tali_rafia",
+    "serbet"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "TALI SAYA",
+    "baris2": "JADI JEMURAN"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 10,
+   "babak": 4,
+   "mulai": 20.4,
+   "selesai": 21.5,
+   "narasi": "Saya pasang bambu,",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "siang",
+   "gambar": "Kang Ulik menancapkan bambu, berkeringat.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "kesal",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "bambu"
+   ],
+   "kartu": null,
+   "efek": [
+    "ketuk"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 11,
+   "babak": 4,
+   "mulai": 21.5,
+   "selesai": 23.8,
+   "narasi": "eh, malah dipakai ngaduk dodol.",
+   "sudut": "dua_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "siang",
+   "gambar": "Ceu Edah mengaduk dodol memakai bambu itu. Kang Ulik melongo.",
+   "tokoh": [
+    {
+     "id": "ceu_edah",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    },
+    {
+     "id": "kang_ulik",
+     "ekspresi": "kaget",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "bambu",
+    "wajan_dodol"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "BAMBU SAYA",
+    "baris2": "BUAT NGADUK DODOL"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 12,
+   "babak": 5,
+   "mulai": 23.8,
+   "selesai": 25.3,
+   "narasi": "Akhirnya saya datangi baik-baik.",
+   "sudut": "dua_tokoh",
+   "kamera": "geser_kiri",
+   "cahaya": "siang",
+   "gambar": "Kang Ulik datang dengan tangan mengatup.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "memohon",
+     "bicara": false
+    },
+    {
+     "id": "pak_broto",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [],
+   "kartu": null,
+   "efek": [],
+   "transisi": "larut"
+  },
+  {
+   "no": 13,
+   "babak": 5,
+   "mulai": 25.3,
+   "selesai": 28.4,
+   "narasi": "\"Pak, pagar itu penahan kambing saya. Tujuh ekor.\"",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "siang",
+   "gambar": "Kang Ulik bicara serius, jarinya menunjuk ke belakang.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "memohon",
+     "bicara": true
+    }
+   ],
+   "benda": [],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"PAGAR ITU",
+    "baris2": "PENAHAN KAMBING SAYA!\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 14,
+   "babak": 5,
+   "mulai": 28.4,
+   "selesai": 29.6,
+   "narasi": "Dia malah ketawa.",
+   "sudut": "benda_dekat",
+   "kamera": "geser_kanan",
+   "cahaya": "siang",
+   "gambar": "Tujuh kambing berjejer di kandang, semua menatap kamera sambil mengunyah.",
+   "tokoh": [],
+   "benda": [
+    "kandang",
+    "tujuh_kambing"
+   ],
+   "kartu": null,
+   "efek": [
+    "kambing"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 15,
+   "babak": 5,
+   "mulai": 29.6,
+   "selesai": 33.0,
+   "narasi": "\"Kambing mah jinak, Kang! Kalau lepas, urusan saya!\"",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "siang",
+   "gambar": "Pak Broto menepuk dada sendiri.",
+   "tokoh": [
+    {
+     "id": "pak_broto",
+     "ekspresi": "tertawa",
+     "bicara": true
+    }
+   ],
+   "benda": [],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"KALAU LEPAS,",
+    "baris2": "URUSAN SAYA!\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 16,
+   "babak": 6,
+   "mulai": 33.0,
+   "selesai": 34.5,
+   "narasi": "Oke. Urusan Bapak, ya?",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "siang",
+   "gambar": "Senyum licik Kang Ulik memenuhi layar.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "senyum_licik",
+     "bicara": true
+    }
+   ],
+   "benda": [],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "OKE...",
+    "baris2": ""
+   },
+   "efek": [
+    "ting"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 17,
+   "babak": 6,
+   "mulai": 34.5,
+   "selesai": 35.6,
+   "narasi": "Saya catat.",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "siang",
+   "gambar": "Pulpen diklik di atas buku catatan. Si Oyen mengintip.",
+   "tokoh": [
+    {
+     "id": "si_oyen",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "pulpen",
+    "buku"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "SAYA",
+    "baris2": "CATAT"
+   },
+   "efek": [
+    "klik"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 18,
+   "babak": 7,
+   "mulai": 35.6,
+   "selesai": 38.3,
+   "narasi": "Sorenya, tanpa ribut, saya panggil Pak RT.",
+   "sudut": "dua_tokoh",
+   "kamera": "geser_kanan",
+   "cahaya": "sore",
+   "gambar": "Pak RT datang membawa map. Kang Ulik mempersilakan.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "netral",
+     "bicara": false
+    },
+    {
+     "id": "pak_rt",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "map"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "TANPA RIBUT,",
+    "baris2": "PANGGIL PAK RT"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 19,
+   "babak": 7,
+   "mulai": 38.3,
+   "selesai": 39.5,
+   "narasi": "Kami tulis kesepakatan,",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "Kertas di meja: \"Pagar dibongkar. Kambing lepas = tanggung jawab yang membongkar.\"",
+   "tokoh": [],
+   "benda": [
+    "kertas_kesepakatan",
+    "meja"
+   ],
+   "kartu": null,
+   "efek": [
+    "tulis"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 20,
+   "babak": 7,
+   "mulai": 39.5,
+   "selesai": 41.8,
+   "narasi": "dan dia tanda tangan sambil ketawa.",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "Pak Broto tanda tangan tanpa membaca.",
+   "tokoh": [
+    {
+     "id": "pak_broto",
+     "ekspresi": "tertawa",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "kertas_kesepakatan",
+    "pulpen"
+   ],
+   "kartu": {
+    "jenis": "cap",
+    "baris1": "TANPA DIBACA!",
+    "baris2": ""
+   },
+   "efek": [
+    "cap"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 21,
+   "babak": 7,
+   "mulai": 41.8,
+   "selesai": 44.1,
+   "narasi": "Terus kambing saya masukin kandang satu-satu,",
+   "sudut": "luas",
+   "kamera": "geser_kiri",
+   "cahaya": "sore",
+   "gambar": "Kang Ulik menggiring kambing. Si Oyen berjalan paling depan seperti mandor.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    },
+    {
+     "id": "si_oyen",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "tujuh_kambing",
+    "kandang"
+   ],
+   "kartu": null,
+   "efek": [
+    "kambing"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 22,
+   "babak": 7,
+   "mulai": 44.1,
+   "selesai": 46.0,
+   "narasi": "pintunya saya palang rapat.",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "Balok palang masuk ke kait pintu kandang.",
+   "tokoh": [],
+   "benda": [
+    "palang",
+    "kandang"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "KANDANG",
+    "baris2": "DIPALANG RAPAT"
+   },
+   "efek": [
+    "ketuk",
+    "ting"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 23,
+   "babak": 8,
+   "mulai": 46.0,
+   "selesai": 47.1,
+   "narasi": "Kata Pak RT,",
+   "sudut": "dua_tokoh",
+   "kamera": "geser_kanan",
+   "cahaya": "sore",
+   "gambar": "Pak RT merapikan peci. Kang Ulik dan Si Oyen duduk menyimak.",
+   "tokoh": [
+    {
+     "id": "pak_rt",
+     "ekspresi": "netral",
+     "bicara": false
+    },
+    {
+     "id": "kang_ulik",
+     "ekspresi": "netral",
+     "bicara": false
+    },
+    {
+     "id": "si_oyen",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [],
+   "kartu": null,
+   "efek": [],
+   "transisi": "larut"
+  },
+  {
+   "no": 24,
+   "babak": 8,
+   "mulai": 47.1,
+   "selesai": 50.2,
+   "narasi": "kalau mau pakai lahan orang, ingat tiga hal.",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "Pak RT mengangkat tiga jari di samping papan tulis.",
+   "tokoh": [
+    {
+     "id": "pak_rt",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "papan_tulis"
+   ],
+   "kartu": {
+    "jenis": "daftar",
+    "baris1": "PINJAM LAHAN ORANG?",
+    "baris2": "",
+    "label": []
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 25,
+   "babak": 8,
+   "mulai": 50.2,
+   "selesai": 51.8,
+   "narasi": "Izin dulu ke pemiliknya,",
+   "sudut": "satu_tokoh",
+   "kamera": "diam_bernapas",
+   "cahaya": "sore",
+   "gambar": "Peragaan kecil: dua tokoh bersalaman.",
+   "tokoh": [
+    {
+     "id": "pak_rt",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "papan_tulis"
+   ],
+   "kartu": {
+    "jenis": "daftar",
+    "baris1": "PINJAM LAHAN ORANG?",
+    "baris2": "",
+    "label": [
+     "IZIN DULU"
+    ]
+   },
+   "efek": [
+    "ting"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 26,
+   "babak": 8,
+   "mulai": 51.8,
+   "selesai": 52.9,
+   "narasi": "foto kondisi awalnya,",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "HP memotret pagar yang masih utuh.",
+   "tokoh": [],
+   "benda": [
+    "hp",
+    "pagar"
+   ],
+   "kartu": {
+    "jenis": "daftar",
+    "baris1": "PINJAM LAHAN ORANG?",
+    "baris2": "",
+    "label": [
+     "IZIN DULU",
+     "FOTO AWAL"
+    ]
+   },
+   "efek": [
+    "kamera",
+    "ting"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 27,
+   "babak": 8,
+   "mulai": 52.9,
+   "selesai": 55.3,
+   "narasi": "dan tulis siapa yang tanggung jawab.",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "Pak RT mengetuk papan tulis.",
+   "tokoh": [
+    {
+     "id": "pak_rt",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "papan_tulis"
+   ],
+   "kartu": {
+    "jenis": "daftar",
+    "baris1": "PINJAM LAHAN ORANG?",
+    "baris2": "",
+    "label": [
+     "IZIN DULU",
+     "FOTO AWAL",
+     "TULIS PENANGGUNG JAWAB"
+    ]
+   },
+   "efek": [
+    "ting"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 28,
+   "babak": 8,
+   "mulai": 55.3,
+   "selesai": 58.7,
+   "narasi": "Padahal kalau dia bilang dari awal, pasti saya kasih.",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "sore",
+   "gambar": "Wajah Kang Ulik lembut, sedikit kecewa.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "KALAU BILANG,",
+    "baris2": "PASTI SAYA KASIH"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 29,
+   "babak": 8,
+   "mulai": 58.7,
+   "selesai": 61.8,
+   "narasi": "Di kampung saya, hajatan itu urusan bareng.",
+   "sudut": "luas",
+   "kamera": "menjauh_pelan",
+   "cahaya": "sore",
+   "gambar": "Warga gotong royong memasang tenda dan mengupas bawang.",
+   "tokoh": [
+    {
+     "id": "ceu_edah",
+     "ekspresi": "tertawa",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "tenda",
+    "warga"
+   ],
+   "kartu": null,
+   "efek": [],
+   "transisi": "larut"
+  },
+  {
+   "no": 30,
+   "babak": 9,
+   "mulai": 61.8,
+   "selesai": 63.3,
+   "narasi": "Malamnya, saya tidur tenang.",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "malam",
+   "gambar": "Kang Ulik mendengkur di dipan, sarung sampai leher.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "tidur",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "dipan",
+    "sarung"
+   ],
+   "kartu": null,
+   "efek": [
+    "jangkrik"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 31,
+   "babak": 9,
+   "mulai": 63.3,
+   "selesai": 66.4,
+   "narasi": "Yang saya nggak tahu, palang kandang dicabut orangnya,",
+   "sudut": "benda_dekat",
+   "kamera": "geser_kanan",
+   "cahaya": "malam",
+   "gambar": "Tangan tukang mencabut balok palang dari kandang.",
+   "tokoh": [],
+   "benda": [
+    "palang",
+    "kandang"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "PALANG KANDANG",
+    "baris2": "DICABUT!"
+   },
+   "efek": [
+    "jangkrik",
+    "ketuk"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 32,
+   "babak": 9,
+   "mulai": 66.4,
+   "selesai": 67.6,
+   "narasi": "buat ganjal tungku.",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "malam",
+   "gambar": "Balok itu diselipkan di bawah tungku. Wajan jadi rata.",
+   "tokoh": [],
+   "benda": [
+    "palang",
+    "tungku"
+   ],
+   "kartu": null,
+   "efek": [
+    "api"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 33,
+   "babak": 9,
+   "mulai": 67.6,
+   "selesai": 69.5,
+   "narasi": "Yang lihat cuma Si Oyen.",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "malam",
+   "gambar": "Mata Si Oyen menyala di atas genteng.",
+   "tokoh": [
+    {
+     "id": "si_oyen",
+     "ekspresi": "kaget",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "genteng"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "SAKSI MATA:",
+    "baris2": "SI OYEN"
+   },
+   "efek": [
+    "ting"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 34,
+   "babak": 9,
+   "mulai": 69.5,
+   "selesai": 72.1,
+   "narasi": "Dan Si Oyen nggak bisa ngomong.",
+   "sudut": "satu_tokoh",
+   "kamera": "diam_bernapas",
+   "cahaya": "malam",
+   "gambar": "Si Oyen mengeong, lalu menyerah dan menjilat kaki.",
+   "tokoh": [
+    {
+     "id": "si_oyen",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "genteng"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"MEONG.\"",
+    "baris2": ""
+   },
+   "efek": [
+    "kucing"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 35,
+   "babak": 10,
+   "mulai": 72.1,
+   "selesai": 75.6,
+   "narasi": "Besok siangnya, tamu lagi ramai, organ tunggal lagi kencang,",
+   "sudut": "luas",
+   "kamera": "geser_kanan",
+   "cahaya": "hajatan",
+   "gambar": "Tenda penuh, penyanyi bergoyang, pelaminan berhias janur.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "tenda",
+    "pelaminan",
+    "organ_tunggal",
+    "warga"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "HARI H",
+    "baris2": "HAJATAN"
+   },
+   "efek": [
+    "musik_hajatan"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 36,
+   "babak": 10,
+   "mulai": 75.6,
+   "selesai": 77.1,
+   "narasi": "tujuh kambing keluar kandang.",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Pintu kandang terbuka pelan. Tujuh kepala muncul berurutan.",
+   "tokoh": [],
+   "benda": [
+    "kandang",
+    "tujuh_kambing"
+   ],
+   "kartu": {
+    "jenis": "cap",
+    "baris1": "KAMBING LEPAS!",
+    "baris2": ""
+   },
+   "efek": [
+    "derit_pintu",
+    "cap"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 37,
+   "babak": 10,
+   "mulai": 77.1,
+   "selesai": 80.6,
+   "narasi": "Mereka jalan santai, lewat jalur yang dia buka sendiri,",
+   "sudut": "luas",
+   "kamera": "geser_kiri",
+   "cahaya": "hajatan",
+   "gambar": "Kambing berbaris melewati lubang bekas pagar seperti tamu undangan.",
+   "tokoh": [],
+   "benda": [
+    "tujuh_kambing",
+    "lubang_tiang"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "LEWAT JALUR",
+    "baris2": "YANG DIA BUKA SENDIRI"
+   },
+   "efek": [
+    "pop",
+    "kambing"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 38,
+   "babak": 10,
+   "mulai": 80.6,
+   "selesai": 81.8,
+   "narasi": "lurus ke prasmanan.",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Kamera rendah dari balik kaki kambing ke arah meja prasmanan.",
+   "tokoh": [],
+   "benda": [
+    "tujuh_kambing",
+    "prasmanan"
+   ],
+   "kartu": null,
+   "efek": [
+    "musik_hajatan"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 39,
+   "babak": 10,
+   "mulai": 81.8,
+   "selesai": 83.3,
+   "narasi": "Lalapan habis. Janur habis.",
+   "sudut": "benda_dekat",
+   "kamera": "geser_kanan",
+   "cahaya": "hajatan",
+   "gambar": "Baskom lalapan kosong, janur tinggal lidi.",
+   "tokoh": [],
+   "benda": [
+    "prasmanan",
+    "janur",
+    "kambing"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "LALAPAN HABIS",
+    "baris2": "JANUR HABIS"
+   },
+   "efek": [
+    "kunyah"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 40,
+   "babak": 10,
+   "mulai": 83.3,
+   "selesai": 86.7,
+   "narasi": "Satu ekor naik pelaminan, ikut foto sama pengantin.",
+   "sudut": "luas",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Kambing duduk di antara pengantin. Pengantin tertawa, kamera menyala.",
+   "tokoh": [
+    {
+     "id": "pengantin_wanita",
+     "ekspresi": "tertawa",
+     "bicara": false
+    },
+    {
+     "id": "pengantin_pria",
+     "ekspresi": "tertawa",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "pelaminan",
+    "kambing"
+   ],
+   "kartu": null,
+   "efek": [
+    "kamera"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 41,
+   "babak": 11,
+   "mulai": 86.7,
+   "selesai": 89.4,
+   "narasi": "Dia teriak, \"Kambing siapa ini? Pagarnya mana?!\"",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Pak Broto memakai beskap, berteriak dengan mata melotot.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "kesal",
+     "bicara": true
+    }
+   ],
+   "benda": [
+    "beskap"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"KAMBING SIAPA INI?",
+    "baris2": "PAGARNYA MANA?!\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 42,
+   "babak": 11,
+   "mulai": 89.4,
+   "selesai": 90.3,
+   "narasi": "Musik berhenti.",
+   "sudut": "satu_tokoh",
+   "kamera": "diam_bernapas",
+   "cahaya": "hajatan",
+   "gambar": "Penyanyi membeku dengan mikrofon di depan mulut.",
+   "tokoh": [
+    {
+     "id": "penyanyi",
+     "ekspresi": "kaget",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "organ_tunggal"
+   ],
+   "kartu": null,
+   "efek": [
+    "piringan_berhenti"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 43,
+   "babak": 11,
+   "mulai": 90.3,
+   "selesai": 92.3,
+   "narasi": "Semua tamu nengok ke dia.",
+   "sudut": "luas",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Semua tamu dan tujuh kambing menoleh bersamaan ke Pak Broto.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "membeku",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "warga",
+    "tujuh_kambing"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "SEMUA",
+    "baris2": "NENGOK KE DIA"
+   },
+   "efek": [
+    "hening"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 44,
+   "babak": 11,
+   "mulai": 92.3,
+   "selesai": 94.2,
+   "narasi": "Pak RT pelan-pelan buka kertas.",
+   "sudut": "benda_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Tangan Pak RT membuka lipatan kertas kesepakatan.",
+   "tokoh": [],
+   "benda": [
+    "kertas_kesepakatan"
+   ],
+   "kartu": null,
+   "efek": [
+    "kertas"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 45,
+   "babak": 11,
+   "mulai": 94.2,
+   "selesai": 95.8,
+   "narasi": "\"Pagarnya Bapak yang bongkar.",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Pak RT membaca lewat ujung kacamata.",
+   "tokoh": [
+    {
+     "id": "pak_rt",
+     "ekspresi": "netral",
+     "bicara": true
+    }
+   ],
+   "benda": [
+    "kertas_kesepakatan"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"PAGARNYA BAPAK",
+    "baris2": "YANG BONGKAR.\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 46,
+   "babak": 11,
+   "mulai": 95.8,
+   "selesai": 97.7,
+   "narasi": "Kalau lepas, katanya urusan Bapak.\"",
+   "sudut": "dua_tokoh",
+   "kamera": "geser_kiri",
+   "cahaya": "hajatan",
+   "gambar": "Pak RT menunjuk tanda tangan. Pak Broto menelan ludah.",
+   "tokoh": [
+    {
+     "id": "pak_rt",
+     "ekspresi": "netral",
+     "bicara": true
+    },
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "membeku",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "kertas_kesepakatan"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"KALAU LEPAS,",
+    "baris2": "URUSAN BAPAK.\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 47,
+   "babak": 11,
+   "mulai": 97.7,
+   "selesai": 98.9,
+   "narasi": "Juru masaknya nyeletuk,",
+   "sudut": "benda_dekat",
+   "kamera": "geser_kanan",
+   "cahaya": "hajatan",
+   "gambar": "Kambing mengunyah janur dengan tenang di samping sodet Ceu Edah.",
+   "tokoh": [],
+   "benda": [
+    "kambing",
+    "sodet",
+    "janur"
+   ],
+   "kartu": null,
+   "efek": [
+    "kunyah"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 48,
+   "babak": 11,
+   "mulai": 98.9,
+   "selesai": 102.3,
+   "narasi": "\"Kambingnya mah sopan, Pak. Lewat jalan yang Bapak bikin!\"",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Ceu Edah memegang sodet, tertawa. Kambing di sebelahnya mengangguk.",
+   "tokoh": [
+    {
+     "id": "ceu_edah",
+     "ekspresi": "tertawa",
+     "bicara": true
+    }
+   ],
+   "benda": [
+    "sodet",
+    "kambing"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"KAMBINGNYA SOPAN, PAK.",
+    "baris2": "LEWAT JALAN YANG BAPAK BIKIN!\""
+   },
+   "efek": [
+    "pop",
+    "tawa"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 49,
+   "babak": 11,
+   "mulai": 102.3,
+   "selesai": 105.4,
+   "narasi": "Mukanya merah, lebih merah dari sambal prasmanan.",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "hajatan",
+   "gambar": "Wajah Pak Broto memerah di samping mangkuk sambal.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "malu",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "sambal"
+   ],
+   "kartu": {
+    "jenis": "cap",
+    "baris1": "MERAH SAMBAL!",
+    "baris2": ""
+   },
+   "efek": [
+    "cap"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 50,
+   "babak": 12,
+   "mulai": 105.4,
+   "selesai": 107.7,
+   "narasi": "Saya sama warga giring kambingnya pulang.",
+   "sudut": "luas",
+   "kamera": "geser_kanan",
+   "cahaya": "senja",
+   "gambar": "Warga menggiring kambing. Satu kambing memakai kalung melati.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "tertawa",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "tujuh_kambing",
+    "warga"
+   ],
+   "kartu": null,
+   "efek": [
+    "kambing"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 51,
+   "babak": 12,
+   "mulai": 107.7,
+   "selesai": 111.2,
+   "narasi": "Sorenya, masih pakai beskap, dia pasang pagar saya satu-satu.",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "senja",
+   "gambar": "Pak Broto berbeskap memaku pagar. Si Oyen mengawasi.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "malu",
+     "bicara": false
+    },
+    {
+     "id": "si_oyen",
+     "ekspresi": "netral",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "pagar",
+    "palu",
+    "beskap"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "MASIH PAKAI BESKAP",
+    "baris2": "PASANG PAGAR"
+   },
+   "efek": [
+    "ketuk"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 52,
+   "babak": 12,
+   "mulai": 111.2,
+   "selesai": 113.9,
+   "narasi": "Selesai, dia bawa nasi berkat dua kotak,",
+   "sudut": "dua_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "senja",
+   "gambar": "Pak Broto menyodorkan dua kotak nasi di depan pagar baru.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "malu",
+     "bicara": false
+    },
+    {
+     "id": "kang_ulik",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "nasi_berkat",
+    "pagar"
+   ],
+   "kartu": null,
+   "efek": [],
+   "transisi": "larut"
+  },
+  {
+   "no": 53,
+   "babak": 12,
+   "mulai": 113.9,
+   "selesai": 116.6,
+   "narasi": "terus bilang, \"Maaf, Kang. Harusnya saya izin.\"",
+   "sudut": "wajah_dekat",
+   "kamera": "mendekat_pelan",
+   "cahaya": "senja",
+   "gambar": "Pak Broto menunduk tulus.",
+   "tokoh": [
+    {
+     "id": "pak_broto_beskap",
+     "ekspresi": "malu",
+     "bicara": true
+    }
+   ],
+   "benda": [
+    "nasi_berkat"
+   ],
+   "kartu": {
+    "jenis": "balon",
+    "baris1": "\"MAAF, KANG.",
+    "baris2": "HARUSNYA SAYA IZIN.\""
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "larut"
+  },
+  {
+   "no": 54,
+   "babak": 12,
+   "mulai": 116.6,
+   "selesai": 120.1,
+   "narasi": "Foto yang dipajang di ruang tamunya? Yang ada kambingnya.",
+   "sudut": "benda_dekat",
+   "kamera": "menjauh_pelan",
+   "cahaya": "senja",
+   "gambar": "Foto pernikahan berbingkai emas, kambing tepat di tengah.",
+   "tokoh": [],
+   "benda": [
+    "bingkai_foto",
+    "kambing"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "FOTO TERBAIK:",
+    "baris2": "YANG ADA KAMBINGNYA"
+   },
+   "efek": [
+    "ting"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 55,
+   "babak": 12,
+   "mulai": 120.1,
+   "selesai": 122.4,
+   "narasi": "Jadi, pagar itu bukan tanda pelit.",
+   "sudut": "satu_tokoh",
+   "kamera": "mendekat_pelan",
+   "cahaya": "senja",
+   "gambar": "Kang Ulik bersandar di pagar baru sambil ngopi.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "senyum_puas",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "pagar",
+    "kopi"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "PAGAR ITU",
+    "baris2": "BUKAN TANDA PELIT"
+   },
+   "efek": [
+    "pop"
+   ],
+   "transisi": "potong"
+  },
+  {
+   "no": 56,
+   "babak": 12,
+   "mulai": 122.4,
+   "selesai": 126.9,
+   "narasi": "Kadang, dia lagi nahan sesuatu yang belum kamu lihat.",
+   "sudut": "luas",
+   "kamera": "menjauh_pelan",
+   "cahaya": "senja",
+   "gambar": "Kamera mundur melewati pagar: tujuh kambing menatap lapar. Si Oyen menelan ludah.",
+   "tokoh": [
+    {
+     "id": "kang_ulik",
+     "ekspresi": "tertawa",
+     "bicara": false
+    },
+    {
+     "id": "si_oyen",
+     "ekspresi": "kaget",
+     "bicara": false
+    }
+   ],
+   "benda": [
+    "pagar",
+    "tujuh_kambing"
+   ],
+   "kartu": {
+    "jenis": "biasa",
+    "baris1": "LAGI NAHAN SESUATU",
+    "baris2": "YANG BELUM KAMU LIHAT"
+   },
+   "efek": [
+    "nada_penutup",
+    "kambing"
+   ],
+   "transisi": "larut"
+  }
+ ]
+}
